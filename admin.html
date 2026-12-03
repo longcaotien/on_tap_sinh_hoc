@@ -84,6 +84,11 @@
         .tag { display: inline-block; font-size: .7rem; font-weight: 800; padding: .15rem .5rem; border-radius: 999px; white-space: nowrap; }
         .tag-ok { background: #d1fae5; color: #065f46; } .tag-bad { background: #ffe4e6; color: #9f1239; }
         .tag-none { background: #eef2f0; color: #5b7066; } .tag-cur { background: #fef3c7; color: #92400e; }
+        .stat-card { display: flex; align-items: center; gap: .8rem; padding: .9rem 1rem; border-radius: 1rem;
+                     background: linear-gradient(180deg, #fff, #f7fbf8); border: 1px solid #d5e5da;
+                     box-shadow: 0 1px 0 rgba(6,78,59,.04), 0 12px 28px -24px rgba(6,78,59,.5); }
+        .stat-ico { width: 2.4rem; height: 2.4rem; flex: none; border-radius: .8rem; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+        @media (hover: hover) and (pointer: fine) { .card { transition: box-shadow .2s, border-color .2s; } }
         .btn-danger { background: #be123c; color: #fff; }
         .btn-danger:hover { background: #9f1239; }
     </style>
@@ -157,14 +162,15 @@
                 </div>
             </section>
 
-            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3" aria-label="Thống kê">
-                <div class="card p-4"><div class="text-xs text-slate-500">Tổng người dùng</div><div id="stat-total" class="mt-1 text-2xl font-extrabold">0</div></div>
-                <div class="card p-4"><div class="text-xs text-slate-500">Đang trực tuyến</div><div class="mt-1 text-2xl font-extrabold text-emerald-700 flex items-center gap-2"><span class="live-dot"></span><span id="stat-online">0</span></div></div>
-                <div class="card p-4"><div class="text-xs text-slate-500">Vào trong 24 giờ</div><div id="stat-active" class="mt-1 text-2xl font-extrabold">0</div></div>
-                <div class="card p-4"><div class="text-xs text-slate-500">Mới trong 7 ngày</div><div id="stat-new" class="mt-1 text-2xl font-extrabold">0</div></div>
-                <div class="card p-4"><div class="text-xs text-slate-500">Đang bị chặn</div><div id="stat-blocked" class="mt-1 text-2xl font-extrabold text-rose-700">0</div></div>
-                <div class="card p-4"><div class="text-xs text-slate-500">Lượt làm xong</div><div id="stat-attempts" class="mt-1 text-2xl font-extrabold">0</div></div>
-                <div class="card p-4"><div class="text-xs text-slate-500">Điểm cao nhất TB</div><div id="stat-avg" class="mt-1 text-2xl font-extrabold text-emerald-700">—</div></div>
+            <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" aria-label="Thống kê">
+                <div class="stat-card"><div class="stat-ico bg-emerald-100 text-emerald-700"><i class="fa-solid fa-users"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Tổng người dùng</div><div id="stat-total" class="mt-0.5 text-2xl font-extrabold leading-none">0</div></div></div>
+                <div class="stat-card"><div class="stat-ico bg-teal-100 text-teal-700"><i class="fa-solid fa-signal"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Đang trực tuyến</div><div class="mt-0.5 text-2xl font-extrabold leading-none text-emerald-700 flex items-center gap-2"><span class="live-dot"></span><span id="stat-online">0</span></div></div></div>
+                <div class="stat-card"><div class="stat-ico bg-sky-100 text-sky-700"><i class="fa-solid fa-clock-rotate-left"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Vào trong 24 giờ</div><div id="stat-active" class="mt-0.5 text-2xl font-extrabold leading-none">0</div></div></div>
+                <div class="stat-card"><div class="stat-ico bg-indigo-100 text-indigo-700"><i class="fa-solid fa-user-plus"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Mới trong 7 ngày</div><div id="stat-new" class="mt-0.5 text-2xl font-extrabold leading-none">0</div></div></div>
+                <div class="stat-card"><div class="stat-ico bg-rose-100 text-rose-700"><i class="fa-solid fa-user-slash"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Đang bị chặn</div><div id="stat-blocked" class="mt-0.5 text-2xl font-extrabold leading-none text-rose-700">0</div></div></div>
+                <div class="stat-card"><div class="stat-ico bg-amber-100 text-amber-700"><i class="fa-solid fa-circle-check"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Email được phép</div><div id="stat-allowed" class="mt-0.5 text-2xl font-extrabold leading-none">0</div></div></div>
+                <div class="stat-card"><div class="stat-ico bg-emerald-100 text-emerald-700"><i class="fa-solid fa-list-check"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Lượt làm xong</div><div id="stat-attempts" class="mt-0.5 text-2xl font-extrabold leading-none">0</div></div></div>
+                <div class="stat-card"><div class="stat-ico text-violet-700" style="background:#ede9fe"><i class="fa-solid fa-star"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Điểm cao nhất TB</div><div id="stat-avg" class="mt-0.5 text-2xl font-extrabold leading-none text-emerald-700">—</div></div></div>
             </section>
 
             <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="Mục quản lý">
@@ -172,6 +178,7 @@
                 <button type="button" role="tab" data-tab="live" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-tower-broadcast mr-1.5"></i>Đang làm</button>
                 <button type="button" role="tab" data-tab="rank" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-trophy mr-1.5"></i>Bảng xếp hạng</button>
                 <button type="button" role="tab" data-tab="missed" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-circle-question mr-1.5"></i>Câu hay sai</button>
+                <button type="button" role="tab" data-tab="allow" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-envelope-circle-check mr-1.5"></i>Email được phép</button>
             </div>
 
             <p id="data-error" role="alert" class="text-sm text-rose-700"></p>
@@ -252,6 +259,36 @@
                 <div id="missed-rows"></div>
                 <p id="missed-empty" hidden class="p-8 text-center text-sm text-slate-500">Chưa có dữ liệu câu sai.</p>
             </section>
+
+            <!-- Tab: Email được phép -->
+            <section id="tab-allow" hidden class="card overflow-hidden">
+                <div class="p-4 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"><i class="fa-solid fa-envelope-circle-check"></i></div>
+                        <div>
+                            <h2 class="font-extrabold">Email được phép vào trang</h2>
+                            <p class="text-sm text-slate-600">Chỉ các email trong danh sách này mới đăng nhập Google được.</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">Email không có trong danh sách sẽ bị chặn ngay ở cổng đăng nhập, kể cả khi trước đây đã từng vào. Bỏ một email khỏi danh sách thì người đang mở trang cũng bị đưa ra ngay. Muốn tạm ẩn một hồ sơ đã có mà vẫn giữ quyền đăng nhập, dùng nút <b>Chặn</b> ở tab Người dùng.</p>
+                    <form id="allow-form" class="flex flex-col sm:flex-row gap-2" autocomplete="off">
+                        <input id="allow-email" type="email" required placeholder="ten@gmail.com" aria-label="Email cần cấp quyền" class="flex-1">
+                        <button id="allow-add" type="submit" class="btn btn-primary shrink-0"><i class="fa-solid fa-plus mr-1.5"></i>Cấp quyền</button>
+                    </form>
+                    <p id="allow-status" role="status" class="text-sm min-h-[1.25rem]"></p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#f7fbf8] border-y border-[#e6f1ea]">
+                    <span id="allow-count" class="text-xs font-bold text-slate-600">0 email đang được phép</span>
+                    <span class="text-xs text-slate-500"><i class="fa-solid fa-shield-halved mr-1"></i>Quyền được kiểm tra ở cả máy chủ</span>
+                </div>
+                <div id="allow-rows"></div>
+                <p id="allow-empty" hidden class="p-8 text-center text-sm text-slate-500">Chưa cấp quyền cho email nào. Thêm email ở ô phía trên.</p>
+                <div id="allow-suggest-wrap" hidden class="border-t border-[#e6f1ea]">
+                    <h3 class="px-4 pt-4 pb-1 text-sm font-extrabold">Chọn nhanh từ người đã đăng nhập</h3>
+                    <p class="px-4 pb-2 text-xs text-slate-500">Tài khoản Google đã từng vào trang nhưng chưa được cấp quyền.</p>
+                    <div id="allow-suggest"></div>
+                </div>
+            </section>
         </main>
     </div>
 
@@ -297,6 +334,7 @@
         let scores = {};     // uid -> { best, attempts, lastScore, ... }
         let progress = {};   // uid -> { wrong: [], history: [] }
         let presence = {};   // uid -> { mode, topic, answered, total, score, ts }
+        let allowed = {};    // email (chữ thường) -> { email, addedAt }
         let site = { maintenance: false, message: '', leaderboard: true };
         let filter = 'all';
         let tab = 'users';
@@ -405,6 +443,13 @@
                 site = { maintenance: d.maintenance === true, message: typeof d.message === 'string' ? d.message : '', leaderboard: d.leaderboard !== false };
                 renderSite(true);
             }, liveError));
+            unsubs.push(onSnapshot(collection(db, 'allowlist'), (snap) => {
+                allowed = {}; snap.docs.forEach((d) => { allowed[d.id] = d.data(); }); renderAll();
+            }, (err) => {
+                $('data-error').textContent = err.code === 'permission-denied'
+                    ? 'Chưa đọc được danh sách email được phép: hãy Publish firestore.rules bản mới vào Firebase.'
+                    : 'Không tải được danh sách email (' + (err.code || 'lỗi không rõ') + ').';
+            }));
         });
 
         // ---------- Tiện ích ----------
@@ -415,9 +460,9 @@
         const attemptsOf = (id) => (scores[id] && scores[id].attempts) || 0;
         const wrongOf = (id) => (progress[id] && Array.isArray(progress[id].wrong)) ? progress[id].wrong : [];
         const historyOf = (id) => (progress[id] && Array.isArray(progress[id].history)) ? progress[id].history : [];
-        const TOPIC_NAMES = { all: 'Cả 2 bài', b6: 'Bài 6', b8: 'Bài 8', wrong: 'Ôn câu sai' };
+        const TOPIC_NAMES = { all: 'Cả 2 bài', b9: 'Bài 9', b8: 'Bài 8', wrong: 'Ôn câu sai' };
 
-        // "b6_mcq_3" -> "Bài 6 · Phần I (ABCD) · Câu 3"
+        // "b9_mcq_3" -> "Bài 9 · Phần I (ABCD) · Câu 3"
         function questionLabel(uid) {
             const m = /^b(\d+)_(mcq|tf|sa)_(\d+)$/.exec(uid || '');
             if (!m) return uid || '?';
@@ -563,6 +608,7 @@
             renderUsers();
             renderRank();
             renderMissed();
+            renderAllow();
             if (detailId) renderDetail();
         }
 
@@ -686,6 +732,74 @@
             $('missed-empty').hidden = list.length > 0;
         }
 
+        // ---------- Email được phép ----------
+        function renderAllow() {
+            const emails = Object.keys(allowed).sort((a, b) => a.localeCompare(b));
+            $('allow-count').textContent = emails.length + ' email đang được phép';
+            $('stat-allowed').textContent = emails.length;
+            $('allow-rows').innerHTML = emails.map((email) => `
+                <div class="line-row">
+                    <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-envelope-circle-check"></i></div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold truncate">${esc(email)}</div>
+                        <div class="text-xs text-slate-500">Cấp lúc ${fmt(toDate(allowed[email].addedAt))}</div>
+                    </div>
+                    ${email === ADMIN_EMAIL
+                        ? '<span class="tag tag-ok">Quản lý</span>'
+                        : `<button type="button" data-act="revoke" data-email="${esc(email)}" class="btn btn-block shrink-0">Thu quyền</button>`}
+                </div>`).join('');
+            $('allow-empty').hidden = emails.length > 0;
+
+            const suggest = users.filter((u) => {
+                const em = (u.email || '').toLowerCase();
+                return em && !allowed[em] && em !== ADMIN_EMAIL;
+            });
+            $('allow-suggest-wrap').hidden = suggest.length === 0;
+            $('allow-suggest').innerHTML = suggest.map((u) => `
+                <div class="line-row">
+                    ${avatarHtml(u)}
+                    <div class="min-w-0 flex-1">
+                        <div class="font-bold truncate">${esc(u.name || '(chưa có tên)')}</div>
+                        <div class="text-sm text-slate-500 truncate">${esc(u.email || '')}</div>
+                    </div>
+                    <button type="button" data-act="allow" data-email="${esc((u.email || '').toLowerCase())}" class="btn btn-unblock shrink-0">Cấp quyền</button>
+                </div>`).join('');
+        }
+
+        async function grantEmail(email) {
+            await setDoc(doc(db, 'allowlist', email), { email, note: '', addedAt: serverTimestamp() });
+        }
+        async function revokeEmail(email) {
+            await deleteDoc(doc(db, 'allowlist', email));
+        }
+        function allowError(err) {
+            return err && err.code === 'permission-denied'
+                ? 'Không lưu được: cần Publish firestore.rules bản mới trong Firebase trước.'
+                : 'Không lưu được (' + (err && err.code ? err.code : 'lỗi không rõ') + ').';
+        }
+
+        $('allow-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = $('allow-email'), status = $('allow-status'), btn = $('allow-add');
+            const email = input.value.trim().toLowerCase();
+            status.className = 'text-sm min-h-[1.25rem] text-rose-700';
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { status.textContent = 'Email không hợp lệ.'; return; }
+            if (allowed[email]) { status.textContent = 'Email này đã được cấp quyền.'; return; }
+            btn.disabled = true;
+            status.className = 'text-sm min-h-[1.25rem] text-slate-600';
+            status.textContent = 'Đang lưu...';
+            try {
+                await grantEmail(email);
+                input.value = '';
+                status.className = 'text-sm min-h-[1.25rem] text-emerald-700';
+                status.textContent = 'Đã cấp quyền cho ' + email + '.';
+            } catch (err) {
+                status.className = 'text-sm min-h-[1.25rem] text-rose-700';
+                status.textContent = allowError(err);
+            }
+            btn.disabled = false;
+        });
+
         // ---------- Tab, lọc, sắp xếp ----------
         document.querySelectorAll('[data-tab]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -798,6 +912,9 @@
                 <div class="border-t border-[#e6f1ea] pt-4">
                     <h3 class="font-extrabold text-sm mb-2">Thao tác</h3>
                     <div class="flex flex-wrap gap-2">
+                        ${u.email && (u.email || '').toLowerCase() !== ADMIN_EMAIL ? (allowed[(u.email || '').toLowerCase()]
+                            ? `<button type="button" data-act="revoke" data-email="${esc((u.email || '').toLowerCase())}" class="btn btn-block">Thu quyền vào trang</button>`
+                            : `<button type="button" data-act="allow" data-email="${esc((u.email || '').toLowerCase())}" class="btn btn-unblock">Cấp quyền vào trang</button>`) : ''}
                         ${u.blocked
                             ? `<button type="button" data-act="unblock" data-id="${esc(u.id)}" class="btn btn-unblock">Bỏ chặn</button>`
                             : `<button type="button" data-act="block" data-id="${esc(u.id)}" class="btn btn-block">Chặn</button>`}
@@ -815,6 +932,25 @@
             if (!btn || btn.disabled) return;
             const id = btn.dataset.id, act = btn.dataset.act;
             if (act === 'detail') { openDetail(id); return; }
+
+            // Cấp / thu quyền đăng nhập theo email
+            if (act === 'allow' || act === 'revoke') {
+                const email = (btn.dataset.email || '').toLowerCase();
+                if (!email) return;
+                const revoke = act === 'revoke';
+                if (!confirm((revoke ? 'Thu quyền vào trang của ' : 'Cấp quyền vào trang cho ') + email + '?' +
+                    (revoke ? ' Người này sẽ bị đưa ra khỏi trang ngay.' : ''))) return;
+                btn.disabled = true;
+                try {
+                    if (revoke) await revokeEmail(email); else await grantEmail(email);
+                    $('data-error').textContent = '';
+                } catch (err) {
+                    $('data-error').textContent = allowError(err);
+                    alert($('data-error').textContent);
+                    btn.disabled = false;
+                }
+                return;
+            }
 
             const u = users.find((x) => x.id === id) || {};
             const who = u.name || u.email || (scores[id] && scores[id].name) || 'người dùng này';
@@ -854,6 +990,8 @@
         $('live-rows').addEventListener('click', handleAction);
         $('live-recent').addEventListener('click', handleAction);
         $('detail-body').addEventListener('click', handleAction);
+        $('allow-rows').addEventListener('click', handleAction);
+        $('allow-suggest').addEventListener('click', handleAction);
     </script>
 </body>
 </html>

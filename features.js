@@ -5,7 +5,7 @@
     'use strict';
 
     var MAX_HISTORY = 30;
-    var TOPIC_NAMES = { all: 'Cả 2 bài', b6: 'Bài 6', b8: 'Bài 8', wrong: 'Ôn câu sai' };
+    var TOPIC_NAMES = { all: 'Cả 2 bài', b9: 'Bài 9', b8: 'Bài 8', wrong: 'Ôn câu sai' };
 
     var state = { wrong: {}, history: [], best: null, attempts: 0, ts: 0 };
     var uid = null;

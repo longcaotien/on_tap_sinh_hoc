@@ -1,149 +1,10 @@
-// Bộ câu hỏi và hình vẽ của BioMaster 11.
+// Bộ câu hỏi và hình vẽ của BioMaster 11 (Bài 9 + Bài 8).
 // Dùng chung cho trang làm bài (index.html) và trang quản lý (admin.html, để xem màn hình người học).
 // =========================================================================
-// 1. HÌNH VẼ VECTOR SVG CHẤT LƯỢNG CAO (3 HÌNH TRONG ĐỀ)
+// 1. HÌNH VẼ VECTOR SVG CHẤT LƯỢNG CAO (4 HÌNH TRONG ĐỀ)
 // =========================================================================
 
-// Hình 1: Thí nghiệm Hô hấp ở hạt nảy mầm (Bài 6 - Phần I - Câu 14)
-function getSeedExperimentSVG() {
-    return `
-    <div class="my-4 bg-gradient-to-b from-white to-emerald-50/60 rounded-2xl p-4 border border-emerald-200 shadow-inner flex flex-col items-center">
-        <div class="text-xs font-bold text-bio-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <i class="fa-solid fa-flask text-bio-600"></i>
-            Hình mô phỏng thí nghiệm phát hiện hô hấp ở thực vật (Vẽ lại Vector sắc nét)
-        </div>
-        <svg viewBox="0 0 500 320" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Cốc rót nước ở trên -->
-            <g transform="translate(80, 15) rotate(28)">
-                <rect x="0" y="0" width="46" height="58" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
-                <path d="M4 22 L42 10 L42 54 L4 54 Z" fill="#38bdf8" opacity="0.6"/>
-                <!-- Bàn tay cầm cốc -->
-                <path d="M-12 18 Q-2 12 8 18 L8 42 Q-2 46 -12 38 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
-            </g>
-            <!-- Dòng nước chảy xuống phễu -->
-            <path d="M132 58 Q144 75 145 95" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="5 4" fill="none"/>
-
-            <!-- Phễu thủy tinh -->
-            <polygon points="122,90 168,90 149,122 141,122" fill="#f0f9ff" stroke="#334155" stroke-width="2"/>
-            <rect x="142" y="122" width="6" height="95" fill="#e0f2fe" stroke="#334155" stroke-width="1.5"/>
-
-            <!-- Nút cao su màu đen -->
-            <polygon points="128,136 182,136 177,156 133,156" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
-
-            <!-- Bình thủy tinh chứa hạt nảy mầm -->
-            <path d="M133 156 L133 175 L105 215 L105 292 C105 300 112 304 120 304 L190 304 C198 304 205 300 205 292 L205 215 L177 175 L177 156 Z" 
-                  fill="#f8fafc" fill-opacity="0.7" stroke="#334155" stroke-width="2.5"/>
-
-            <!-- Các giọt nước rơi trong bình -->
-            <circle cx="145" cy="228" r="3" fill="#0284c7"/>
-            <circle cx="145" cy="245" r="3.5" fill="#0284c7"/>
-            <circle cx="145" cy="262" r="3" fill="#0284c7"/>
-
-            <!-- Lớp hạt đang nảy mầm màu vàng xanh ở đáy bình -->
-            <g fill="#eab308" stroke="#713f12" stroke-width="1">
-                <ellipse cx="120" cy="292" rx="7" ry="5"/><ellipse cx="134" cy="294" rx="7" ry="5"/>
-                <ellipse cx="148" cy="293" rx="7" ry="5"/><ellipse cx="162" cy="294" rx="7" ry="5"/>
-                <ellipse cx="176" cy="292" rx="7" ry="5"/><ellipse cx="190" cy="293" rx="7" ry="5"/>
-                <ellipse cx="126" cy="283" rx="7" ry="5"/><ellipse cx="141" cy="284" rx="7" ry="5"/>
-                <ellipse cx="155" cy="283" rx="7" ry="5"/><ellipse cx="170" cy="284" rx="7" ry="5"/>
-                <ellipse cx="184" cy="283" rx="7" ry="5"/><ellipse cx="135" cy="274" rx="7" ry="5"/>
-                <ellipse cx="150" cy="275" rx="7" ry="5"/><ellipse cx="165" cy="274" rx="7" ry="5"/>
-                <ellipse cx="178" cy="275" rx="7" ry="5"/>
-            </g>
-            <!-- Mầm xanh nhỏ -->
-            <path d="M135 270 Q138 262 142 266 M165 270 Q168 260 172 265" stroke="#16a34a" stroke-width="2" fill="none"/>
-
-            <!-- Ống thủy tinh hình chữ U dẫn khí CO2 -->
-            <path d="M166 168 L166 112 Q166 102 176 102 L320 102 Q330 102 330 112 L330 275" 
-                  fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
-            <path d="M166 168 L166 112 Q166 102 176 102 L320 102 Q330 102 330 112 L330 275" 
-                  fill="none" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-
-            <!-- Ống nghiệm chứa nước vôi trong -->
-            <path d="M312 175 L312 288 C312 298 320 304 330 304 C340 304 348 298 348 288 L348 175" 
-                  fill="#f8fafc" fill-opacity="0.6" stroke="#334155" stroke-width="2.2"/>
-            <ellipse cx="330" cy="175" rx="20" ry="4" fill="#f1f5f9" stroke="#334155" stroke-width="1.8"/>
-
-            <!-- Nước vôi trong bị vẩn đục + Bọt khí CO2 -->
-            <path d="M314 225 L346 225 L346 288 C346 296 339 302 330 302 C321 302 314 296 314 288 Z" 
-                  fill="#cbd5e1" fill-opacity="0.75"/>
-            <circle cx="330" cy="265" r="3" fill="white" stroke="#64748b" stroke-width="1"/>
-            <circle cx="326" cy="250" r="2.5" fill="white" stroke="#64748b" stroke-width="1"/>
-            <circle cx="335" cy="238" r="3.5" fill="white" stroke="#64748b" stroke-width="1"/>
-
-            <!-- Chú thích trên hình -->
-            <text x="42" y="75" fill="#1e293b" font-size="12" font-weight="700">Cốc nước</text>
-            <line x1="92" y1="71" x2="112" y2="55" stroke="#64748b" stroke-width="1.2"/>
-
-            <text x="50" y="108" fill="#1e293b" font-size="12" font-weight="700">Phễu</text>
-            <line x1="85" y1="104" x2="128" y2="100" stroke="#64748b" stroke-width="1.2"/>
-
-            <text x="22" y="148" fill="#1e293b" font-size="12" font-weight="700">Nút cao su</text>
-            <line x1="88" y1="145" x2="128" y2="145" stroke="#64748b" stroke-width="1.2"/>
-
-            <text x="12" y="232" fill="#065f46" font-size="12" font-weight="800">Bình chứa hạt</text>
-            <text x="28" y="247" fill="#065f46" font-size="12" font-weight="800">nảy mầm</text>
-            <line x1="95" y1="238" x2="122" y2="255" stroke="#059669" stroke-width="1.2"/>
-
-            <text x="208" y="88" fill="#1e293b" font-size="12" font-weight="700">Ống thủy tinh chữ U</text>
-            <line x1="255" y1="92" x2="245" y2="102" stroke="#64748b" stroke-width="1.2"/>
-
-            <text x="372" y="195" fill="#1e293b" font-size="12" font-weight="700">Ống nghiệm</text>
-            <line x1="348" y1="192" x2="368" y2="192" stroke="#64748b" stroke-width="1.2"/>
-
-            <text x="372" y="272" fill="#0f766e" font-size="12" font-weight="800">Nước vôi trong</text>
-            <line x1="344" y1="268" x2="368" y2="268" stroke="#0f766e" stroke-width="1.2"/>
-        </svg>
-    </div>
-    `;
-}
-
-// Hình 2: Đồ thị Lượng CO2 giải phóng ở củ khoai tây qua 3 tuần (Bài 6 - Phần II - Câu 1)
-function getPotatoGraphSVG() {
-    return `
-    <div class="bg-gradient-to-b from-white to-teal-50/50 rounded-2xl p-4 border border-teal-200 shadow-inner flex flex-col items-center">
-        <div class="text-xs font-bold text-teal-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <i class="fa-solid fa-chart-line text-teal-600"></i>
-            Đồ thị lượng CO₂ giải phóng qua 3 tuần thí nghiệm
-        </div>
-        <svg viewBox="0 0 440 240" class="w-full max-w-[400px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Trục tọa độ -->
-            <line x1="55" y1="200" x2="410" y2="200" stroke="#0f172a" stroke-width="2.2"/>
-            <polygon points="415,200 405,195 405,205" fill="#0f172a"/>
-            <line x1="55" y1="215" x2="55" y2="25" stroke="#0f172a" stroke-width="2.2"/>
-            <polygon points="55,18 50,28 60,28" fill="#0f172a"/>
-
-            <!-- Đường gióng đứt nét phân chia Tuần 1, 2, 3 -->
-            <line x1="155" y1="35" x2="155" y2="205" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 5"/>
-            <line x1="255" y1="35" x2="255" y2="205" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 5"/>
-            <line x1="355" y1="35" x2="355" y2="205" stroke="#475569" stroke-width="1.5" stroke-dasharray="5 5"/>
-
-            <!-- Nhãn môi trường phía trên -->
-            <rect x="65" y="38" width="80" height="20" rx="5" fill="#d1fae5"/>
-            <text x="105" y="52" text-anchor="middle" fill="#065f46" font-size="10" font-weight="700">Không khí sạch</text>
-
-            <rect x="168" y="38" width="74" height="20" rx="5" fill="#fee2e2"/>
-            <text x="205" y="52" text-anchor="middle" fill="#991b1b" font-size="10" font-weight="700">Nitơ sạch</text>
-
-            <rect x="265" y="38" width="80" height="20" rx="5" fill="#d1fae5"/>
-            <text x="305" y="52" text-anchor="middle" fill="#065f46" font-size="10" font-weight="700">Không khí sạch</text>
-
-            <!-- Đường biểu diễn Lượng CO2 -->
-            <path d="M 55 145 L 155 145 C 162 185, 175 196, 200 198 L 255 198 C 272 150, 288 85, 300 85 C 312 85, 322 145, 335 145 L 355 145" 
-                  fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-            <!-- Chú thích trục -->
-            <text x="64" y="32" fill="#0f172a" font-size="13" font-style="italic" font-weight="700">Lượng CO₂</text>
-            <text x="105" y="220" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">1</text>
-            <text x="205" y="220" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">2</text>
-            <text x="305" y="220" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">3</text>
-            <text x="380" y="220" text-anchor="middle" fill="#0f172a" font-size="12" font-style="italic" font-weight="700">Thời gian (tuần)</text>
-        </svg>
-    </div>
-    `;
-}
-
-// Hình 3: Sơ đồ giải phẫu Hệ Tiêu Hóa Người (Bài 8 - Phần II - Câu 1)
+// Hình 1: Sơ đồ giải phẫu Hệ Tiêu Hóa Người (Bài 8 - Phần II - Câu 1)
 function getDigestiveSystemSVG() {
     return `
     <div class="bg-gradient-to-b from-white to-emerald-50/50 rounded-2xl p-4 border border-emerald-200 shadow-inner flex flex-col items-center">
@@ -223,193 +84,383 @@ function getDigestiveSystemSVG() {
     `;
 }
 
+// Hình 2: Thí nghiệm ngâm châu chấu trong nước (Bài 9 - Phần I - Câu 12)
+function getGrasshopperExperimentSVG() {
+    const hopper = `
+        <g stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-4 -30 L-16 -52 M4 -30 L16 -54" stroke="#3f6212" stroke-width="2.2" fill="none"/>
+            <circle cx="0" cy="-20" r="13" fill="#84cc16" stroke="#3f6212" stroke-width="2"/>
+            <circle cx="6" cy="-24" r="3.4" fill="#1f2937"/>
+            <ellipse cx="0" cy="0" rx="15" ry="20" fill="#a3e635" stroke="#4d7c0f" stroke-width="2"/>
+            <ellipse cx="-10" cy="20" rx="7" ry="33" fill="#d9f99d" stroke="#65a30d" stroke-width="1.4" transform="rotate(7 -10 20)"/>
+            <ellipse cx="0" cy="50" rx="18" ry="45" fill="#bef264" stroke="#4d7c0f" stroke-width="2"/>
+            <path d="M-17 24 H17 M-18 36 H18 M-18 48 H18 M-17 60 H17 M-15 72 H15" stroke="#65a30d" stroke-width="1.3" opacity="0.7"/>
+            <path d="M-14 -2 L-32 12 L-38 32 M14 -2 L32 12 L38 32" stroke="#3f6212" stroke-width="2.6" fill="none"/>
+            <path d="M-12 12 L-30 30 L-46 40 M12 12 L30 30 L46 40" stroke="#3f6212" stroke-width="2.6" fill="none"/>
+            <path d="M0 92 L0 100" stroke="#4d7c0f" stroke-width="3"/>
+        </g>`;
+    return `
+    <div class="bg-gradient-to-b from-white to-lime-50/70 rounded-2xl p-4 border border-lime-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-lime-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-bug text-lime-600"></i>
+            Thí nghiệm ngâm châu chấu trong nước (24 giờ)
+        </div>
+        <svg viewBox="0 0 470 300" class="w-full max-w-[450px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="waterB9" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.9"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Cốc 1 -->
+            <g>
+                <rect x="38" y="66" width="158" height="196" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+                <path d="M42 148 Q60 142 78 148 T114 148 T150 148 T192 148 L192 258 Q192 258 192 258 L42 258 Z" fill="url(#waterB9)"/>
+                <path d="M42 148 Q60 142 78 148 T114 148 T150 148 T192 148" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                <g transform="translate(117 128)">${hopper}</g>
+                <text x="117" y="286" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="800">Cốc 1 · bụng ngập nước</text>
+            </g>
+
+            <!-- Cốc 2 -->
+            <g>
+                <rect x="274" y="66" width="158" height="196" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+                <path d="M278 148 Q296 142 314 148 T350 148 T386 148 T428 148 L428 258 Q428 258 428 258 L278 258 Z" fill="url(#waterB9)"/>
+                <path d="M278 148 Q296 142 314 148 T350 148 T386 148 T428 148" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                <g transform="translate(353 166) rotate(180)">${hopper}</g>
+                <text x="353" y="286" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="800">Cốc 2 · đầu ngập nước</text>
+            </g>
+
+            <!-- Chú thích lỗ thở -->
+            <line x1="200" y1="176" x2="238" y2="176" stroke="#64748b" stroke-width="1.2"/>
+            <text x="242" y="172" fill="#334155" font-size="10.5" font-weight="700">Lỗ thở (spiracle)</text>
+            <text x="242" y="186" fill="#64748b" font-size="10">nằm dọc bụng, ngực</text>
+        </svg>
+    </div>`;
+}
+
+// Hình 3: Hô hấp qua da ở Giun đất (Bài 9 - Phần II - Câu 1)
+function getEarthwormRespirationSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-rose-50/50 rounded-2xl p-4 border border-rose-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-droplet text-rose-600"></i>
+            Hô hấp qua da ở Giun đất
+        </div>
+        <svg viewBox="0 0 470 320" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="b9O2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"/>
+                </marker>
+                <marker id="b9CO2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="#e11d48"/>
+                </marker>
+            </defs>
+
+            <!-- Đất ẩm -->
+            <path d="M0 246 Q120 232 235 244 T470 244 L470 320 L0 320 Z" fill="#e7f0e4"/>
+            <path d="M0 246 Q120 232 235 244 T470 244" fill="none" stroke="#a7c4a3" stroke-width="2"/>
+
+            <!-- Giun đất -->
+            <path d="M22 218 C 92 186, 138 246, 208 212 C 250 192, 286 218, 322 204"
+                  fill="none" stroke="#f9a8d4" stroke-width="30" stroke-linecap="round"/>
+            <path d="M22 218 C 92 186, 138 246, 208 212 C 250 192, 286 218, 322 204"
+                  fill="none" stroke="#e879a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="2 13" opacity="0.55"/>
+            <path d="M22 218 C 92 186, 138 246, 208 212 C 250 192, 286 218, 322 204"
+                  fill="none" stroke="#f472b6" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+            <text x="46" y="266" fill="#9d174d" font-size="11.5" font-weight="800">Giun đất · da ẩm</text>
+
+            <!-- O2 vào da -->
+            <line x1="78" y1="150" x2="92" y2="190" stroke="#0284c7" stroke-width="3" marker-end="url(#b9O2)"/>
+            <text x="42" y="144" fill="#0369a1" font-size="12" font-weight="800">O₂</text>
+            <line x1="150" y1="152" x2="160" y2="196" stroke="#0284c7" stroke-width="3" marker-end="url(#b9O2)"/>
+            <text x="126" y="146" fill="#0369a1" font-size="12" font-weight="800">O₂</text>
+
+            <!-- CO2 ra -->
+            <line x1="214" y1="188" x2="206" y2="152" stroke="#e11d48" stroke-width="3" marker-end="url(#b9CO2)"/>
+            <text x="214" y="146" fill="#be123c" font-size="12" font-weight="800">CO₂</text>
+
+            <!-- Kính lúp phóng to da -->
+            <circle cx="366" cy="112" r="80" fill="#ffffff" stroke="#0d2b22" stroke-width="4"/>
+            <circle cx="366" cy="112" r="72" fill="#fff7fb" stroke="#fbcfe8" stroke-width="2"/>
+            <line x1="306" y1="176" x2="270" y2="208" stroke="#0d2b22" stroke-width="4"/>
+
+            <!-- Lát cắt da -->
+            <rect x="306" y="104" width="120" height="18" rx="6" fill="#fbcfe8" stroke="#be185d" stroke-width="1.8"/>
+            <text x="366" y="117" text-anchor="middle" fill="#831843" font-size="9.5" font-weight="800">Biểu bì da (ẩm)</text>
+            <path d="M310 140 Q330 128 350 140 T390 140 T422 140" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+            <path d="M310 152 Q330 140 350 152 T390 152 T422 152" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+            <text x="366" y="170" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="800">Mao mạch dưới da</text>
+            <line x1="366" y1="72" x2="366" y2="100" stroke="#0284c7" stroke-width="2.5" marker-end="url(#b9O2)"/>
+            <text x="342" y="66" fill="#0369a1" font-size="10" font-weight="800">O₂ khuếch tán vào</text>
+            <line x1="414" y1="100" x2="414" y2="72" stroke="#e11d48" stroke-width="2.5" marker-end="url(#b9CO2)"/>
+            <text x="392" y="66" fill="#be123c" font-size="10" font-weight="800">CO₂ ra</text>
+
+            <text x="366" y="240" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Da mỏng, ẩm + mạng mao mạch dày</text>
+            <text x="366" y="256" text-anchor="middle" fill="#64748b" font-size="10.5">→ trao đổi khí trực tiếp với môi trường</text>
+        </svg>
+    </div>`;
+}
+
+// Hình 4: Hệ thống ống khí ở côn trùng (Bài 9 - Phần II - Câu 2)
+function getInsectTracheaSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-sky-50/60 rounded-2xl p-4 border border-sky-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-sky-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-bug text-sky-600"></i>
+            Hệ thống ống khí ở côn trùng
+        </div>
+        <svg viewBox="0 0 470 320" class="w-full max-w-[450px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="b9airIn" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"/>
+                </marker>
+                <marker id="b9airOut" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+                    <path d="M0 0 L8 4 L0 8 Z" fill="#e11d48"/>
+                </marker>
+            </defs>
+
+            <!-- Cơ thể côn trùng -->
+            <g>
+                <ellipse cx="140" cy="150" rx="46" ry="88" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+                <ellipse cx="140" cy="62" rx="30" ry="26" fill="#bbf7d0" stroke="#15803d" stroke-width="2.5"/>
+                <path d="M118 44 L100 20 M162 44 L180 20" stroke="#15803d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                <path d="M112 120 L70 138 L60 170 M168 120 L210 138 L220 170" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M112 150 L66 178 L56 212 M168 150 L214 178 L224 212" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M140 238 L140 252" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+                <text x="140" y="300" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="800">Châu chấu (nhìn từ trên)</text>
+            </g>
+
+            <!-- Lỗ thở -->
+            <g fill="#0d2b22">
+                <circle cx="98" cy="96" r="4"/><circle cx="182" cy="96" r="4"/>
+                <circle cx="94" cy="132" r="4"/><circle cx="186" cy="132" r="4"/>
+                <circle cx="96" cy="168" r="4"/><circle cx="184" cy="168" r="4"/>
+                <circle cx="102" cy="204" r="4"/><circle cx="178" cy="204" r="4"/>
+            </g>
+            <line x1="182" y1="132" x2="244" y2="132" stroke="#64748b" stroke-width="1.2"/>
+            <text x="248" y="129" fill="#334155" font-size="10.5" font-weight="700">Lỗ thở</text>
+            <text x="248" y="142" fill="#64748b" font-size="9.5">trên bụng, ngực</text>
+
+            <!-- Mạng ống khí bên trong -->
+            <g stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round">
+                <path d="M98 96 L140 96 M182 96 L140 96"/>
+                <path d="M94 132 L140 128 M186 132 L140 128"/>
+                <path d="M96 168 L140 164 M184 168 L140 164"/>
+                <path d="M102 204 L140 196 M178 204 L140 196"/>
+                <path d="M140 96 L140 196"/>
+            </g>
+            <g stroke="#7dd3fc" stroke-width="1.5" fill="none">
+                <path d="M140 110 L118 118 M140 110 L162 118 M140 140 L112 150 M140 140 L168 150 M140 172 L116 184 M140 172 L164 184"/>
+            </g>
+            <g fill="#0ea5e9">
+                <circle cx="118" cy="118" r="2.2"/><circle cx="162" cy="118" r="2.2"/>
+                <circle cx="112" cy="150" r="2.2"/><circle cx="168" cy="150" r="2.2"/>
+                <circle cx="116" cy="184" r="2.2"/><circle cx="164" cy="184" r="2.2"/>
+            </g>
+
+            <!-- O2 vào / CO2 ra -->
+            <line x1="44" y1="70" x2="80" y2="88" stroke="#0284c7" stroke-width="2.6" marker-end="url(#b9airIn)"/>
+            <text x="22" y="64" fill="#0369a1" font-size="11.5" font-weight="800">O₂ vào</text>
+            <line x1="226" y1="118" x2="244" y2="96" stroke="#e11d48" stroke-width="2.6" marker-end="url(#b9airOut)"/>
+            <text x="240" y="90" fill="#be123c" font-size="11.5" font-weight="800">CO₂ ra</text>
+
+            <!-- Sơ đồ phóng to -->
+            <g transform="translate(268 176)">
+                <rect x="0" y="0" width="180" height="128" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+                <text x="90" y="18" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="800">PHÓNG TO ỐNG KHÍ</text>
+                <path d="M18 59 L74 59" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+                <path d="M74 59 L122 59" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+                <path d="M122 59 L152 59" stroke="#bae6fd" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="160" cy="59" r="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+                <text x="160" y="63" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="800">TB</text>
+                <text x="20" y="40" fill="#075985" font-size="8.4" font-weight="700">Ống khí lớn</text>
+                <text x="70" y="82" fill="#075985" font-size="8.4" font-weight="700">Ống khí nhỏ</text>
+                <text x="114" y="40" fill="#075985" font-size="8.4" font-weight="700">Ống khí tận</text>
+                <text x="90" y="112" text-anchor="middle" fill="#0f172a" font-size="8.6" font-weight="700">O₂ và CO₂ khuếch tán trực tiếp với tế bào</text>
+            </g>
+        </svg>
+    </div>`;
+}
+
+
 // =========================================================================
-// 2. CƠ SỞ DỮ LIỆU CÂU HỎI GỐC (BÀI 6 + BÀI 8)
+// 2. CƠ SỞ DỮ LIỆU CÂU HỎI GỐC (BÀI 9 + BÀI 8)
 // =========================================================================
 
 const originalMCQData = [
-    // ---------------- BÀI 6: HÔ HẤP Ở THỰC VẬT (18 CÂU) ----------------
+    // ---------------- BÀI 9: HÔ HẤP Ở ĐỘNG VẬT (18 CÂU) ----------------
     {
-        uid: "b6_mcq_1", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 1,
-        question: "Ở tế bào nhân thực, quá trình hô hấp tế bào chủ yếu diễn ra trong .........(1).........<br><span class='text-sm font-normal text-slate-600'>Từ/Cụm từ (1) là:</span>",
-        options: ["Lục lạp.", "Ribosome.", "Ti thể.", "Peroxisome."],
-        correct: 2,
-        explanation: "Ở tế bào nhân thực, quá trình hô hấp tế bào (chu trình Krebs và chuỗi truyền electron) diễn ra chủ yếu trong bào quan <b>ti thể</b>."
-    },
-    {
-        uid: "b6_mcq_2", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 2,
-        question: "Trong quá trình hô hấp tế bào, giai đoạn tạo ra nhiều ATP nhất là",
-        options: ["chu trình Krebs.", "chuỗi truyền electron.", "lên men.", "đường phân."],
-        correct: 1,
-        explanation: "Đường phân tạo 2 ATP, chu trình Krebs tạo 2 ATP, còn <b>chuỗi truyền electron</b> hô hấp tạo ra nhiều ATP nhất (khoảng 26 – 28 ATP)."
-    },
-    {
-        uid: "b6_mcq_3", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 3,
-        question: "Khi nói về hô hấp ở thực vật, nhận định nào sau đây là <b>đúng</b>?",
+        uid: "b9_mcq_1", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 1,
+        question: "Sắp xếp các giai đoạn của hô hấp ở động vật sao cho đúng?",
         options: [
-            "Hô hấp sáng giúp tăng lượng sản phẩm quang hợp.",
-            "Thực vật không có cơ quan hô hấp chuyên trách.",
-            "Phần năng lượng hô hấp được thải ra qua dạng nhiệt là hao phí, không cần thiết.",
-            "Phân giải kị khí gồm đường phân, chu trình Krebs và chuỗi chuyền electron."
-        ],
-        correct: 1,
-        explanation: "<b>Thực vật không có cơ quan hô hấp chuyên trách</b> như động vật; quá trình trao đổi khí và hô hấp diễn ra ở mọi cơ quan của cây (rễ, thân, lá, hoa, quả, hạt)."
-    },
-    {
-        uid: "b6_mcq_4", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 4,
-        question: "Hô hấp ở thực vật <b>không</b> có vai trò nào sau đây?",
-        options: [
-            "Tạo H<sub>2</sub>O cung cấp cho quang hợp.",
-            "Tạo ra các hợp chất trung gian cho quá trình đồng hóa trong cơ thể.",
-            "Tạo nhiệt năng để duy trì các hoạt động sống.",
-            "Tạo ATP cung cấp cho mọi hoạt động sống."
-        ],
-        correct: 0,
-        explanation: "Ba vai trò chính của hô hấp ở thực vật là: tạo ATP, tạo nhiệt năng duy trì thân nhiệt và tạo các sản phẩm trung gian cho quá trình tổng hợp chất hữu cơ khác. Nguồn nước cung cấp cho quang hợp chủ yếu do rễ hút từ đất."
-    },
-    {
-        uid: "b6_mcq_5", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 5,
-        question: "Khi nói về hô hấp ở thực vật, phát biểu nào sau đây <b>sai</b>?",
-        options: [
-            "Cường độ hô hấp tỷ lệ thuận với nhiệt độ (trong giới hạn).",
-            "Cường độ hô hấp tỉ lệ nghịch với hàm lượng nước của cơ thể và cơ quan hô hấp.",
-            "Cường độ hô hấp tỷ lệ nghịch với nồng độ CO<sub>2</sub>.",
-            "Phân giải kỵ khí là một cơ chế thích nghi của thực vật."
-        ],
-        correct: 1,
-        explanation: "Nước là dung môi và nguyên liệu trực tiếp tham gia các phản ứng hóa sinh trong hô hấp, nên cường độ hô hấp <b>tỉ lệ thuận</b> (không phải tỉ lệ nghịch) với hàm lượng nước."
-    },
-    {
-        uid: "b6_mcq_6", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 6,
-        question: "Chất nhận e cuối cùng trong chuỗi truyền e của quá trình photphorin hoá oxi hoá là chất nào sau đây?",
-        options: ["O<sub>2</sub>.", "H<sub>2</sub>O.", "NAD<sup>+</sup>.", "Pyruvic acid."],
-        correct: 0,
-        explanation: "Trong chuỗi truyền electron hô hấp hiếu khí ở màng trong ti thể, chất nhận điện tử (electron) cuối cùng là phân tử <b>O<sub>2</sub></b> để kết hợp với H<sup>+</sup> tạo thành H<sub>2</sub>O."
-    },
-    {
-        uid: "b6_mcq_7", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 7,
-        question: "Cho 60 hạt đậu xanh vào một bình thủy tinh, đổ nước ngập hạt. Sau đó ngâm hạt trong nước khoảng 2 – 3 giờ, gạn hết nước ra khỏi bình. Cắm một nhiệt kế vào khối hạt sau đó nút kín bình và đặt bình vào một hộp xốp. Nhiệt độ trong bình thay đổi như thế nào trong 24 giờ?",
-        options: [
-            "Nhiệt độ trong bình tăng dần lên.",
-            "Nhiệt độ trong bình giảm dần đi.",
-            "Nhiệt độ trong bình giữ nguyên.",
-            "Nhiệt độ trong bình lúc đầu giảm, sau đó tăng lên."
-        ],
-        correct: 0,
-        explanation: "Hạt đậu xanh sau khi ngâm nước sẽ hút nước và nảy mầm, cường độ hô hấp diễn ra rất mạnh giải phóng năng lượng dưới dạng nhiệt làm <b>nhiệt độ trong bình tăng dần lên</b>."
-    },
-    {
-        uid: "b6_mcq_8", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 8,
-        question: "Nguyên liệu chủ yếu của quá trình đường phân là",
-        options: ["Sucrose.", "Glycogen.", "Glucose.", "Cellulose."],
-        correct: 2,
-        explanation: "Nguyên liệu trực tiếp đi vào giai đoạn đường phân ở tế bào chất là phân tử đường đơn <b>Glucose</b> (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>)."
-    },
-    {
-        uid: "b6_mcq_9", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 9,
-        question: "Trong quá trình hô hấp, giai đoạn đường phân có đặc điểm là",
-        options: [
-            "kị khí và xảy ra trong ti thể.",
-            "hiếu khí và xảy ra trong ti thể.",
-            "kị khí và xảy ra trong tế bào chất.",
-            "hiếu khí và xảy ra trong tế bào chất."
+            "Thông khí → trao đổi khí ở tế bào → vận chuyển khí → trao đổi khí ở cơ quan → hô hấp tế bào.",
+            "Thông khí → vận chuyển khí → trao đổi khí ở cơ quan → trao đổi khí ở tế bào → hô hấp tế bào.",
+            "Thông khí → trao đổi khí ở cơ quan → vận chuyển khí → trao đổi khí ở tế bào → hô hấp tế bào.",
+            "Thông khí → trao đổi khí ở cơ quan → trao đổi khí ở tế bào → vận chuyển khí → hô hấp tế bào."
         ],
         correct: 2,
-        explanation: "Đường phân xảy ra trong <b>tế bào chất (bào tương)</b> và là giai đoạn <b>kị khí</b> (không cần sự tham gia trực tiếp của O<sub>2</sub>)."
+        explanation: "Hô hấp ở động vật diễn ra theo thứ tự: <b>thông khí</b> (đưa khí vào – ra cơ quan hô hấp) → <b>trao đổi khí ở cơ quan hô hấp</b> (O<sub>2</sub> vào máu, CO<sub>2</sub> ra khỏi máu) → <b>vận chuyển khí</b> nhờ hệ tuần hoàn → <b>trao đổi khí ở tế bào</b> → <b>hô hấp tế bào</b> (tạo ATP)."
     },
     {
-        uid: "b6_mcq_10", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 10,
-        question: "Sơ đồ tóm tắt nào sau đây thể hiện đúng quá trình đường phân?",
+        uid: "b9_mcq_2", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 2,
+        question: "Động vật sau đây trao đổi khí qua ống khí là",
+        options: ["giun đốt, châu chấu.", "lươn, dế mèn.", "ong, gián.", "chim bồ câu, chim cánh cụt."],
+        correct: 2,
+        explanation: "Trao đổi khí qua <b>ống khí</b> là đặc trưng của côn trùng: ong, gián, châu chấu, dế mèn, bướm, kiến… Giun đốt hô hấp qua da, lươn hô hấp qua da và mang, chim hô hấp bằng phổi cùng hệ thống túi khí."
+    },
+    {
+        uid: "b9_mcq_3", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 3,
+        question: "Nhóm động vật trao đổi khí qua mang là",
+        options: ["sinh vật đơn bào.", "côn trùng.", "động vật thủy sinh.", "chim."],
+        correct: 2,
+        explanation: "Mang là cơ quan trao đổi khí của <b>động vật thủy sinh</b> như cá, tôm, cua, trai, ốc… Sinh vật đơn bào trao đổi khí qua bề mặt cơ thể, côn trùng qua ống khí, chim qua phổi và túi khí."
+    },
+    {
+        uid: "b9_mcq_4", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 4,
+        question: "Ghép nội dung ở cột bên phải với nội dung ở cột bên trái để trở thành một câu có nội dung đúng:<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>1. Trao đổi khí qua mang<br>2. Trao đổi khí qua ống khí<br>3. Trao đổi khí qua bề mặt cơ thể<br>4. Trao đổi khí qua phổi</div><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>a. O<sub>2</sub> và CO<sub>2</sub> được khuếch tán qua màng các phế nang trong phổi.<br>b. O<sub>2</sub> trong không khí khuếch tán qua các lỗ thở vào ống khí rồi đến mọi tế bào của cơ thể.<br>c. O<sub>2</sub> và CO<sub>2</sub> được khuếch tán trực tiếp qua màng tế bào hoặc lớp biểu bì bao quanh cơ thể.<br>d. O<sub>2</sub> hoà tan trong nước được khuếch tán vào máu, CO<sub>2</sub> từ máu khuếch tán vào nước khi nước chảy giữa các phiến mỏng của mang.</div>",
         options: [
-            "1 glucose → 2 pyruvic acid + 2 ATP + 2 NADH.",
-            "1 glucose → 2 pyruvic acid + CO<sub>2</sub> + ATP + NADH.",
-            "1 glucose → 2 pyruvic acid + nước + năng lượng.",
-            "1 glucose → 2 CO<sub>2</sub> + nước + 2ATP."
+            "1-a, 2-b, 3-c, 4-d.",
+            "1-d, 2-c, 3-b, 4-a.",
+            "1-d, 2-b, 3-c, 4-a.",
+            "1-a, 2-c, 3-d, 4-b."
         ],
-        correct: 0,
-        explanation: "Kết thúc quá trình đường phân, từ 1 phân tử glucose (6C) bị phân giải thành <b>2 phân tử pyruvic acid (3C), thu được 2 ATP và 2 NADH</b> (chưa giải phóng CO<sub>2</sub>)."
+        correct: 2,
+        explanation: "Ghép đúng: <b>1 – d</b> (mang trao đổi khí nhờ dòng nước chảy qua các phiến mang), <b>2 – b</b> (ống khí dẫn O<sub>2</sub> từ lỗ thở đến mọi tế bào), <b>3 – c</b> (bề mặt cơ thể khuếch tán trực tiếp qua da hoặc lớp biểu bì), <b>4 – a</b> (phổi trao đổi khí qua màng phế nang)."
     },
     {
-        uid: "b6_mcq_11", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 11,
-        question: "Phương trình tổng quát của quá trình hô hấp tế bào với nguyên liệu glucose là .........(1).........<br><span class='text-sm font-normal text-slate-600'>Từ/Cụm từ (1) là:</span>",
+        uid: "b9_mcq_5", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 5,
+        question: "Đơn vị nhỏ nhất trong phổi là",
+        options: ["phế nang.", "phế quản.", "tiểu phế quản.", "khí quản."],
+        correct: 0,
+        explanation: "Trong phổi, khí quản phân nhánh thành phế quản → tiểu phế quản → các <b>phế nang</b>. Phế nang là đơn vị nhỏ nhất, nơi diễn ra trao đổi khí trực tiếp với mao mạch máu."
+    },
+    {
+        uid: "b9_mcq_6", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 6,
+        question: "Các phế quản ở chim được phân nhánh thành các ống khí rất nhỏ được gọi là",
+        options: ["mao mạch khí.", "phế nang.", "tiểu ống khí.", "ống khí tận."],
+        correct: 0,
+        explanation: "Ở phổi chim, các phế quản phân nhánh thành những ống khí rất nhỏ gọi là <b>mao mạch khí</b> (air capillary). Đây là nơi trao đổi khí với mao mạch máu; chim <b>không có phế nang</b>."
+    },
+    {
+        uid: "b9_mcq_7", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 7,
+        question: "Ghép nội dung ở cột bên phải với nội dung ở cột bên trái để trở thành một câu có nội dung đúng:<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>1. Trao đổi khí qua phổi<br>2. Trao đổi khí qua mang<br>3. Trao đổi khí qua ống khí<br>4. Trao đổi khí qua bề mặt cơ thể</div><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>a. Châu chấu, bướm, kiến.<br>b. Cá, cua, trai.<br>c. Giun đất, đỉa, rươi.<br>d. Chó, lợn, thỏ.</div>",
         options: [
-            "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O.",
-            "6CO<sub>2</sub> + 6H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>.",
-            "6CO<sub>2</sub> + 6H<sub>2</sub>O + Q (ATP + nhiệt) → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub>.",
-            "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + Q (ATP + nhiệt)."
+            "1-d, 2-a, 3-c, 4-b.",
+            "1-d, 2-b, 3-a, 4-c.",
+            "1-d, 2-b, 3-c, 4-a.",
+            "1-d, 2-c, 3-a, 4-b."
+        ],
+        correct: 1,
+        explanation: "Ghép đúng: <b>1 – d</b> (chó, lợn, thỏ hô hấp bằng phổi), <b>2 – b</b> (cá, cua, trai hô hấp bằng mang), <b>3 – a</b> (châu chấu, bướm, kiến hô hấp bằng ống khí), <b>4 – c</b> (giun đất, đỉa, rươi hô hấp qua bề mặt cơ thể)."
+    },
+    {
+        uid: "b9_mcq_8", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 8,
+        question: "Nguyên nhân hàng đầu gây ra bệnh về hô hấp là",
+        options: ["ô nhiễm nguồn nước.", "khói thuốc lá.", "hoạt động công nghiệp.", "cháy rừng."],
+        correct: 1,
+        explanation: "Theo Tổ chức Y tế Thế giới, <b>khói thuốc lá</b> là nguyên nhân hàng đầu gây các bệnh về hô hấp (viêm phế quản, khí phế thũng, ung thư phổi…). Ô nhiễm nước không trực tiếp gây bệnh hô hấp; công nghiệp và cháy rừng gây ô nhiễm không khí nhưng không phải nguyên nhân hàng đầu."
+    },
+    {
+        uid: "b9_mcq_9", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 9,
+        question: "Cách nào <b>chưa phù hợp</b> với nguyên tắc giảm sự lây lan của nguồn lây bệnh?",
+        options: [
+            "Đeo khẩu trang đúng cách.",
+            "Hạn chế tập trung đông người.",
+            "Che miệng và mũi khi hắt hơi.",
+            "Giữ vệ sinh môi trường sống, trồng cây xanh."
         ],
         correct: 3,
-        explanation: "Phương trình tổng quát đầy đủ của hô hấp hiếu khí là: <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + Q (năng lượng: ATP + nhiệt)</b>."
+        explanation: "A, B, C là những biện pháp trực tiếp ngăn nguồn lây lan và bảo vệ người xung quanh. <b>D</b> (giữ vệ sinh môi trường sống, trồng cây xanh) giúp cải thiện chất lượng không khí nhưng <b>không trực tiếp</b> ngăn sự lây lan của nguồn bệnh, nên chưa phù hợp với nguyên tắc giảm lây lan."
     },
     {
-        uid: "b6_mcq_12", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 12,
-        question: "Các giai đoạn chính của hô hấp tế bào diễn ra theo trật tự ............(1)............<br><span class='text-sm font-normal text-slate-600'>Từ/Cụm từ (1) là:</span>",
+        uid: "b9_mcq_10", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 10,
+        question: "Nồng độ CO<sub>2</sub> thở ra …(1)… hơn so với hít vào vì một lượng CO<sub>2</sub> khuếch tán từ …(2)… vào phế nang trước khi đi ra khỏi phổi. Các từ/cụm từ cần điền vào vị trí (1), (2) lần lượt là:",
         options: [
-            "Chu trình Krebs → Đường phân → Chuỗi truyền electron hô hấp.",
-            "Đường phân → Chuỗi truyền electron hô hấp → Chu trình Krebs.",
-            "Đường phân → Chu trình Krebs → Chuỗi truyền electron hô hấp.",
-            "Chuỗi truyền electron hô hấp → Chu trình Krebs → Đường phân."
+            "1 – thấp; 2 – mao mạch phổi.",
+            "1 – thấp; 2 – động mạch phổi.",
+            "1 – cao; 2 – mao mạch phổi.",
+            "1 – cao; 2 – động mạch phổi."
         ],
         correct: 2,
-        explanation: "Trật tự 3 giai đoạn chính của hô hấp tế bào hiếu khí là: <b>Đường phân → Chu trình Krebs → Chuỗi truyền electron hô hấp</b>."
+        explanation: "Máu từ mao mạch phổi mang nhiều CO<sub>2</sub> khuếch tán vào phế nang, nên khí thở ra có <b>nồng độ CO<sub>2</sub> cao hơn</b> khí hít vào. CO<sub>2</sub> khuếch tán từ <b>mao mạch phổi</b> vào phế nang."
     },
     {
-        uid: "b6_mcq_13", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 13,
-        question: "Cơ sở khoa học của các biện pháp bảo quản nông sản khô phổ biến hiện nay là làm .........(1).........<br><span class='text-sm font-normal text-slate-600'>Từ/Cụm từ (1) là:</span>",
-        options: [
-            "Tăng nhẹ cường độ hô hấp tế bào.",
-            "Ngưng hoàn toàn quá trình hô hấp tế bào.",
-            "Giảm cường độ hô hấp tế bào tới mức tối thiểu.",
-            "Tăng cường độ hô hấp tế bào tới mức tối đa."
-        ],
-        correct: 2,
-        explanation: "Trong bảo quản nông sản, người ta khống chế độ ẩm, nhiệt độ, thành phần khí để <b>giảm cường độ hô hấp tế bào tới mức tối thiểu</b> (không làm ngưng hoàn toàn vì nếu ngưng hoàn toàn tế bào phôi hạt sẽ chết)."
-    },
-    {
-        uid: "b6_mcq_14", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 14,
-        hasSeedSVG: true,
-        question: "Để tìm hiểu quá trình hô hấp ở thực vật, 1 nhóm học sinh đã bố trí thí nghiệm như hình bên dưới. Dự đoán nào sau đây <b>đúng</b> về kết quả của thí nghiệm này?",
-        options: [
-            "Nước vôi ở ống nghiệm bị hút vào bình chứa hạt.",
-            "Ống nghiệm chứa nước vôi xuất hiện nhiều khói trắng.",
-            "Ống nghiệm chứa nước vôi bị vẩn đục.",
-            "Nút cao su của bình chứa hạt nảy mầm bị bật ra."
-        ],
-        correct: 2,
-        explanation: "Hạt đang nảy mầm hô hấp mạnh thải ra nhiều khí CO<sub>2</sub> tích tụ trong bình. Khi rót nước qua phễu vào bình, nước sẽ đẩy không khí giàu CO<sub>2</sub> qua ống chữ U sục vào ống nghiệm chứa nước vôi trong (Ca(OH)<sub>2</sub>) tạo kết tủa CaCO<sub>3</sub> làm <b>ống nghiệm chứa nước vôi bị vẩn đục</b>."
-    },
-    {
-        uid: "b6_mcq_15", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 15,
-        question: "Trong các phát biểu sau về hô hấp hiếu khí và lên men, có bao nhiêu phát biểu <b>sai</b>?<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>1. Hô hấp hiếu khí cần oxi, còn lên men không cần ôxi.<br>2. Trong hô hấp hiếu khí có chuỗi chuyền điện tử còn lên men thì không.<br>3. Sản phẩm cuối cùng của hô hấp hiếu khí là CO<sub>2</sub> và H<sub>2</sub>O còn của lên men là etanol hoặc axit lactic.<br>4. Hô hấp hiếu khí xảy ra ở tế bào chất còn lên men xảy ra ở ti thể.</div>",
-        options: ["1", "2", "4", "3"],
+        uid: "b9_mcq_11", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 11,
+        question: "Nồng độ O<sub>2</sub> khi thở ra …(1)… hơn so với hít vào phổi là do một lượng O<sub>2</sub> đã …(2)… vào máu trước khi ra khỏi phổi. Các từ/cụm từ cần điền vào vị trí (1), (2) lần lượt là:",
+        options: ["1 – thấp; 2 – khuếch tán.", "1 – thấp; 2 – thẩm thấu.", "1 – cao; 2 – khuếch tán.", "1 – cao; 2 – thẩm thấu."],
         correct: 0,
-        explanation: "Chỉ có <b>1 phát biểu sai</b> là phát biểu <b>(4)</b> vì quá trình lên men hoàn toàn xảy ra ở <b>tế bào chất</b>, còn hô hấp hiếu khí diễn ra chủ yếu ở <b>ti thể</b>. Các phát biểu 1, 2, 3 đều đúng."
+        explanation: "O<sub>2</sub> từ phế nang <b>khuếch tán</b> vào mao mạch phổi nên khí thở ra có <b>nồng độ O<sub>2</sub> thấp hơn</b> khí hít vào. Đây là khuếch tán theo gradient nồng độ, không phải thẩm thấu."
     },
     {
-        uid: "b6_mcq_16", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 16,
-        question: "Có bao nhiêu lí do sau đây làm cho cây trên cạn bị ngập úng lâu ngày thì sẽ chết?<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>(1) Rễ cây thiếu oxi, nên cây hô hấp không bình thường.<br>(2) Lông hút bị chết.<br>(3) Cân bằng nước trong cây bị phá hủy.<br>(4) Cây bị thừa nước tất cả các tế bào đều bị úng nước nên hoạt động kém.</div>",
-        options: ["1.", "2.", "3.", "4."],
-        correct: 2,
-        explanation: "Có <b>3 lí do đúng</b> là <b>(1), (2), (3)</b>. Khi ngập úng lâu ngày, đất thiếu O<sub>2</sub> → rễ phải hô hấp kị khí tạo chất độc và thiếu ATP (1) → tế bào lông hút bị tổn thương và chết, không hình thành lông hút mới (2) → rễ không hút được nước trong khi lá vẫn thoát hơi nước làm mất cân bằng nước và cây héo chết (3). Ý (4) sai."
-    },
-    {
-        uid: "b6_mcq_17", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 17,
-        question: "Để phát hiện hô hấp ở thực vật, một nhóm học sinh đã tiến hành thí nghiệm như sau: Dùng 4 bình cách nhiệt giống nhau đánh số thứ tự 1, 2, 3 và 4. Cả 4 bình đều đựng hạt của một giống lúa: bình 1 chứa 1kg hạt mới nhú mầm, bình 2 chứa 1kg hạt khô, bình 3 chứa 1kg hạt mới nhú mầm đã luộc chín và bình 4 chứa 0,5kg hạt mới nhú mầm. Đậy kín nắp mỗi bình rồi để trong 2 giờ. Biết rằng các điều kiện khác ở 4 bình là như nhau và phù hợp với thí nghiệm. Theo lí thuyết, có bao nhiêu dự đoán sau đây <b>đúng</b> về kết quả thí nghiệm?<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>I. Nhiệt độ ở cả 4 bình đều tăng.<br>II. Nhiệt độ ở bình 1 cao nhất.<br>III. Nồng độ O<sub>2</sub> ở bình 1 và bình 4 đều giảm.<br>IV. Nồng độ O<sub>2</sub> ở bình 3 tăng.</div>",
-        options: ["2", "4", "3", "1"],
-        correct: 0,
-        explanation: "Có <b>2 dự đoán đúng</b> là <b>II và III</b>:<br>• I sai vì bình 3 chứa hạt đã luộc chín (tế bào đã chết) nên không hô hấp, nhiệt độ không tăng.<br>• II đúng vì bình 1 chứa lượng hạt đang nhú mầm lớn nhất (1kg) nên hô hấp tỏa nhiệt nhiều nhất.<br>• III đúng vì bình 1 và bình 4 đều có hạt đang nhú mầm hô hấp mạnh tiêu thụ O<sub>2</sub>.<br>• IV sai vì hạt ở bình 3 đã chết nên nồng độ O<sub>2</sub> không tăng."
-    },
-    {
-        uid: "b6_mcq_18", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 18,
-        question: "Người ta đã tiến hành thí nghiệm để phát hiện hô hấp tạo ra khí CO<sub>2</sub> qua các thao tác sau:<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>(1) Cho 50g các hạt mới nhú mầm vào bình thủy tinh.<br>(2) Vì không khí đó chứa nhiều CO<sub>2</sub> nên làm nước vôi trong bị vẩn đục.<br>(3) Nút chặt bình bằng nút cao su đã gắn ống thủy tinh hình chữ U và phễu thủy tinh.<br>(4) Cho đầu ngoài của ống thủy tinh hình chữ U đặt vào ống nghiệm có chứa nước vôi trong.<br>(5) Nước sẽ đẩy không khí trong bình thủy tinh vào ống nghiệm.<br>(6) Sau 1,5 đến 2 giờ ta rót nước từ từ từng ít một qua phễu vào bình chứa hạt.</div>Các thao tác thí nghiệm được tiến hành theo trình tự đúng là:",
+        uid: "b9_mcq_12", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 12,
+        diagram: "grasshopper",
+        question: "Trong giờ thực hành, bạn A bắt hai con châu chấu và ngâm nước chúng trong 24 giờ với hai tư thế như hình bên dưới (cốc 1: ngâm phần bụng; cốc 2: ngâm phần đầu). Giả sử sức sống và khả năng hô hấp ban đầu của hai con là như nhau. Sau khi lấy ra, con châu chấu trong cốc nào sẽ chết trước?",
         options: [
-            "(1) → (3) → (4) → (6) → (5) → (2).",
-            "(2) → (1) → (3) → (4) → (6) → (5).",
-            "(1) → (2) → (3) → (4) → (5) → (6).",
-            "(2) → (3) → (4) → (1) → (5) → (6)."
+            "Châu chấu trong cốc 1.",
+            "Châu chấu trong cốc 2.",
+            "Cả 2 con chết cùng lúc.",
+            "Cả 2 con đều có sức sống ngang nhau."
         ],
         correct: 0,
-        explanation: "Trình tự tiến hành và hiện tượng chuẩn của thí nghiệm là: Cho hạt vào bình <b>(1)</b> → Nút chặt bình có gắn ống chữ U và phễu <b>(3)</b> → Đặt đầu ống chữ U vào ống nghiệm nước vôi trong <b>(4)</b> → Chờ 1,5–2h rồi rót nước qua phễu <b>(6)</b> → Nước đẩy khí trong bình sang ống nghiệm <b>(5)</b> → Khí giàu CO<sub>2</sub> làm nước vôi trong vẩn đục <b>(2)</b>."
+        explanation: "Châu chấu trao đổi khí qua hệ thống ống khí, các <b>lỗ thở nằm dọc hai bên bụng và ngực</b>. Ở cốc 1, phần bụng bị ngâm trong nước làm lỗ thở bị bịt kín → không lấy được O<sub>2</sub>, không thải được CO<sub>2</sub> nên con châu chấu này chết trước. Cốc 2 chỉ ngâm phần đầu, lỗ thở vẫn tiếp xúc với không khí nên sống lâu hơn."
+    },
+    {
+        uid: "b9_mcq_13", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 13,
+        question: "Cá xương có thể lấy được hơn 80% lượng O<sub>2</sub> của nước đi qua mang vì dòng nước chảy một chiều liên tục qua mang và dòng máu chảy trong mao mạch …(1)… và …(2)… với dòng nước. Các từ/cụm từ cần điền vào vị trí (1), (2) lần lượt là:",
+        options: ["1 – xuyên ngang; 2 – cùng chiều.", "1 – xuyên ngang; 2 – ngược chiều.", "1 – song song; 2 – cùng chiều.", "1 – song song; 2 – ngược chiều."],
+        correct: 3,
+        explanation: "Trong phiến mang, dòng máu chảy trong mao mạch <b>song song</b> với các phiến mang và <b>ngược chiều</b> với dòng nước. Dòng ngược chiều duy trì gradient nồng độ O<sub>2</sub> dọc suốt chiều dài phiến mang, giúp cá lấy được hơn 80% O<sub>2</sub> hòa tan trong nước."
+    },
+    {
+        uid: "b9_mcq_14", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 14,
+        question: "Ý nào sau đây về nồng độ O<sub>2</sub> và CO<sub>2</sub> là <b>không đúng</b>?",
+        options: [
+            "Nồng độ O<sub>2</sub> trong tế bào thấp hơn ở ngoài cơ thể.",
+            "Trong tế bào, nồng độ CO<sub>2</sub> cao so với ở ngoài cơ thể.",
+            "Nồng độ O<sub>2</sub> và CO<sub>2</sub> trong tế bào cao hơn ở ngoài cơ thể.",
+            "Trong tế bào, nồng độ O<sub>2</sub> thấp còn CO<sub>2</sub> cao hơn so với ở ngoài cơ thể."
+        ],
+        correct: 2,
+        explanation: "Tế bào liên tục tiêu thụ O<sub>2</sub> và sinh ra CO<sub>2</sub> nên <b>O<sub>2</sub> trong tế bào thấp hơn</b> và <b>CO<sub>2</sub> trong tế bào cao hơn</b> so với môi trường ngoài. Vì vậy phát biểu C (cả O<sub>2</sub> và CO<sub>2</sub> đều cao hơn) là <b>sai</b>."
+    },
+    {
+        uid: "b9_mcq_15", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 15,
+        question: "Vai trò <b>không đúng</b> khi nói về hô hấp ở động vật là:<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>1. Cung cấp năng lượng cho toàn bộ hoạt động của cơ thể.<br>2. Cung cấp O<sub>2</sub> cho tế bào tạo năng lượng.<br>3. Mang CO<sub>2</sub> từ tế bào đến cơ quan hô hấp.<br>4. Cung cấp các sản phẩm trung gian cho quá trình đồng hóa các chất.</div>",
+        options: ["(2), (3)", "(3), (4)", "(3)", "(4)"],
+        correct: 3,
+        explanation: "Hô hấp ở động vật có vai trò cung cấp năng lượng (ATP, nhiệt) cho hoạt động sống, lấy O<sub>2</sub> cung cấp cho tế bào và mang CO<sub>2</sub> từ tế bào đến cơ quan hô hấp để thải ra ngoài. Việc tạo <b>sản phẩm trung gian cho quá trình đồng hóa</b> là vai trò điển hình của hô hấp ở thực vật, không phải vai trò của hô hấp ở động vật → <b>(4)</b> không đúng."
+    },
+    {
+        uid: "b9_mcq_16", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 16,
+        question: "Mang cá có nhiều cung mang và mỗi cung mang gồm nhiều phiến mang mỏng là để",
+        options: [
+            "tăng số lượng mang.",
+            "giảm tác động quá mạnh của dòng nước.",
+            "tăng kích thước cho mang.",
+            "tăng diện tích trao đổi khí của mang."
+        ],
+        correct: 3,
+        explanation: "Cấu trúc nhiều cung mang, mỗi cung mang gồm nhiều phiến mang mỏng xếp song song làm <b>tăng diện tích bề mặt trao đổi khí</b> của mang, đồng thời giữ cho dòng nước chảy sát bề mặt phiến mang, nâng cao hiệu quả trao đổi khí."
+    },
+    {
+        uid: "b9_mcq_17", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 17,
+        question: "Đặc điểm phổi của chim có cấu tạo khác với phổi của thú là",
+        options: ["phế quản phân nhánh nhiều.", "khí quản dài.", "có nhiều phế nang.", "có nhiều túi khí."],
+        correct: 3,
+        explanation: "Phổi chim được cấu tạo từ hệ thống ống khí và các <b>túi khí</b> thông với phổi, không có phế nang. Hệ thống túi khí giúp không khí chảy một chiều liên tục qua phổi, nhờ đó chim hô hấp hiệu quả nhất trong các động vật có xương sống trên cạn."
+    },
+    {
+        uid: "b9_mcq_18", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", num: 18,
+        question: "Sự thông khí ở phổi của bò sát, chim và thú chủ yếu nhờ",
+        options: [
+            "sự nâng lên và hạ xuống của thềm miệng.",
+            "các cơ hô hấp làm thay đổi thể tích lồng ngực hoặc khoang bụng.",
+            "sự vận động của các chi.",
+            "sự vận động của toàn bộ hệ cơ."
+        ],
+        correct: 1,
+        explanation: "Ở bò sát, chim và thú, sự thông khí ở phổi chủ yếu nhờ <b>các cơ hô hấp</b> (cơ liên sườn, cơ hoành, cơ bụng…) làm <b>thay đổi thể tích lồng ngực hoặc khoang bụng</b>. Nâng lên – hạ xuống của thềm miệng là cách thông khí ở lưỡng cư."
     },
 
     // ---------------- BÀI 8: DINH DƯỠNG & TIÊU HÓA Ở ĐỘNG VẬT (18 CÂU) ----------------
@@ -592,131 +643,131 @@ const originalMCQData = [
 ];
 
 // =========================================================================
-// 3. DỮ LIỆU PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (BÀI 6 + BÀI 8 = 8 CÂU LỚN)
+// 3. DỮ LIỆU PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (BÀI 9 + BÀI 8 = 8 CÂU LỚN)
 // =========================================================================
 const originalTFData = [
-    // ---------------- BÀI 6: HÔ HẤP Ở THỰC VẬT (4 CÂU ĐÚNG/SAI) ----------------
+    // ---------------- BÀI 9: HÔ HẤP Ở ĐỘNG VẬT (4 CÂU ĐÚNG/SAI) ----------------
     {
-        uid: "b6_tf_1", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 1",
-        prompt: "Người ta giữ khoai tây một tuần trong không khí sạch, sau đó giữ một tuần trong nitơ sạch, rồi lại giữ một tuần trong không khí sạch. Lượng CO<sub>2</sub> giải phóng ra trong thí nghiệm được biểu diễn ở đồ thị bên. Giải thích kết quả và cho biết mỗi nhận định sau đây Đúng hay Sai?",
-        diagramType: "potatoGraph",
+        uid: "b9_tf_1", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 1",
+        prompt: "Hình sau đây mô tả quá trình hô hấp ở Giun đất. Qua quá trình hô hấp ở động vật và hình minh họa dưới đây, mệnh đề nào đúng, mệnh đề nào sai?",
+        diagramType: "earthworm",
         statements: [
             {
                 label: "a",
-                text: "Quá trình hô hấp làm chất lượng nông sản bị giảm.",
+                text: "Sơ đồ vận chuyển khí: O<sub>2</sub> ngoài da → máu → tế bào; CO<sub>2</sub> tế bào → máu → da ra ngoài.",
                 isTrue: true,
-                explanation: "<b>Đúng.</b> Hô hấp phân giải các chất hữu cơ dự trữ (tinh bột, đường, vitamin...) trong nông sản nên làm giảm khối lượng và chất lượng nông sản."
+                explanation: "<b>Đúng.</b> Giun đất trao đổi khí qua da: O<sub>2</sub> khuếch tán qua da ẩm vào mạng mao mạch dưới da rồi theo máu đến tế bào; CO<sub>2</sub> từ tế bào theo máu ra da và khuếch tán ra môi trường."
             },
             {
                 label: "b",
-                text: "Ở tuần 1 quá trình hô hấp hiếu khí bình thường.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Trong tuần 1, khoai tây được giữ trong không khí sạch (đủ O<sub>2</sub>) nên diễn ra hô hấp hiếu khí bình thường, lượng CO<sub>2</sub> thải ra ổn định."
+                text: "Da giun đất luôn phải khô ráo để quá trình trao đổi khí diễn ra dễ dàng hơn.",
+                isTrue: false,
+                explanation: "<b>Sai.</b> Da giun đất phải <b>ẩm ướt</b> thì O<sub>2</sub> và CO<sub>2</sub> mới hòa tan và khuếch tán qua được. Da khô sẽ cản trở trao đổi khí và giun đất có thể chết."
             },
             {
                 label: "c",
-                text: "Ở tuần 2 xảy ra giai đoạn đầu hô hấp hiếu khí, giai đoạn sau chỉ xảy ra hô hấp kị khí.",
-                isTrue: false,
-                explanation: "<b>Sai.</b> Ở tuần 2 trong môi trường nitơ sạch hoàn toàn không có O<sub>2</sub> nên không xảy ra hô hấp hiếu khí mà tế bào khoai tây chuyển sang lên men tạo acid lactic (quá trình lên men lactic không giải phóng CO<sub>2</sub> nên đồ thị lượng CO<sub>2</sub> hạ sát xuống trục hoành)."
+                text: "Giun đất hô hấp qua bề mặt cơ thể, bề mặt trao đổi khí là da.",
+                isTrue: true,
+                explanation: "<b>Đúng.</b> Giun đất không có cơ quan hô hấp chuyên trách, bề mặt trao đổi khí chính là <b>da</b> (bề mặt cơ thể)."
             },
             {
                 label: "d",
-                text: "Ở tuần 3 giai đoạn đầu, các mô có oxi sẽ đẩy mạnh oxi hóa glucozơ chuyển thành acid pyruvic tham gia vào chu trình Krebs → có sự tăng cao hàm lượng CO<sub>2</sub> thải ra, sau đó quá trình hô hấp hiếu khí bình thường → lượng CO<sub>2</sub> ổn định trở lại.",
+                text: "Dưới da có nhiều hệ thống mạch máu có chứa sắc tố hô hấp.",
                 isTrue: true,
-                explanation: "<b>Đúng.</b> Khi đưa trở lại không khí sạch ở đầu tuần 3, lượng sản phẩm trung gian tích lũy trong giai đoạn kị khí và glucose được oxi hóa mạnh mẽ qua chu trình Krebs làm lượng CO<sub>2</sub> tăng vọt, sau đó trở về mức hô hấp hiếu khí ổn định như tuần 1."
+                explanation: "<b>Đúng.</b> Dưới da giun đất có mạng mao mạch dày đặc; máu chứa sắc tố hô hấp (hemoglobin) giúp vận chuyển O<sub>2</sub> hiệu quả."
             }
         ]
     },
     {
-        uid: "b6_tf_2", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 2",
-        prompt: "Khi nói về hô hấp ở thực vật, mỗi phát biểu sau đây là Đúng hay Sai?",
-        diagramType: null,
+        uid: "b9_tf_2", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 2",
+        prompt: "Hình sau đây mô tả quá trình trao đổi khí ở côn trùng. Dựa vào hình ảnh, em hãy cho biết phát biểu nào đúng, phát biểu nào sai?",
+        diagramType: "insectTrachea",
         statements: [
             {
                 label: "a",
-                text: "Hô hấp thực chất là một chuỗi phản ứng oxy hóa khử phân giải chất hữu cơ.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Hô hấp tế bào là một chuỗi các phản ứng oxi hóa – khử sinh học phân giải chất hữu cơ phức tạp thành CO<sub>2</sub> và H<sub>2</sub>O."
+                text: "Sự thông khí diễn ra theo trình từ: O<sub>2</sub> ngoài → lỗ thở → ống khí lớn → ống khí tận → ống khí nhỏ → tế bào; CO<sub>2</sub> → ống khí nhỏ → ống khí tận → ống khí lớn → lỗ thở ra ngoài.",
+                isTrue: false,
+                explanation: "<b>Sai.</b> Trình tự đúng là: lỗ thở → ống khí lớn → <b>ống khí nhỏ</b> → <b>ống khí tận</b> → tế bào. Ống khí tận là nhánh nhỏ nhất, tiếp xúc trực tiếp với tế bào, nên không thể đứng trước ống khí nhỏ."
             },
             {
                 label: "b",
-                text: "Hô hấp phá vỡ các liên kết trong các chất hữu cơ để giải phóng năng lượng, toàn bộ năng lượng được giải phóng sẽ được tích lũy trong phân tử ATP.",
+                text: "Các ống khí thông với bên ngoài thông qua các lỗ thở trên mũi.",
                 isTrue: false,
-                explanation: "<b>Sai.</b> Không phải toàn bộ năng lượng đều tích lũy trong ATP; chỉ khoảng 40 – 50% năng lượng được tích lũy trong phân tử ATP, phần còn lại tỏa ra dưới dạng nhiệt năng."
+                explanation: "<b>Sai.</b> Các ống khí thông với bên ngoài qua <b>lỗ thở (spiracle)</b> nằm dọc hai bên bụng và ngực, không phải trên mũi."
             },
             {
                 label: "c",
-                text: "Bào quan thực hiện hô hấp chủ yếu ở thực vật là ti thể và lục lạp.",
-                isTrue: false,
-                explanation: "<b>Sai.</b> Bào quan thực hiện hô hấp chủ yếu ở thực vật là <b>ti thể</b> (lục lạp là bào quan thực hiện quang hợp)."
+                text: "Tốc độ vận chuyển khí ở côn trùng nhanh và ít tốn năng lượng hơn do không cần thông qua hệ tuần hoàn (máu).",
+                isTrue: true,
+                explanation: "<b>Đúng.</b> Ống khí dẫn không khí trực tiếp đến từng tế bào nên không cần hệ tuần hoàn vận chuyển khí; nhờ vậy tốc độ vận chuyển khí nhanh và ít tiêu tốn năng lượng hơn."
             },
             {
                 label: "d",
-                text: "Hô hấp ở rễ mạnh vì tế bào rễ cần nhiều năng lượng để hút khoáng chủ động.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Quá trình hấp thụ khoáng chủ động ở các tế bào lông hút của rễ tiêu tốn rất nhiều năng lượng ATP nên rễ có cường độ hô hấp rất mạnh."
+                text: "Lỗ thở là nơi trực tiếp trao đổi khí O<sub>2</sub> và CO<sub>2</sub> với tế bào theo nguyên lí khuếch tán.",
+                isTrue: false,
+                explanation: "<b>Sai.</b> Lỗ thở chỉ là cửa vào – ra của không khí. Nơi <b>trực tiếp trao đổi khí</b> với tế bào là các <b>ống khí tận</b> nằm sát tế bào."
             }
         ]
     },
     {
-        uid: "b6_tf_3", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 3",
-        prompt: "Khi nói về lên men kị khí ở thực vật, mỗi phát biểu sau đây là Đúng hay Sai?",
+        uid: "b9_tf_3", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 3",
+        prompt: "Mỗi nhận định sau là đúng hay sai khi nói về sự hô hấp ở động vật?",
         diagramType: null,
         statements: [
             {
                 label: "a",
-                text: "Khi tế bào thiếu oxygen thì quá trình đường phân sẽ bị ngưng trệ đầu tiên.",
+                text: "Sự thông khí ở phổi của bò sát, chim và thú chủ yếu nhờ sự nâng lên và hạ xuống của thềm miệng.",
                 isTrue: false,
-                explanation: "<b>Sai.</b> Đường phân là giai đoạn kị khí (không cần O<sub>2</sub>) nên vẫn diễn ra; giai đoạn bị ngưng trệ đầu tiên khi thiếu O<sub>2</sub> là chuỗi truyền electron và chu trình Krebs trong ti thể."
+                explanation: "<b>Sai.</b> Nâng lên – hạ xuống của thềm miệng là cách thông khí ở <b>lưỡng cư</b>. Ở bò sát, chim và thú, thông khí nhờ các cơ hô hấp làm thay đổi thể tích lồng ngực hoặc khoang bụng."
             },
             {
                 label: "b",
-                text: "Hiệu quả chuyển hóa năng lượng của lên men cao hơn hô hấp hiếu khí.",
+                text: "Cơ quan trao đổi khí hiệu quả nhất là phổi của người.",
                 isTrue: false,
-                explanation: "<b>Sai.</b> Hiệu quả năng lượng của lên men rất thấp (chỉ tạo 2 ATP/1 glucose), thấp hơn nhiều lần so với hô hấp hiếu khí (30 – 32 ATP/1 glucose)."
+                explanation: "<b>Sai.</b> Cơ quan trao đổi khí hiệu quả nhất là <b>phổi của chim</b>: không khí chảy một chiều liên tục qua phổi nhờ hệ thống túi khí, không có khí cặn."
             },
             {
                 label: "c",
-                text: "Giai đoạn đường phân diễn ra ở tế bào chất, giai đoạn lên men xảy ra ở ti thể.",
+                text: "Động vật có phổi không hô hấp dưới nước được là do phổi không thải được CO<sub>2</sub> trong nước.",
                 isTrue: false,
-                explanation: "<b>Sai.</b> Cả giai đoạn đường phân và giai đoạn lên men đều diễn ra ở <b>tế bào chất</b>."
+                explanation: "<b>Sai.</b> Nguyên nhân chính là phổi <b>không lấy được O<sub>2</sub></b>: hàm lượng O<sub>2</sub> hòa tan trong nước rất thấp và phổi là cơ quan trao đổi khí với không khí, không thích nghi với môi trường nước."
             },
             {
                 label: "d",
-                text: "Quá trình lên men rượu và lên men lactic đều giải phóng CO<sub>2</sub>.",
-                isTrue: false,
-                explanation: "<b>Sai.</b> Chỉ có lên men rượu (ethanol) mới giải phóng khí CO<sub>2</sub>, còn lên men lactic tạo ra acid lactic hoàn toàn không giải phóng CO<sub>2</sub>."
+                text: "Ếch đồng trao đổi khí với môi trường vừa qua phổi vừa qua da.",
+                isTrue: true,
+                explanation: "<b>Đúng.</b> Ếch đồng hô hấp bằng cả phổi và da; khi sống dưới nước, trao đổi khí chủ yếu qua da ẩm."
             }
         ]
     },
     {
-        uid: "b6_tf_4", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 4",
-        prompt: "Khi nói về ứng dụng của hô hấp ở thực vật, mỗi phát biểu sau đây là Đúng hay Sai?",
+        uid: "b9_tf_4", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 4",
+        prompt: "Khi nói về nguyên nhân khiến hiệu quả hoạt động hô hấp của chim là cao nhất so với các động vật có xương sống trên cạn, mỗi lí giải sau đây là đúng hay sai?",
         diagramType: null,
         statements: [
             {
                 label: "a",
-                text: "Để bảo quản hạt cần phơi khô hạt để giảm độ ẩm, qua đó giảm cường độ hô hấp.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Phơi khô hạt đưa độ ẩm về mức an toàn (khoảng 10 – 13%) giúp hạn chế tối đa cường độ hô hấp, tránh hạt nảy mầm hoặc mốc hỏng."
+                text: "Dòng khí qua phổi song song và ngược chiều với dòng máu.",
+                isTrue: false,
+                explanation: "<b>Sai.</b> Dòng khí qua phổi chim <b>ngược chiều</b> với dòng máu trong mao mạch (không song song cùng chiều). Chính dòng ngược chiều giúp duy trì gradient và tăng hiệu quả trao đổi khí."
             },
             {
                 label: "b",
-                text: "Quá trình hô hấp làm nhiệt độ môi trường bảo quản tăng.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Một phần lớn năng lượng giải phóng từ hô hấp tỏa ra dưới dạng nhiệt làm tăng nhiệt độ kho bảo quản."
+                text: "Chim sống trên cao nên sử dụng được không khí sạch, giàu O<sub>2</sub> hơn.",
+                isTrue: false,
+                explanation: "<b>Sai.</b> Càng lên cao, không khí càng loãng, áp suất O<sub>2</sub> càng giảm. Hiệu quả hô hấp của chim không đến từ việc sống trên cao."
             },
             {
                 label: "c",
-                text: "Ở hạt khô, nếu được tăng độ ẩm thì sẽ tăng cường độ hô hấp của hạt.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Nước kích hoạt các enzyme thủy phân và hô hấp trong hạt, làm cường độ hô hấp tăng mạnh."
+                text: "Do phổi chứa rất nhiều phế nang nên diện tích bề mặt trao đổi khí rất lớn.",
+                isTrue: false,
+                explanation: "<b>Sai.</b> Phổi chim <b>không có phế nang</b>. Phổi chim gồm hệ thống ống khí và mao mạch khí cùng các túi khí, tạo dòng khí một chiều liên tục."
             },
             {
                 label: "d",
-                text: "Để bảo quản rau tươi, cần sấy khô trước khi đem vào tủ lạnh.",
-                isTrue: false,
-                explanation: "<b>Sai.</b> Rau tươi có hàm lượng nước tự nhiên cao, nếu đem sấy khô sẽ làm dập nát mô, mất nước và hỏng rau; bảo quản rau tươi chỉ cần để ráo nước bề mặt và giữ trong túi đục lỗ ở ngăn mát tủ lạnh."
+                text: "Khi hít vào và thở ra đều có không khí giàu O<sub>2</sub> đi qua phổi, không có khí cặn.",
+                isTrue: true,
+                explanation: "<b>Đúng.</b> Nhờ hệ thống túi khí, khi hít vào và cả khi thở ra đều có không khí giàu O<sub>2</sub> đi qua phổi; phổi chim gần như không có khí cặn nên hiệu quả trao đổi khí cao nhất."
             }
         ]
     },
@@ -849,49 +900,67 @@ const originalTFData = [
 ];
 
 // =========================================================================
-// 4. DỮ LIỆU PHẦN III: TRẢ LỜI NGẮN (BÀI 6 + BÀI 8 = 6 CÂU)
+// 4. DỮ LIỆU PHẦN III: TRẢ LỜI NGẮN (BÀI 9 + BÀI 8 = 7 CÂU)
 // =========================================================================
 const originalSAData = [
-    // ---------------- BÀI 6: HÔ HẤP Ở THỰC VẬT (3 CÂU) ----------------
+    // ---------------- BÀI 9: HÔ HẤP Ở ĐỘNG VẬT (4 CÂU) ----------------
     {
-        uid: "b6_sa_1", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 1",
-        question: "Trong số các chất sau đây: <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, O<sub>2</sub>, CO<sub>2</sub>, H<sub>2</sub>O</b>. Có bao nhiêu chất là <b>nguyên liệu</b> của hô hấp?",
+        uid: "b9_sa_1", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 1",
+        question: "Cho các tác nhân sau: <b>virus, vi khuẩn, nicotin, bụi, nấm mốc và các khí độc hại</b>. Trong không khí bị ô nhiễm chứa bao nhiêu tác nhân gây bệnh nêu trên?",
         items: [
-            { text: "1. C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (Glucose)", isTarget: true, note: "Nguyên liệu hữu cơ chính của quá trình hô hấp tế bào." },
-            { text: "2. O<sub>2</sub> (Oxygen)", isTarget: true, note: "Nguyên liệu oxi hóa (chất nhận electron cuối cùng trong chuỗi truyền e)." },
-            { text: "3. CO<sub>2</sub> (Carbon dioxide)", isTarget: false, note: "Là sản phẩm thải của quá trình hô hấp, không phải nguyên liệu." },
-            { text: "4. H<sub>2</sub>O (Nước)", isTarget: false, note: "Theo PTTQ rút gọn SGK (C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Q) thì H₂O là sản phẩm. (Lưu ý: Nếu xét PTTQ đầy đủ có 6H₂O tham gia chu trình Krebs thì có thể tính là 3 chất, nhưng đáp án chuẩn phổ thông theo PTTQ rút gọn là 2 chất: C₆H₁₂O₆ và O₂)." }
+            { text: "1. Virus", isTarget: true, note: "Tác nhân sinh học gây viêm đường hô hấp (cúm, SARS-CoV-2…)." },
+            { text: "2. Vi khuẩn", isTarget: true, note: "Tác nhân sinh học gây viêm họng, viêm phổi, lao…" },
+            { text: "3. Nicotin", isTarget: true, note: "Chất độc trong khói thuốc lá, gây tổn thương niêm mạc đường hô hấp." },
+            { text: "4. Bụi", isTarget: true, note: "Tác nhân vật lí, gây kích ứng và bít tắc đường thở, mang theo vi sinh vật." },
+            { text: "5. Nấm mốc", isTarget: true, note: "Tác nhân sinh học gây dị ứng và bệnh phổi do nấm." },
+            { text: "6. Các khí độc hại", isTarget: true, note: "Tác nhân hóa học (SO₂, NO₂, CO…) gây viêm và tổn thương phổi." }
         ],
-        correctAnswer: 2,
-        maxChoices: 4,
-        explanation: "Theo phương trình tổng quát chuẩn SGK: <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O + Q (ATP + nhiệt)</b>, có <b>2 chất</b> là nguyên liệu chính của hô hấp gồm: <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> và O<sub>2</sub></b>."
+        correctAnswer: 6,
+        maxChoices: 6,
+        explanation: "Cả <b>6 tác nhân</b> đều có thể có trong không khí bị ô nhiễm và đều gây bệnh về hô hấp: virus, vi khuẩn, nấm mốc (tác nhân sinh học); bụi (tác nhân vật lí); nicotin và các khí độc hại (tác nhân hóa học)."
     },
     {
-        uid: "b6_sa_2", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 2",
-        question: "Trong số các chất sau đây: <b>C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, O<sub>2</sub>, CO<sub>2</sub>, H<sub>2</sub>O, ATP</b>. Có bao nhiêu chất là <b>sản phẩm chính</b> của hô hấp?",
+        uid: "b9_sa_2", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 2",
+        question: "Cho các chất hóa học: <b>CO, tar, nicotin, hydrogen cyanide, acrolein và hemoglobin</b>. Có bao nhiêu chất hóa học có trong khói thuốc lá?",
         items: [
-            { text: "1. C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>", isTarget: false, note: "Là nguyên liệu của hô hấp." },
-            { text: "2. O<sub>2</sub>", isTarget: false, note: "Là nguyên liệu của hô hấp." },
-            { text: "3. CO<sub>2</sub>", isTarget: true, note: "Sản phẩm của quá trình khử carboxyl trong chu trình Krebs." },
-            { text: "4. H<sub>2</sub>O", isTarget: true, note: "Sản phẩm tạo thành ở cuối chuỗi truyền electron." },
-            { text: "5. ATP", isTarget: true, note: "Sản phẩm năng lượng sinh học quan trọng nhất của hô hấp tế bào." }
+            { text: "1. CO (carbon monoxide)", isTarget: true, note: "Có trong khói thuốc lá; chiếm chỗ của O₂ trên hemoglobin." },
+            { text: "2. Tar (hắc ín)", isTarget: true, note: "Có trong khói thuốc lá; bám vào phổi, gây ung thư." },
+            { text: "3. Nicotin", isTarget: true, note: "Có trong khói thuốc lá; gây nghiện và co mạch." },
+            { text: "4. Hydrogen cyanide (HCN)", isTarget: true, note: "Có trong khói thuốc lá; ức chế hô hấp tế bào." },
+            { text: "5. Acrolein", isTarget: true, note: "Có trong khói thuốc lá; kích ứng mạnh đường hô hấp." },
+            { text: "6. Hemoglobin", isTarget: false, note: "Không có trong khói thuốc lá: đây là sắc tố hô hấp trong hồng cầu của máu." }
         ],
-        correctAnswer: 3,
-        maxChoices: 5,
-        explanation: "Có <b>3 chất</b> là sản phẩm chính của quá trình hô hấp tế bào gồm: <b>CO<sub>2</sub>, H<sub>2</sub>O và ATP</b>."
+        correctAnswer: 5,
+        maxChoices: 6,
+        explanation: "Có <b>5 chất</b> hóa học trong khói thuốc lá là: <b>CO, tar, nicotin, hydrogen cyanide và acrolein</b>. <b>Hemoglobin</b> là sắc tố hô hấp có trong hồng cầu, không phải thành phần của khói thuốc lá."
     },
     {
-        uid: "b6_sa_3", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 3",
-        question: "Trong số các nhân tố sau đây: <b>Hàm lượng nước, Nhiệt độ, Nồng độ O<sub>2</sub>, Nồng độ CO<sub>2</sub></b>. Có bao nhiêu nhân tố <b>càng tăng thì cường độ hô hấp càng giảm</b>?",
+        uid: "b9_sa_3", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 3",
+        question: "Có bao nhiêu động vật có hệ thống túi khí thông với phổi trong các loài sau đây?",
         items: [
-            { text: "1. Hàm lượng nước", isTarget: false, note: "Khi hàm lượng nước tăng (đến mức bão hòa sinh lý) thì cường độ hô hấp tăng." },
-            { text: "2. Nhiệt độ", isTarget: false, note: "Trong giới hạn sinh lý (tới nhiệt độ tối ưu), nhiệt độ tăng thì cường độ hô hấp tăng." },
-            { text: "3. Nồng độ O<sub>2</sub>", isTarget: false, note: "Nồng độ O₂ tăng (đến ngưỡng bão hòa) giúp thúc đẩy hô hấp hiếu khí." },
-            { text: "4. Nồng độ CO<sub>2</sub>", isTarget: true, note: "Thỏa mãn: CO₂ là sản phẩm cuối của hô hấp, nồng độ CO₂ trong môi trường càng tăng cao thì phản ứng hô hấp càng bị ức chế (cường độ hô hấp càng giảm)." }
+            { text: "(1) Sư tử", isTarget: false, note: "Thú: hô hấp bằng phổi và cơ hoành, không có túi khí." },
+            { text: "(2) Chim bồ câu", isTarget: true, note: "Chim: phổi thông với hệ thống túi khí, không khí lưu thông một chiều." },
+            { text: "(3) Sóc", isTarget: false, note: "Thú: hô hấp bằng phổi, không có túi khí." },
+            { text: "(4) Ếch nhái", isTarget: false, note: "Lưỡng cư: hô hấp bằng phổi và da, không có túi khí." },
+            { text: "(5) Châu chấu", isTarget: false, note: "Côn trùng: có ống khí và túi khí nhưng túi khí thông với ống khí, không thông với phổi (châu chấu không có phổi)." },
+            { text: "(6) Cá chép", isTarget: false, note: "Cá: hô hấp bằng mang, không có phổi và túi khí." }
         ],
         correctAnswer: 1,
+        maxChoices: 6,
+        explanation: "Chỉ có <b>1 loài</b> là <b>chim bồ câu</b>: phổi của chim thông với hệ thống túi khí giúp không khí chảy một chiều liên tục qua phổi. Các loài còn lại không có hệ thống túi khí thông với phổi."
+    },
+    {
+        uid: "b9_sa_4", topic: "b9", topicBadge: "Bài 9 • Hô hấp ĐV", title: "Câu 4",
+        question: "Khi nói về khói thuốc lá, có bao nhiêu phát biểu sau đây <b>sai</b>?",
+        items: [
+            { text: "(1) Chứa nhiều chất gây tác động xấu đến đường hô hấp như nicotin, CO, acrolein…", isTarget: false, note: "Phát biểu ĐÚNG." },
+            { text: "(2) Chỉ gây ảnh hưởng trực tiếp đối với những người sử dụng thuốc lá.", isTarget: true, note: "Phát biểu SAI: người hút thuốc thụ động cũng bị ảnh hưởng, thậm chí nặng hơn." },
+            { text: "(3) Là tác nhân sinh học gây ra các bệnh về hô hấp như viêm khí quản, phế quản, ung thư phổi…", isTarget: true, note: "Phát biểu SAI: khói thuốc lá gồm các chất hóa học, không phải tác nhân sinh học." },
+            { text: "(4) Các chất chứa trong khói thuốc lá không có khả năng gây nghiện.", isTarget: true, note: "Phát biểu SAI: nicotin trong khói thuốc lá gây nghiện." }
+        ],
+        correctAnswer: 3,
         maxChoices: 4,
-        explanation: "Chỉ có <b>1 nhân tố</b> là <b>Nồng độ CO<sub>2</sub></b>: Nồng độ CO<sub>2</sub> trong môi trường càng tăng cao (vượt mức bình thường 0,03%) thì càng ức chế quá trình hô hấp, làm cường độ hô hấp giảm."
+        explanation: "Có <b>3 phát biểu sai</b> là <b>(2), (3) và (4)</b>: khói thuốc lá ảnh hưởng cả người hút thụ động; đây là tác nhân hóa học (không phải sinh học); và nicotin gây nghiện."
     },
 
     // ---------------- BÀI 8: DINH DƯỠNG & TIÊU HÓA Ở ĐỘNG VẬT (3 CÂU) ----------------

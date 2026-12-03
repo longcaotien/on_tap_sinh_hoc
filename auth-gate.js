@@ -14,7 +14,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = (id) => document.getElementById(id);
-const panels = ['loading', 'login', 'blocked', 'error', 'maintenance'];
+const panels = ['loading', 'login', 'blocked', 'notallowed', 'error', 'maintenance'];
 
 function showPanel(name) {
   panels.forEach((p) => { $('gate-' + p).hidden = p !== name; });
@@ -26,6 +26,29 @@ function showError(text) {
   document.body.dataset.auth = 'gate';
   showPanel('error');
 }
+function adminEmail() { return (window.BIO_ADMIN_EMAIL || '').toLowerCase(); }
+
+// Chỉ email có trong danh sách allowlist (hoặc email quản lý) mới được vào trang.
+async function isEmailAllowed(user) {
+  const email = (user.email || '').toLowerCase();
+  if (!email) return false;
+  if (email === adminEmail()) return true;
+  const snap = await getDoc(doc(db, 'allowlist', email));
+  return snap.exists();
+}
+
+function showNotAllowed(user, reason) {
+  restore = () => showNotAllowed(user, reason);
+  if (maintenance) return;
+  if (window.bioUserMenu) window.bioUserMenu.close();
+  $('user-chip').style.display = 'none';
+  $('gate-notallowed-email').textContent = user.email || '';
+  $('gate-notallowed-text').textContent = reason || 'Email này chưa có trong danh sách được phép vào trang.';
+  setCloud(null);
+  document.body.dataset.auth = 'gate';
+  showPanel('notallowed');
+}
+
 function friendlyError(e) {
   switch (e && e.code) {
     case 'auth/unauthorized-domain':
@@ -66,6 +89,7 @@ loginBtn.addEventListener('click', async () => {
 
 function signOutAndReset() { return signOut(auth); }
 $('gate-blocked-out').addEventListener('click', signOutAndReset);
+$('gate-notallowed-out').addEventListener('click', signOutAndReset);
 
 // Menu tài khoản nằm trong index.html; ở đây chỉ nhận lệnh đăng xuất từ menu đó
 window.addEventListener('bio:signout', signOutAndReset);
@@ -77,6 +101,7 @@ const store = {
 };
 
 let unsubProfile = null;
+let unsubAllow = null;
 
 // Cầu nối cho features.js: lưu câu sai, lịch sử làm bài và điểm bảng xếp hạng lên Firestore
 function setCloud(user) {
@@ -179,6 +204,7 @@ function showLogin() {
 
 onAuthStateChanged(auth, async (user) => {
   if (unsubProfile) { unsubProfile(); unsubProfile = null; }
+  if (unsubAllow) { unsubAllow(); unsubAllow = null; }
 
   if (!user) {
     setCloud(null);
@@ -190,6 +216,16 @@ onAuthStateChanged(auth, async (user) => {
   if (!maintenance) {
     document.body.dataset.auth = 'pending';
     showPanel('loading');
+  }
+
+  // Kiểm tra danh sách email được phép trước khi tạo/đọc hồ sơ
+  try {
+    if (!(await isEmailAllowed(user))) { showNotAllowed(user); return; }
+  } catch (e) {
+    showError(e && e.code === 'permission-denied'
+      ? 'Chưa đọc được danh sách email được phép. Quản trị viên cần Publish firestore.rules mới trong Firebase.'
+      : friendlyError(e));
+    return;
   }
 
   try {
@@ -224,6 +260,16 @@ onAuthStateChanged(auth, async (user) => {
       },
       (err) => showError(friendlyError(err))
     );
+
+    // Thu hồi quyền giữa phiên: admin bỏ email khỏi danh sách là người học bị đưa ra ngay
+    const emailKey = (user.email || '').toLowerCase();
+    if (emailKey && emailKey !== adminEmail()) {
+      unsubAllow = onSnapshot(
+        doc(db, 'allowlist', emailKey),
+        (s) => { if (!s.exists()) showNotAllowed(user, 'Quyền truy cập của email này vừa được thu hồi.'); },
+        () => { /* thiếu rules mới: đã kiểm tra lúc đăng nhập */ }
+      );
+    }
   } catch (e) {
     showError(friendlyError(e));
   }

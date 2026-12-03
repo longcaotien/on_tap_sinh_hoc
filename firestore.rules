@@ -16,12 +16,37 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == uid;
     }
 
+    // Chỉ email quản lý hoặc email có trong danh sách allowlist mới được dùng trang.
+    function hasEmail() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    function isAllowed() {
+      return hasEmail()
+        && (request.auth.token.email.lower() == 'longbao123789@gmail.com'
+            || exists(/databases/$(database)/documents/allowlist/$(request.auth.token.email.lower())));
+    }
+
+    // Danh sách email được phép đăng nhập. Mỗi người chỉ đọc được đúng hồ sơ email của mình;
+    // quản lý đọc toàn bộ và là người duy nhất được cấp/thu quyền.
+    match /allowlist/{email} {
+      allow read: if hasEmail()
+        && (request.auth.token.email.lower() == email || isAdmin());
+
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['email', 'note', 'addedAt'])
+        && request.resource.data.email is string
+        && request.resource.data.email == email;
+
+      allow delete: if isAdmin();
+    }
+
     match /users/{uid} {
       // Người dùng đọc được hồ sơ của chính mình; quản lý đọc được tất cả
       allow read: if isAdmin() || isOwner(uid);
 
       // Lần đầu vào: tự tạo hồ sơ của mình, bắt buộc không bị chặn và có 1 lượt vào
-      allow create: if isOwner(uid)
+      allow create: if isOwner(uid) && isAllowed()
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.blocked == false
         && request.resource.data.visits == 1
@@ -90,7 +115,7 @@ service cloud.firestore {
     match /presence/{uid} {
       allow read: if isAdmin();
 
-      allow create, update: if isOwner(uid)
+      allow create, update: if isOwner(uid) && isAllowed()
         && request.resource.data.keys().hasOnly(['mode', 'topic', 'answered', 'total', 'score', 'name', 'email', 'photoURL', 'ts'])
         && request.resource.data.mode in ['home', 'study', 'practice']
         && request.resource.data.email == request.auth.token.email
@@ -107,7 +132,7 @@ service cloud.firestore {
     match /progress/{uid} {
       allow read: if isAdmin() || isOwner(uid);
 
-      allow create, update: if isOwner(uid) && notBlocked()
+      allow create, update: if isOwner(uid) && isAllowed() && notBlocked()
         && request.resource.data.keys().hasOnly(['wrong', 'history', 'ts', 'updatedAt'])
         && request.resource.data.wrong is list && request.resource.data.wrong.size() <= 200
         && request.resource.data.history is list && request.resource.data.history.size() <= 30;
