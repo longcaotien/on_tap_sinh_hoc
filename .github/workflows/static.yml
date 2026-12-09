@@ -51,3 +51,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          # Máy chủ Pages đôi khi trả lỗi tạm thời: cho phép chờ lâu hơn và thử lại nhiều lần.
+          timeout: 1200000
+          error_count: 30
