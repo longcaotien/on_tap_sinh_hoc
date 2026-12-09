@@ -21,10 +21,17 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email != null;
     }
 
+    // Quản lý bật "cho phép tất cả email" trong trang quản lý (settings/site.openAccess = true).
+    function openAccess() {
+      return exists(/databases/$(database)/documents/settings/site)
+        && get(/databases/$(database)/documents/settings/site).data.get('openAccess', false) == true;
+    }
+
     function isAllowed() {
       return hasEmail()
         && (request.auth.token.email.lower() == 'longbao123789@gmail.com'
-            || exists(/databases/$(database)/documents/allowlist/$(request.auth.token.email.lower())));
+            || exists(/databases/$(database)/documents/allowlist/$(request.auth.token.email.lower()))
+            || openAccess());
     }
 
     // Danh sách email được phép đăng nhập. Mỗi người chỉ đọc được đúng hồ sơ email của mình;
@@ -104,7 +111,8 @@ service cloud.firestore {
     match /settings/{id} {
       allow read: if id == 'site';
       allow write: if id == 'site' && isAdmin()
-        && request.resource.data.keys().hasOnly(['maintenance', 'message', 'leaderboard', 'aiWatch', 'warningLimit', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['maintenance', 'message', 'leaderboard', 'openAccess', 'aiWatch', 'warningLimit', 'updatedAt'])
+        && request.resource.data.get('openAccess', false) is bool
         && request.resource.data.get('aiWatch', false) is bool
         && request.resource.data.get('warningLimit', 3) is int
         && request.resource.data.get('warningLimit', 3) >= 1

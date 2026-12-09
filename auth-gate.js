@@ -28,11 +28,27 @@ function showError(text) {
 }
 function adminEmail() { return (window.BIO_ADMIN_EMAIL || '').toLowerCase(); }
 
+// Quản lý có thể mở trang cho MỌI email (settings/site.openAccess = true).
+// null = chưa biết, sẽ đọc từ Firestore ở lần kiểm tra đầu tiên.
+let openAccess = null;
+async function isOpenAccess() {
+  if (openAccess !== null) return openAccess;
+  try {
+    const s = await getDoc(doc(db, 'settings', 'site'));
+    openAccess = s.exists() && s.data().openAccess === true;
+  } catch (e) {
+    openAccess = false;   // chưa đọc được (rules cũ): giữ cách kiểm tra danh sách
+  }
+  return openAccess;
+}
+
 // Chỉ email có trong danh sách allowlist (hoặc email quản lý) mới được vào trang.
+// Khi quản lý bật "cho phép tất cả email" thì mọi tài khoản Google đều vào được.
 async function isEmailAllowed(user) {
   const email = (user.email || '').toLowerCase();
   if (!email) return false;
   if (email === adminEmail()) return true;
+  if (await isOpenAccess()) return true;
   const snap = await getDoc(doc(db, 'allowlist', email));
   return snap.exists();
 }
@@ -159,6 +175,8 @@ onSnapshot(
     const d = s.data() || {};
     const was = maintenance;
     maintenance = d.maintenance === true;
+    const wasOpen = openAccess;
+    openAccess = d.openAccess === true;
     $('gate-maintenance-text').textContent = (typeof d.message === 'string' && d.message.trim())
       ? d.message.trim().slice(0, 300)
       : 'Người quản lý đang tạm đóng trang để cập nhật. Vui lòng quay lại sau.';
@@ -167,6 +185,8 @@ onSnapshot(
     window.dispatchEvent(new Event('bio:site'));
     if (maintenance) showMaintenance();
     else if (was && restore) restore();
+    // Vừa bật "cho phép tất cả email": người đang bị chặn ở màn hình chờ vào lại được ngay
+    else if (!wasOpen && openAccess && auth.currentUser && document.body.dataset.auth === 'gate') location.reload();
   },
   () => { /* chưa cập nhật firestore.rules hoặc mất mạng: coi như không bảo trì */ }
 );
@@ -261,9 +281,10 @@ onAuthStateChanged(auth, async (user) => {
       (err) => showError(friendlyError(err))
     );
 
-    // Thu hồi quyền giữa phiên: admin bỏ email khỏi danh sách là người học bị đưa ra ngay
+    // Thu hồi quyền giữa phiên: admin bỏ email khỏi danh sách là người học bị đưa ra ngay.
+    // Không theo dõi khi trang đang mở cho mọi email.
     const emailKey = (user.email || '').toLowerCase();
-    if (emailKey && emailKey !== adminEmail()) {
+    if (emailKey && emailKey !== adminEmail() && !openAccess) {
       unsubAllow = onSnapshot(
         doc(db, 'allowlist', emailKey),
         (s) => { if (!s.exists()) showNotAllowed(user, 'Quyền truy cập của email này vừa được thu hồi.'); },

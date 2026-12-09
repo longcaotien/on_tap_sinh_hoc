@@ -37,8 +37,8 @@ const b4MCQ = [
         explanation: "Quang hợp chuyển <b>quang năng</b> của ánh sáng thành năng lượng hóa học trong ATP và NADPH, rồi thành năng lượng trong chất hữu cơ."
     },
     {
-        uid: "b4_mcq_4", topic: "b4", topicBadge: "Bài 4 • Quang hợp", num: 4,
-        question: "Đồ thị biểu diễn mối liên quan giữa quang hợp ở một loài thực vật và nhiệt độ. Kết luận nào sau đây đúng?",
+        uid: "b4_mcq_4", topic: "b4", topicBadge: "Bài 4 • Quang hợp", num: 4, diagram: "photosynthesisTemp",
+        question: "Đồ thị bên dưới biểu diễn mối liên quan giữa quang hợp ở một loài thực vật và nhiệt độ. Dựa vào đồ thị, kết luận nào sau đây đúng?",
         options: [
             "Cường độ quang hợp ít phụ thuộc vào điều kiện nhiệt độ.",
             "Cường độ quang hợp luôn tỉ lệ thuận với nhiệt độ môi trường.",
@@ -208,9 +208,8 @@ const b4TF = [
     }
 ,
     {
-        uid: "b4_tf_3", topic: "b4", topicBadge: "Bài 4 • Quang hợp", title: "Câu 3",
-        prompt: "Mỗi nhận định sau đây là đúng hay sai khi nói về con đường cố định CO<sub>2</sub> ở thực vật C4?",
-        diagramType: null,
+        uid: "b4_tf_3", topic: "b4", topicBadge: "Bài 4 • Quang hợp", title: "Câu 3", diagramType: "c4Leaf",
+        prompt: "Sơ đồ bên dưới mô tả con đường cố định CO<sub>2</sub> ở thực vật C4. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
             { label: "a", text: "Tế bào [B] là tế bào nhu mô thịt lá, tế bào [A] là tế bào bao bó mạch.", isTrue: true, explanation: "<b>Đúng.</b> Ở thực vật C4, CO<sub>2</sub> được cố định đầu tiên ở <b>tế bào nhu mô thịt lá</b> (B), sau đó sản phẩm được chuyển sang <b>tế bào bao bó mạch</b> (A) để vào chu trình Calvin." },
             { label: "b", text: "Chất nhận CO<sub>2</sub> đầu tiên [M] là PEP, sản phẩm cố định CO<sub>2</sub> đầu tiên [N] là OAA (4C).", isTrue: true, explanation: "<b>Đúng.</b> Enzyme PEP carboxylase cố định CO<sub>2</sub> vào PEP (3C) tạo oxaloacetic acid – OAA (4C)." },
@@ -219,9 +218,8 @@ const b4TF = [
         ]
     },
     {
-        uid: "b4_tf_4", topic: "b4", topicBadge: "Bài 4 • Quang hợp", title: "Câu 4",
-        prompt: "Mỗi nhận định sau đây là đúng hay sai khi nói về con đường cố định CO<sub>2</sub> ở thực vật CAM?",
-        diagramType: null,
+        uid: "b4_tf_4", topic: "b4", topicBadge: "Bài 4 • Quang hợp", title: "Câu 4", diagramType: "camPlant",
+        prompt: "Sơ đồ bên dưới mô tả con đường cố định CO<sub>2</sub> ở thực vật CAM. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
             { label: "a", text: "Thời điểm [B] khí khổng đóng, thời điểm [A] khí khổng mở.", isTrue: true, explanation: "<b>Đúng.</b> Thực vật CAM đóng khí khổng vào <b>ban ngày</b> (B) để hạn chế thoát hơi nước và mở khí khổng vào <b>ban đêm</b> (A) để lấy CO<sub>2</sub>." },
             { label: "b", text: "Chất nhận CO<sub>2</sub> đầu tiên [1] là PEP, sản phẩm cố định CO<sub>2</sub> đầu tiên [2] là OAA (4C).", isTrue: true, explanation: "<b>Đúng.</b> Ban đêm, PEP carboxylase cố định CO<sub>2</sub> vào PEP tạo OAA (4C), sau đó OAA chuyển thành malic acid dự trữ trong không bào." },
@@ -424,8 +422,8 @@ const b6MCQ = [
         explanation: "Phơi khô làm giảm độ ẩm, đưa cường độ hô hấp xuống <b>mức tối thiểu</b> để giảm tiêu hao chất hữu cơ, nhờ đó bảo quản được lâu."
     },
     {
-        uid: "b6_mcq_14", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 14,
-        question: "Một nhóm học sinh cho hạt nảy mầm vào bình kín, nối bình với ống nghiệm chứa nước vôi trong để tìm hiểu hô hấp ở thực vật. Dự đoán nào sau đây <b>đúng</b> về kết quả thí nghiệm?",
+        uid: "b6_mcq_14", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", num: 14, diagram: "limeWater",
+        question: "Hình bên dưới mô tả thí nghiệm tìm hiểu hô hấp ở thực vật: hạt nảy mầm trong bình kín, nối với ống nghiệm chứa nước vôi trong. Dự đoán nào sau đây <b>đúng</b> về kết quả thí nghiệm?",
         options: ["Nước vôi ở ống nghiệm bị hút vào bình chứa hạt.", "Ống nghiệm chứa nước vôi xuất hiện nhiều khói trắng.", "Ống nghiệm chứa nước vôi bị vẩn đục.", "Nút cao su của bình chứa hạt nảy mầm bị bật ra."],
         correct: 2,
         explanation: "Hạt nảy mầm thải CO<sub>2</sub>; CO<sub>2</sub> làm <b>nước vôi trong bị vẩn đục</b> do tạo kết tủa CaCO<sub>3</sub>."
@@ -466,9 +464,8 @@ const b6MCQ = [
 // =========================================================================
 const b6TF = [
     {
-        uid: "b6_tf_1", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 1",
-        prompt: "Người ta giữ khoai tây một tuần trong không khí sạch, sau đó một tuần trong nitơ sạch, rồi lại một tuần trong không khí sạch. Lượng CO<sub>2</sub> giải phóng được biểu diễn trên đồ thị. Mỗi nhận định sau đây đúng hay sai?",
-        diagramType: null,
+        uid: "b6_tf_1", topic: "b6", topicBadge: "Bài 6 • Hô hấp TV", title: "Câu 1", diagramType: "co2Weeks",
+        prompt: "Người ta giữ khoai tây một tuần trong không khí sạch, sau đó một tuần trong nitơ sạch, rồi lại một tuần trong không khí sạch. Lượng CO<sub>2</sub> giải phóng được biểu diễn trên đồ thị bên dưới. Mỗi nhận định sau đây đúng hay sai?",
         statements: [
             { label: "a", text: "Quá trình hô hấp làm chất lượng nông sản bị giảm.", isTrue: true, explanation: "<b>Đúng.</b> Hô hấp tiêu hao chất hữu cơ, làm giảm khối lượng và chất lượng nông sản." },
             { label: "b", text: "Ở tuần 1, quá trình hô hấp hiếu khí diễn ra bình thường.", isTrue: true, explanation: "<b>Đúng.</b> Tuần 1 khoai tây ở trong không khí sạch nên hô hấp hiếu khí bình thường." },
@@ -749,9 +746,8 @@ const b10TF = [
         ]
     },
     {
-        uid: "b10_tf_3", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 3",
-        prompt: "Nhận định đúng hay sai về huyết áp và vận tốc máu trong hệ mạch?",
-        diagramType: null,
+        uid: "b10_tf_3", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 3", diagramType: "bloodPressure",
+        prompt: "Quan sát đồ thị bên dưới, mỗi nhận định sau đây là đúng hay sai về huyết áp và vận tốc máu trong hệ mạch?",
         statements: [
             { label: "a", text: "Huyết áp là áp lực của máu lên thành mạch.", isTrue: true, explanation: "<b>Đúng.</b> Đây là định nghĩa của huyết áp." },
             { label: "b", text: "Huyết áp tối đa là giá trị huyết áp cao nhất được đo khi tâm thất dãn.", isTrue: false, explanation: "<b>Sai.</b> Huyết áp tối đa đo khi <b>tâm thất co</b>; khi tâm thất dãn là huyết áp tối thiểu." },
@@ -760,9 +756,8 @@ const b10TF = [
         ]
     },
     {
-        uid: "b10_tf_4", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 4",
-        prompt: "Mỗi nhận định sau đây là đúng hay sai khi nói về hệ tuần hoàn hở ở động vật?",
-        diagramType: null,
+        uid: "b10_tf_4", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 4", diagramType: "openCirculation",
+        prompt: "Hình bên dưới mô tả hệ tuần hoàn hở ở động vật. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
             { label: "a", text: "Máu từ tim bơm đi lưu thông liên tục trong mạch: từ động mạch qua mao mạch, tĩnh mạch rồi về tim.", isTrue: false, explanation: "<b>Sai.</b> Mô tả này đúng với hệ tuần hoàn kín; hệ hở không có mao mạch." },
             { label: "b", text: "Hệ tuần hoàn có máu chảy trong mạch được nối liên tục.", isTrue: false, explanation: "<b>Sai.</b> Hệ hở có một đoạn máu tràn ra khoang cơ thể, không chảy trong mạch kín liên tục." },
@@ -771,9 +766,8 @@ const b10TF = [
         ]
     },
     {
-        uid: "b10_tf_5", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 5",
-        prompt: "Mỗi nhận định sau đây là đúng hay sai khi nói về hệ tuần hoàn kín ở động vật?",
-        diagramType: null,
+        uid: "b10_tf_5", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 5", diagramType: "closedCirculation",
+        prompt: "Hình bên dưới mô tả hệ tuần hoàn kín ở động vật. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
             { label: "a", text: "Máu từ tim bơm đi lưu thông liên tục trong mạch: từ động mạch qua mao mạch, tĩnh mạch rồi về tim.", isTrue: true, explanation: "<b>Đúng.</b> Đây là đặc trưng của hệ tuần hoàn kín." },
             { label: "b", text: "Hệ tuần hoàn có máu chảy trong mạch được nối liên tục.", isTrue: true, explanation: "<b>Đúng.</b> Máu không tràn ra khỏi mạch, trao đổi chất qua thành mao mạch." },
@@ -782,9 +776,8 @@ const b10TF = [
         ]
     },
     {
-        uid: "b10_tf_6", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 6",
-        prompt: "Mỗi nhận định sau đây là đúng hay sai khi mô tả đường đi của máu (bắt đầu từ tim) ở hệ tuần hoàn đơn của cá xương?",
-        diagramType: null,
+        uid: "b10_tf_6", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 6", diagramType: "fishCirculation",
+        prompt: "Hình bên dưới mô tả đường đi của máu (bắt đầu từ tim) ở hệ tuần hoàn đơn của cá xương. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
             { label: "a", text: "Tim → động mạch mang → mao mạch mang → động mạch lưng → mao mạch các cơ quan → tĩnh mạch chủ → tim.", isTrue: true, explanation: "<b>Đúng.</b> Cá có hệ tuần hoàn đơn: máu qua mang trao đổi khí rồi đi nuôi cơ thể." },
             { label: "b", text: "Tim → động mạch mang → mao mạch mang → tĩnh mạch chủ → tim.", isTrue: false, explanation: "<b>Sai.</b> Máu phải đi tiếp đến mao mạch các cơ quan rồi mới về tim." },
@@ -833,9 +826,9 @@ const b10SA = [
         explanation: "Người trưởng thành có huyết áp tối đa trên 140 mmHg được xếp vào nhóm tăng huyết áp."
     },
     {
-        uid: "b10_sa_3", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 3",
+        uid: "b10_sa_3", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", title: "Câu 3", diagram: "cardiacCycle",
         type: "text",
-        question: "Chu kì hoạt động của tim người trưởng thành bình thường gồm các pha co tâm nhĩ, co tâm thất và dãn chung. Cả hai tâm nhĩ và tâm thất có thời gian nghỉ đồng thời là bao nhiêu?",
+        question: "Hình bên dưới biểu thị chu kì hoạt động của tim người trưởng thành bình thường, gồm co tâm nhĩ, co tâm thất và dãn chung. Cả hai tâm nhĩ và tâm thất có thời gian nghỉ đồng thời là bao nhiêu?",
         sampleAnswer: "Thời gian nghỉ đồng thời là <b>0,4 giây</b> — pha dãn chung trong chu kỳ tim 0,8 giây.",
         explanation: "Chu kỳ tim 0,8 s: tâm nhĩ co 0,1 s, tâm thất co 0,3 s, dãn chung 0,4 s."
     },
@@ -898,5 +891,372 @@ if (typeof originalMCQData !== "undefined") {
     originalSAData.push(...b4SA, ...b6SA, ...b10SA);
     // Trang quản lý đọc bộ đề qua biến này (nạp sau questions.js).
     window.BIO_BANK = { topics: QUESTION_TOPICS, mcq: originalMCQData, tf: originalTFData, sa: originalSAData };
+}
+
+// =========================================================================
+// 11. HÌNH VẼ SVG CHO CÁC BÀI MỚI (Bài 4, 6, 10)
+// =========================================================================
+
+// Đồ thị: cường độ quang hợp thay đổi theo nhiệt độ (Bài 4 - Câu 4)
+function getPhotosynthesisTempSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-emerald-50/60 rounded-2xl p-4 border border-emerald-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-chart-line text-emerald-600"></i>
+            Quang hợp và nhiệt độ
+        </div>
+        <svg viewBox="0 0 440 250" class="w-full max-w-[430px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="p4tempFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
+                </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="440" height="250" fill="#fff"/>
+            <g stroke="#e2ece5" stroke-width="1">
+                <line x1="56" y1="36" x2="410" y2="36"/><line x1="56" y1="76" x2="410" y2="76"/>
+                <line x1="56" y1="116" x2="410" y2="116"/><line x1="56" y1="156" x2="410" y2="156"/>
+            </g>
+            <path d="M56 196 L410 196" stroke="#334155" stroke-width="1.6"/>
+            <path d="M56 36 L56 196" stroke="#334155" stroke-width="1.6"/>
+            <path d="M56 196 C 96 188 108 170 127 164 C 160 150 176 118 198 100 C 228 74 244 46 268 44 C 296 44 318 70 339 100 C 362 132 384 148 410 156 L410 196 Z" fill="url(#p4tempFill)"/>
+            <path d="M56 196 C 96 188 108 170 127 164 C 160 150 176 118 198 100 C 228 74 244 46 268 44 C 296 44 318 70 339 100 C 362 132 384 148 410 156" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+            <line x1="268" y1="44" x2="268" y2="196" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <circle cx="268" cy="44" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"/>
+            <text x="270" y="34" fill="#b45309" font-size="10.5" font-weight="700">Đỉnh ~30°C</text>
+            <text x="127" y="212" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">10°C</text>
+            <text x="268" y="212" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">30°C</text>
+            <text x="410" y="212" text-anchor="end" fill="#475569" font-size="10.5" font-weight="600">50°C</text>
+            <text x="226" y="236" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Nhiệt độ (°C)</text>
+            <text x="18" y="116" fill="#334155" font-size="11" font-weight="700" transform="rotate(-90 18 116)" text-anchor="middle">Cường độ quang hợp</text>
+            <text x="150" y="70" fill="#065f46" font-size="10" font-weight="700">tăng</text>
+            <text x="330" y="70" fill="#9f1239" font-size="10" font-weight="700">giảm</text>
+        </svg>
+    </div>`;
+}
+
+// Thí nghiệm hạt nảy mầm thải CO2 làm đục nước vôi (Bài 6 - Câu 14)
+function getLimeWaterSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-lime-50/70 rounded-2xl p-4 border border-lime-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-lime-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-flask text-lime-600"></i>
+            Thí nghiệm phát hiện CO₂ của hạt nảy mầm
+        </div>
+        <svg viewBox="0 0 440 280" class="w-full max-w-[430px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="440" height="280" fill="#fff"/>
+            <rect x="46" y="76" width="150" height="150" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+            <g fill="#facc15" stroke="#a16207" stroke-width="1.4">
+                <circle cx="86" cy="156" r="11"/><circle cx="116" cy="176" r="10"/><circle cx="148" cy="158" r="12"/>
+                <circle cx="96" cy="196" r="10"/><circle cx="132" cy="200" r="11"/><circle cx="164" cy="190" r="9"/>
+            </g>
+            <path d="M78 148 Q85 138 92 148" fill="none" stroke="#65a30d" stroke-width="2"/>
+            <path d="M140 148 Q148 137 156 148" fill="none" stroke="#65a30d" stroke-width="2"/>
+            <text x="121" y="242" text-anchor="middle" fill="#3f6212" font-size="11" font-weight="700">Hạt đang nảy mầm</text>
+            <rect x="86" y="52" width="70" height="28" rx="8" fill="#a16207" stroke="#713f12" stroke-width="2"/>
+            <path d="M121 52 L121 18" stroke="#475569" stroke-width="3" fill="none"/>
+            <path d="M121 18 L300 18 L300 96" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="270" y="96" width="60" height="150" rx="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5"/>
+            <path d="M274 168 Q300 162 326 168 L326 220 Q326 242 300 242 Q274 242 274 220 Z" fill="#e7f5ee" stroke="#86efac" stroke-width="1.6"/>
+            <circle cx="288" cy="196" r="3" fill="#cbd5e1"/><circle cx="305" cy="208" r="3" fill="#cbd5e1"/><circle cx="314" cy="188" r="3" fill="#cbd5e1"/>
+            <text x="300" y="224" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="700">vẩn đục</text>
+            <text x="300" y="270" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Nước vôi trong</text>
+            <line x1="190" y1="28" x2="238" y2="28" stroke="#64748b" stroke-width="1.2"/>
+            <text x="242" y="32" fill="#334155" font-size="10.5" font-weight="700">Khí thải từ hạt</text>
+        </svg>
+    </div>`;
+}
+
+// Đồ thị: lượng CO2 thải ra qua 3 tuần (Bài 6 - Câu Đúng/Sai 1)
+function getCO2WeeksSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-lime-50/60 rounded-2xl p-4 border border-lime-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-lime-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-chart-area text-lime-600"></i>
+            Lượng CO₂ thải ra trong 3 tuần
+        </div>
+        <svg viewBox="0 0 440 250" class="w-full max-w-[430px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="440" height="250" fill="#fff"/>
+            <g stroke="#e2ece5" stroke-width="1">
+                <line x1="56" y1="76" x2="410" y2="76"/><line x1="56" y1="116" x2="410" y2="116"/><line x1="56" y1="156" x2="410" y2="156"/>
+            </g>
+            <line x1="174" y1="46" x2="174" y2="196" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <line x1="292" y1="46" x2="292" y2="196" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <path d="M56 196 L410 196" stroke="#334155" stroke-width="1.6"/>
+            <path d="M56 46 L56 196" stroke="#334155" stroke-width="1.6"/>
+            <path d="M56 120 L150 120 C 168 120 170 160 196 160 L292 160 C 314 160 316 74 340 74 C 366 74 380 120 410 120" fill="none" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="115" cy="120" r="4" fill="#65a30d"/>
+            <circle cx="230" cy="160" r="4" fill="#65a30d"/>
+            <circle cx="340" cy="74" r="4" fill="#65a30d"/>
+            <text x="115" y="66" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Không khí</text>
+            <text x="233" y="186" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Nitơ</text>
+            <text x="350" y="60" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="700">Không khí</text>
+            <text x="115" y="214" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Tuần 1</text>
+            <text x="233" y="214" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Tuần 2</text>
+            <text x="351" y="214" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Tuần 3</text>
+            <text x="18" y="121" fill="#334155" font-size="11" font-weight="700" transform="rotate(-90 18 121)" text-anchor="middle">Lượng CO₂</text>
+            <text x="233" y="238" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">Thời gian</text>
+        </svg>
+    </div>`;
+}
+
+// Chu kỳ hoạt động của tim người (Bài 10 - Câu trả lời ngắn 3)
+function getCardiacCycleSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-rose-50/60 rounded-2xl p-4 border border-rose-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-heart-pulse text-rose-600"></i>
+            Chu kỳ hoạt động của tim (0,8 giây)
+        </div>
+        <svg viewBox="0 0 440 210" class="w-full max-w-[430px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="440" height="210" fill="#fff"/>
+            <rect x="40" y="70" width="45" height="46" rx="6" fill="#fda4af" stroke="#be123c" stroke-width="1.6"/>
+            <rect x="85" y="70" width="135" height="46" fill="#fb7185" stroke="#be123c" stroke-width="1.6"/>
+            <rect x="220" y="70" width="180" height="46" rx="6" fill="#a7f3d0" stroke="#047857" stroke-width="1.6"/>
+            <text x="62" y="98" text-anchor="middle" fill="#7f1d1d" font-size="10" font-weight="800">0,1 s</text>
+            <text x="152" y="90" text-anchor="middle" fill="#7f1d1d" font-size="10.5" font-weight="800">Tâm thất co</text>
+            <text x="152" y="106" text-anchor="middle" fill="#7f1d1d" font-size="10" font-weight="700">0,3 s</text>
+            <text x="310" y="90" text-anchor="middle" fill="#065f46" font-size="10.5" font-weight="800">Dãn chung</text>
+            <text x="310" y="106" text-anchor="middle" fill="#065f46" font-size="10" font-weight="700">0,4 s</text>
+            <text x="62" y="60" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">Nhĩ co</text>
+            <path d="M220 140 L220 158 M400 140 L400 158" stroke="#047857" stroke-width="1.6"/>
+            <path d="M220 158 L400 158" stroke="#047857" stroke-width="1.6"/>
+            <text x="310" y="180" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="800">Tâm nhĩ và tâm thất cùng nghỉ</text>
+            <text x="40" y="200" fill="#475569" font-size="10" font-weight="600">0 s</text>
+            <text x="400" y="200" fill="#475569" font-size="10" font-weight="600" text-anchor="end">0,8 s</text>
+        </svg>
+    </div>`;
+}
+
+// Con đường cố định CO2 ở thực vật C4 (Bài 4 - Câu Đúng/Sai 3)
+function getC4LeafSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-emerald-50/60 rounded-2xl p-4 border border-emerald-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-seedling text-emerald-600"></i>
+            Cố định CO₂ ở thực vật C4
+        </div>
+        <svg viewBox="0 0 460 300" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="460" height="300" fill="#fff"/>
+            <rect x="24" y="58" width="180" height="196" rx="18" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+            <text x="114" y="80" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">Tế bào nhu mô thịt lá</text>
+            <circle cx="34" cy="70" r="13" fill="#065f46"/><text x="34" y="75" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">B</text>
+            <text x="58" y="114" fill="#065f46" font-size="11" font-weight="700">CO₂ + PEP</text>
+            <text x="58" y="132" fill="#065f46" font-size="10" font-weight="600">(M: chất nhận 3C)</text>
+            <line x1="114" y1="140" x2="114" y2="166" stroke="#059669" stroke-width="2.5" marker-end="url(#p4arrow)"/>
+            <text x="124" y="157" fill="#047857" font-size="10" font-weight="700">PEP carboxylase</text>
+            <rect x="44" y="172" width="140" height="46" rx="10" fill="#d1fae5" stroke="#34d399" stroke-width="1.5"/>
+            <text x="114" y="192" text-anchor="middle" fill="#065f46" font-size="11" font-weight="800">OAA (N)</text>
+            <text x="114" y="208" text-anchor="middle" fill="#065f46" font-size="10" font-weight="600">acid 4 carbon</text>
+            <line x1="206" y1="156" x2="246" y2="156" stroke="#059669" stroke-width="2.5" marker-end="url(#p4arrow)"/>
+            <text x="226" y="148" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="700">malate</text>
+            <rect x="256" y="58" width="180" height="196" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="346" y="80" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Tế bào bao bó mạch</text>
+            <circle cx="266" cy="70" r="13" fill="#92400e"/><text x="266" y="75" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">A</text>
+            <rect x="286" y="102" width="120" height="60" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+            <text x="346" y="126" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Chu trình Calvin</text>
+            <text x="346" y="144" text-anchor="middle" fill="#92400e" font-size="10" font-weight="600">CO₂ → G3P</text>
+            <path d="M346 162 L346 186" stroke="#d97706" stroke-width="2.5" marker-end="url(#p4arrow2)"/>
+            <text x="346" y="204" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="700">pyruvic acid (P)</text>
+            <path d="M256 214 C 230 238 210 238 206 206" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#p4arrow2)"/>
+            <text x="232" y="252" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">tái sinh PEP (ATP)</text>
+            <text x="346" y="238" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="600">diễn ra ban ngày</text>
+            <defs>
+                <marker id="p4arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#059669"/></marker>
+                <marker id="p4arrow2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#d97706"/></marker>
+            </defs>
+        </svg>
+    </div>`;
+}
+
+// Con đường cố định CO2 ở thực vật CAM (Bài 4 - Câu Đúng/Sai 4)
+function getCamPlantSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-emerald-50/60 rounded-2xl p-4 border border-emerald-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-moon text-emerald-600"></i>
+            Cố định CO₂ ở thực vật CAM
+        </div>
+        <svg viewBox="0 0 460 300" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="460" height="300" fill="#fff"/>
+            <rect x="14" y="40" width="208" height="246" rx="16" fill="#eef2ff" stroke="#818cf8" stroke-width="1.6"/>
+            <rect x="238" y="40" width="208" height="246" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6"/>
+            <circle cx="184" cy="66" r="12" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.5"/>
+            <circle cx="178" cy="62" r="10" fill="#eef2ff"/>
+            <circle cx="414" cy="66" r="12" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+            <text x="118" y="62" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="800">Ban đêm (A)</text>
+            <text x="330" y="62" text-anchor="middle" fill="#92400e" font-size="11" font-weight="800">Ban ngày (B)</text>
+
+            <rect x="34" y="86" width="168" height="160" rx="16" fill="#fff" stroke="#34d399" stroke-width="2"/>
+            <ellipse cx="118" cy="176" rx="58" ry="42" fill="#d1fae5" stroke="#10b981" stroke-width="1.6"/>
+            <text x="118" y="172" text-anchor="middle" fill="#065f46" font-size="10" font-weight="800">Không bào</text>
+            <text x="118" y="188" text-anchor="middle" fill="#065f46" font-size="9.5" font-weight="600">malic acid</text>
+            <text x="118" y="112" text-anchor="middle" fill="#065f46" font-size="10" font-weight="700">PEP (1) + CO₂</text>
+            <path d="M118 118 L118 132" stroke="#059669" stroke-width="2.2" marker-end="url(#p4camA)"/>
+            <text x="152" y="130" fill="#047857" font-size="9.5" font-weight="700">OAA (2)</text>
+            <text x="118" y="236" text-anchor="middle" fill="#3730a3" font-size="9.5" font-weight="700">khí khổng MỞ → nhận CO₂</text>
+            <line x1="14" y1="150" x2="32" y2="150" stroke="#4f46e5" stroke-width="2.6" marker-end="url(#p4camA)"/>
+            <text x="20" y="142" fill="#3730a3" font-size="9.5" font-weight="800">CO₂</text>
+
+            <rect x="258" y="86" width="168" height="160" rx="16" fill="#fff" stroke="#fbbf24" stroke-width="2"/>
+            <text x="342" y="112" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">malic acid → CO₂</text>
+            <text x="342" y="128" text-anchor="middle" fill="#92400e" font-size="10" font-weight="700">+ pyruvic acid (Z)</text>
+            <path d="M342 136 L342 152" stroke="#d97706" stroke-width="2.2" marker-end="url(#p4camB)"/>
+            <rect x="288" y="158" width="108" height="46" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="342" y="178" text-anchor="middle" fill="#92400e" font-size="10" font-weight="800">Chu trình Calvin</text>
+            <text x="342" y="193" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="600">→ G3P</text>
+            <text x="342" y="236" text-anchor="middle" fill="#92400e" font-size="9.5" font-weight="700">khí khổng ĐÓNG → giữ nước</text>
+            <text x="230" y="272" text-anchor="middle" fill="#334155" font-size="9.5" font-weight="600">Cả hai giai đoạn ở cùng một loại tế bào</text>
+            <defs>
+                <marker id="p4camA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#059669"/></marker>
+                <marker id="p4camB" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#d97706"/></marker>
+            </defs>
+        </svg>
+    </div>`;
+}
+
+// Đồ thị huyết áp và vận tốc máu trong hệ mạch (Bài 10 - Câu Đúng/Sai 3)
+function getBloodPressureSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-rose-50/60 rounded-2xl p-4 border border-rose-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-chart-line text-rose-600"></i>
+            Huyết áp và vận tốc máu trong hệ mạch
+        </div>
+        <svg viewBox="0 0 460 270" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="460" height="270" fill="#fff"/>
+            <rect x="56" y="36" width="104" height="170" fill="#fff1f2" opacity="0.7"/>
+            <rect x="160" y="36" width="140" height="170" fill="#ffe4e6" opacity="0.7"/>
+            <rect x="300" y="36" width="110" height="170" fill="#f1f5f9" opacity="0.8"/>
+            <path d="M56 206 L410 206" stroke="#334155" stroke-width="1.6"/>
+            <path d="M56 36 L56 206" stroke="#334155" stroke-width="1.6"/>
+            <path d="M56 56 L160 120 C 210 158 262 168 300 176 L410 190" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+            <path d="M56 74 L120 82 C 150 130 170 156 232 160 L300 128 C 342 108 378 100 410 98" fill="none" stroke="#0284c7" stroke-width="2.6" stroke-dasharray="7 5" stroke-linecap="round"/>
+            <text x="76" y="52" fill="#be123c" font-size="10.5" font-weight="800">Huyết áp</text>
+            <text x="70" y="70" fill="#0369a1" font-size="10.5" font-weight="800">Vận tốc</text>
+            <text x="108" y="226" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="800">Động mạch</text>
+            <text x="230" y="226" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="800">Mao mạch</text>
+            <text x="355" y="226" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="800">Tĩnh mạch</text>
+            <line x1="160" y1="36" x2="160" y2="206" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <line x1="300" y1="36" x2="300" y2="206" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <text x="230" y="248" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700">Vận tốc máu thấp nhất ở mao mạch (tổng tiết diện lớn nhất)</text>
+            <text x="18" y="121" fill="#334155" font-size="10.5" font-weight="700" transform="rotate(-90 18 121)" text-anchor="middle">Giá trị</text>
+        </svg>
+    </div>`;
+}
+
+// Sơ đồ hệ tuần hoàn hở (Bài 10 - Câu Đúng/Sai 4)
+function getOpenCirculationSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-rose-50/60 rounded-2xl p-4 border border-rose-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-heart text-rose-600"></i>
+            Hệ tuần hoàn hở
+        </div>
+        <svg viewBox="0 0 460 280" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="460" height="280" fill="#fff"/>
+            <rect x="22" y="96" width="80" height="80" rx="14" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <text x="62" y="142" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="800">Tim</text>
+            <path d="M102 112 L172 112" stroke="#be123c" stroke-width="9" stroke-linecap="round"/>
+            <text x="136" y="100" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="700">Động mạch</text>
+            <path d="M172 100 C 190 92 196 92 206 98" fill="none" stroke="#be123c" stroke-width="2.5" marker-end="url(#p10open)"/>
+            <rect x="190" y="76" width="196" height="132" rx="22" fill="#fff1f2" stroke="#fb7185" stroke-width="2" stroke-dasharray="7 5"/>
+            <text x="288" y="96" text-anchor="middle" fill="#9f1239" font-size="10.5" font-weight="800">Khoang cơ thể (khoang máu)</text>
+            <circle cx="236" cy="132" r="17" fill="#fff" stroke="#fb7185" stroke-width="1.6"/>
+            <circle cx="288" cy="150" r="17" fill="#fff" stroke="#fb7185" stroke-width="1.6"/>
+            <circle cx="340" cy="126" r="17" fill="#fff" stroke="#fb7185" stroke-width="1.6"/>
+            <text x="236" y="137" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="700">TB</text>
+            <text x="288" y="155" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="700">TB</text>
+            <text x="340" y="131" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="700">TB</text>
+            <text x="288" y="196" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="600">máu trộn nước mô, trao đổi chất trực tiếp với tế bào</text>
+            <path d="M190 168 C 150 196 120 190 108 172" fill="none" stroke="#0284c7" stroke-width="2.6" marker-end="url(#p10open2)"/>
+            <text x="146" y="198" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">Ống góp / tĩnh mạch</text>
+            <text x="230" y="240" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">Không có mao mạch nối động mạch với tĩnh mạch</text>
+            <defs>
+                <marker id="p10open" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#be123c"/></marker>
+                <marker id="p10open2" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"/></marker>
+            </defs>
+        </svg>
+    </div>`;
+}
+
+// Sơ đồ hệ tuần hoàn kín (Bài 10 - Câu Đúng/Sai 5)
+function getClosedCirculationSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-rose-50/60 rounded-2xl p-4 border border-rose-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-rose-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-heart-circle-check text-rose-600"></i>
+            Hệ tuần hoàn kín
+        </div>
+        <svg viewBox="0 0 460 250" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="460" height="250" fill="#fff"/>
+            <rect x="22" y="86" width="80" height="80" rx="14" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <text x="62" y="132" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="800">Tim</text>
+            <path d="M102 102 L178 102" stroke="#be123c" stroke-width="8" stroke-linecap="round"/>
+            <text x="140" y="92" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="700">Động mạch</text>
+            <g stroke="#fb7185" stroke-width="1.8" fill="none">
+                <path d="M196 82 L232 102 M196 92 L232 112 M196 102 L232 122 M196 112 L232 132 M196 122 L232 142"/>
+                <path d="M232 82 L196 102 M232 92 L196 112 M232 102 L196 122 M232 112 L196 132 M232 122 L196 142"/>
+            </g>
+            <text x="214" y="66" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="700">Mao mạch</text>
+            <path d="M248 112 L330 112" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+            <text x="290" y="100" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">Tĩnh mạch</text>
+            <path d="M330 112 C 372 112 384 150 372 172 C 356 200 300 200 246 196 C 170 190 118 200 100 186" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+            <path d="M100 186 L62 188" stroke="#0284c7" stroke-width="2.6" marker-end="url(#p10closed)"/>
+            <text x="234" y="222" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">Máu chảy liên tục trong mạch kín, trao đổi chất qua thành mao mạch</text>
+            <text x="390" y="112" fill="#0369a1" font-size="10" font-weight="800">về tim</text>
+            <defs>
+                <marker id="p10closed" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"/></marker>
+            </defs>
+        </svg>
+    </div>`;
+}
+
+// Hệ tuần hoàn đơn của cá xương (Bài 10 - Câu Đúng/Sai 6)
+function getFishCirculationSVG() {
+    return `
+    <div class="bg-gradient-to-b from-white to-sky-50/60 rounded-2xl p-4 border border-sky-200 shadow-inner flex flex-col items-center">
+        <div class="text-xs font-bold text-sky-900 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+            <i class="fa-solid fa-fish text-sky-600"></i>
+            Hệ tuần hoàn đơn ở cá xương
+        </div>
+        <svg viewBox="0 0 460 290" class="w-full max-w-[440px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="460" height="290" fill="#fff"/>
+            <path d="M96 150 C 150 74 300 66 372 112 C 400 130 400 170 372 188 C 300 234 150 226 96 150 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <path d="M372 112 L420 82 L420 218 L372 188 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+            <circle cx="124" cy="136" r="4" fill="#0f172a"/>
+            <text x="288" y="154" text-anchor="middle" fill="#075985" font-size="10.5" font-weight="700">Cơ thể cá</text>
+
+            <path d="M86 196 C 80 214 104 224 130 216" fill="none" stroke="#be123c" stroke-width="2"/>
+            <path d="M96 196 C 104 182 118 178 132 182 C 146 186 150 196 140 204 C 128 212 110 204 96 196 Z" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+            <text x="116" y="234" text-anchor="middle" fill="#9f1239" font-size="10" font-weight="800">Tim (2 ngăn)</text>
+
+            <path d="M96 150 C 70 130 70 104 96 96 C 112 92 124 100 138 108" fill="none" stroke="#e11d48" stroke-width="3" marker-end="url(#p10fishA)"/>
+            <text x="58" y="124" fill="#9f1239" font-size="9.5" font-weight="700" transform="rotate(-90 58 124)" text-anchor="middle">ĐM mang</text>
+
+            <g stroke="#f43f5e" stroke-width="2" fill="#ffe4e6">
+                <path d="M150 100 C 168 112 168 128 150 140 C 158 128 158 112 150 100 Z"/>
+                <path d="M162 96 C 180 110 180 130 162 144 C 170 130 170 110 162 96 Z"/>
+            </g>
+            <text x="166" y="86" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="700">Mao mạch mang</text>
+
+            <path d="M186 108 C 250 96 300 102 352 116" fill="none" stroke="#e11d48" stroke-width="3" marker-end="url(#p10fishA)"/>
+            <text x="270" y="96" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="700">Động mạch lưng</text>
+
+            <g fill="#f43f5e">
+                <circle cx="300" cy="150" r="3"/><circle cx="316" cy="146" r="3"/><circle cx="332" cy="152" r="3"/>
+                <circle cx="308" cy="164" r="3"/><circle cx="326" cy="168" r="3"/><circle cx="342" cy="160" r="3"/>
+            </g>
+            <text x="322" y="192" text-anchor="middle" fill="#9f1239" font-size="9.5" font-weight="700">Mao mạch cơ quan</text>
+
+            <path d="M352 176 C 300 206 220 210 150 196" fill="none" stroke="#0284c7" stroke-width="3" marker-end="url(#p10fishB)"/>
+            <text x="250" y="218" text-anchor="middle" fill="#0369a1" font-size="9.5" font-weight="700">Tĩnh mạch chủ → tim</text>
+            <text x="230" y="262" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">Máu qua mang một lần trong mỗi vòng tuần hoàn</text>
+            <defs>
+                <marker id="p10fishA" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e11d48"/></marker>
+                <marker id="p10fishB" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0284c7"/></marker>
+            </defs>
+        </svg>
+    </div>`;
 }
 // __NEXT__

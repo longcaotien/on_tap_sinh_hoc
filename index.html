@@ -1343,7 +1343,17 @@
             grasshopper: getGrasshopperExperimentSVG,
             earthworm: getEarthwormRespirationSVG,
             insectTrachea: getInsectTracheaSVG,
-            digestiveSystem: getDigestiveSystemSVG
+            digestiveSystem: getDigestiveSystemSVG,
+            photosynthesisTemp: getPhotosynthesisTempSVG,
+            c4Leaf: getC4LeafSVG,
+            camPlant: getCamPlantSVG,
+            limeWater: getLimeWaterSVG,
+            co2Weeks: getCO2WeeksSVG,
+            bloodPressure: getBloodPressureSVG,
+            openCirculation: getOpenCirculationSVG,
+            closedCirculation: getClosedCirculationSVG,
+            fishCirculation: getFishCirculationSVG,
+            cardiacCycle: getCardiacCycleSVG
         };
         function diagramFor(type) {
             const draw = type && DIAGRAMS[type];
@@ -1627,6 +1637,7 @@
                         <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Tự luận · đối chiếu đáp án</span>
                     </div>
                     <h4 class="font-bold text-slate-800 text-base sm:text-lg leading-relaxed">${q.question}</h4>
+                    ${diagramFor(q.diagram)}
                     ${show ? `
                         <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm text-emerald-950">
                             <div class="font-extrabold mb-1"><i class="fa-solid fa-circle-check mr-1"></i>Đáp án mẫu</div>
@@ -1721,6 +1732,8 @@
                         </div>
 
                         <h4 class="font-bold text-slate-800 text-base sm:text-lg leading-relaxed">${q.question}</h4>
+
+                        ${diagramFor(q.diagram)}
 
                         <div class="grid gap-2.5">
                             ${itemsHTML}

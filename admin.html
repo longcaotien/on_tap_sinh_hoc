@@ -162,6 +162,21 @@
                 </div>
             </section>
 
+            <!-- Quyền truy cập: danh sách email hay mọi email -->
+            <section id="access-card" class="card p-4 sm:p-5" aria-label="Quyền truy cập">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="access-icon" class="w-11 h-11 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"><i class="fa-solid fa-lock"></i></div>
+                        <div class="min-w-0">
+                            <div id="access-title" class="font-extrabold">Chỉ email được phép</div>
+                            <div id="access-sub" class="text-sm text-slate-600">Người học phải có email trong tab Email được phép mới vào được.</div>
+                        </div>
+                    </div>
+                    <button id="access-btn" type="button" class="btn btn-block shrink-0">Cho phép tất cả email</button>
+                </div>
+                <p id="access-status" role="status" class="mt-2 text-sm text-slate-600 min-h-[1.25rem]"></p>
+            </section>
+
             <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" aria-label="Thống kê">
                 <div class="stat-card"><div class="stat-ico bg-emerald-100 text-emerald-700"><i class="fa-solid fa-users"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Tổng người dùng</div><div id="stat-total" class="mt-0.5 text-2xl font-extrabold leading-none">0</div></div></div>
                 <div class="stat-card"><div class="stat-ico bg-teal-100 text-teal-700"><i class="fa-solid fa-signal"></i></div><div><div class="text-[11px] font-semibold text-slate-500">Đang trực tuyến</div><div class="mt-0.5 text-2xl font-extrabold leading-none text-emerald-700 flex items-center gap-2"><span class="live-dot"></span><span id="stat-online">0</span></div></div></div>
@@ -285,7 +300,7 @@
                         <div class="w-11 h-11 shrink-0 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg"><i class="fa-solid fa-envelope-circle-check"></i></div>
                         <div>
                             <h2 class="font-extrabold">Email được phép vào trang</h2>
-                            <p class="text-sm text-slate-600">Chỉ các email trong danh sách này mới đăng nhập Google được.</p>
+                            <p class="text-sm text-slate-600">Danh sách dùng khi trang đang ở chế độ <b>chỉ email được phép</b>. Bật "Cho phép tất cả email" thì mọi tài khoản Google đều vào được.</p>
                         </div>
                     </div>
                     <p class="text-sm text-slate-600 leading-relaxed">Email không có trong danh sách sẽ bị chặn ngay ở cổng đăng nhập, kể cả khi trước đây đã từng vào. Bỏ một email khỏi danh sách thì người đang mở trang cũng bị đưa ra ngay. Muốn tạm ẩn một hồ sơ đã có mà vẫn giữ quyền đăng nhập, dùng nút <b>Chặn</b> ở tab Người dùng.</p>
@@ -355,7 +370,7 @@
         let progress = {};   // uid -> { wrong: [], history: [] }
         let presence = {};   // uid -> { mode, topic, answered, total, score, ts }
         let allowed = {};    // email (chữ thường) -> { email, addedAt }
-        let site = { maintenance: false, message: '', leaderboard: true };
+        let site = { maintenance: false, message: '', leaderboard: true, openAccess: false };
         let filter = 'all';
         let tab = 'users';
         let detailId = null;
@@ -460,7 +475,7 @@
             }, liveError));
             unsubs.push(onSnapshot(doc(db, 'settings', 'site'), (s) => {
                 const d = s.data() || {};
-                site = { maintenance: d.maintenance === true, message: typeof d.message === 'string' ? d.message : '', leaderboard: d.leaderboard !== false };
+                site = { maintenance: d.maintenance === true, message: typeof d.message === 'string' ? d.message : '', leaderboard: d.leaderboard !== false, openAccess: d.openAccess === true };
                 renderSite(true);
             }, liveError));
             unsubs.push(onSnapshot(collection(db, 'allowlist'), (snap) => {
@@ -523,7 +538,39 @@
                 : 'Người học không xem được bảng. Điểm vẫn được ghi, và bạn vẫn xem được ở đây.';
             $('rank-toggle-btn').textContent = open ? 'Đóng bảng xếp hạng' : 'Mở lại bảng xếp hạng';
             $('rank-toggle-btn').className = 'btn shrink-0 ' + (open ? 'btn-block' : 'btn-primary');
+
+            const all = site.openAccess;
+            $('access-card').style.background = all ? '#fffbeb' : '';
+            $('access-card').style.borderColor = all ? '#fcd34d' : '';
+            $('access-icon').className = 'w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-lg ' + (all ? 'bg-amber-200 text-amber-800' : 'bg-emerald-100 text-emerald-700');
+            $('access-icon').innerHTML = all ? '<i class="fa-solid fa-door-open"></i>' : '<i class="fa-solid fa-lock"></i>';
+            $('access-title').textContent = all ? 'Mọi email đều vào được' : 'Chỉ email được phép';
+            $('access-sub').textContent = all
+                ? 'Người học đăng nhập Google bằng email nào cũng vào được. Danh sách email vẫn được giữ để dùng lại sau.'
+                : 'Người học phải có email trong tab Email được phép mới vào được.';
+            $('access-btn').textContent = all ? 'Chỉ cho email trong danh sách' : 'Cho phép tất cả email';
+            $('access-btn').className = 'btn shrink-0 ' + (all ? 'btn-primary' : 'btn-block');
         }
+
+        // ---------- Quyền truy cập: mọi email hay chỉ danh sách ----------
+        $('access-btn').addEventListener('click', async () => {
+            const turnOn = !site.openAccess;
+            if (turnOn && !confirm('Cho phép MỌI tài khoản Google vào trang? Người lạ có thể đăng nhập và làm bài.')) return;
+            const btn = $('access-btn'), status = $('access-status');
+            btn.disabled = true;
+            status.className = 'mt-2 text-sm text-slate-600 min-h-[1.25rem]';
+            status.textContent = 'Đang lưu...';
+            try {
+                await setDoc(doc(db, 'settings', 'site'), { openAccess: turnOn, updatedAt: serverTimestamp() }, { merge: true });
+                status.textContent = turnOn ? 'Đã cho phép mọi email vào trang.' : 'Đã trở lại chỉ email trong danh sách.';
+            } catch (err) {
+                status.className = 'mt-2 text-sm text-rose-700 min-h-[1.25rem]';
+                status.textContent = err.code === 'permission-denied'
+                    ? 'Không lưu được: cần Publish firestore.rules bản mới trong Firebase trước.'
+                    : 'Không lưu được (' + (err.code || 'lỗi không rõ') + ').';
+            }
+            btn.disabled = false;
+        });
 
         $('rank-toggle-btn').addEventListener('click', async () => {
             const btn = $('rank-toggle-btn');
