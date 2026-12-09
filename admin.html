@@ -178,6 +178,7 @@
                 <button type="button" role="tab" data-tab="live" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-tower-broadcast mr-1.5"></i>Đang làm</button>
                 <button type="button" role="tab" data-tab="rank" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-trophy mr-1.5"></i>Bảng xếp hạng</button>
                 <button type="button" role="tab" data-tab="missed" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-circle-question mr-1.5"></i>Câu hay sai</button>
+                <button type="button" role="tab" data-tab="content" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-book-open mr-1.5"></i>Nội dung</button>
                 <button type="button" role="tab" data-tab="allow" aria-selected="false" class="btn btn-soft shrink-0"><i class="fa-solid fa-envelope-circle-check mr-1.5"></i>Email được phép</button>
             </div>
 
@@ -260,6 +261,23 @@
                 <p id="missed-empty" hidden class="p-8 text-center text-sm text-slate-500">Chưa có dữ liệu câu sai.</p>
             </section>
 
+            <!-- Tab: Nội dung -->
+            <section id="tab-content" hidden class="card overflow-hidden">
+                <div class="p-4 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 shrink-0 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-lg"><i class="fa-solid fa-book-open"></i></div>
+                        <div>
+                            <h2 class="font-extrabold">Ngân hàng câu hỏi</h2>
+                            <p class="text-sm text-slate-600">5 bài học, 3 phần thi. Tìm theo nội dung câu hỏi hoặc đáp án.</p>
+                        </div>
+                    </div>
+                    <input id="content-search" type="search" placeholder="Tìm câu hỏi..." aria-label="Tìm câu hỏi">
+                    <p id="content-count" class="text-xs text-slate-500"></p>
+                </div>
+                <div id="content-stats" class="border-t border-[#e6f1ea]"></div>
+                <div id="content-rows"></div>
+            </section>
+
             <!-- Tab: Email được phép -->
             <section id="tab-allow" hidden class="card overflow-hidden">
                 <div class="p-4 space-y-3">
@@ -309,6 +327,8 @@
         </div>
     </div>
 
+    <script src="questions.js?v=__BUILD__"></script>
+    <script src="lessons-extra.js?v=__BUILD__"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut }
@@ -460,7 +480,7 @@
         const attemptsOf = (id) => (scores[id] && scores[id].attempts) || 0;
         const wrongOf = (id) => (progress[id] && Array.isArray(progress[id].wrong)) ? progress[id].wrong : [];
         const historyOf = (id) => (progress[id] && Array.isArray(progress[id].history)) ? progress[id].history : [];
-        const TOPIC_NAMES = { all: 'Cả 2 bài', b9: 'Bài 9', b8: 'Bài 8', wrong: 'Ôn câu sai' };
+        const TOPIC_NAMES = { all: 'Cả 5 bài', b4: 'Bài 4 · Quang hợp', b6: 'Bài 6 · Hô hấp TV', b8: 'Bài 8 · Tiêu hóa', b9: 'Bài 9 · Hô hấp ĐV', b10: 'Bài 10 · Tuần hoàn', wrong: 'Ôn câu sai' };
 
         // "b9_mcq_3" -> "Bài 9 · Phần I (ABCD) · Câu 3"
         function questionLabel(uid) {
@@ -559,7 +579,7 @@
 
         function activityHtml(p) {
             if (p.mode === 'practice' || p.mode === 'study') {
-                const topic = esc(TOPIC_NAMES[p.topic] || 'Cả 2 bài');
+                const topic = esc(TOPIC_NAMES[p.topic] || 'Cả 5 bài');
                 if (p.mode === 'study') return `<span class="font-semibold text-sky-800">Đang ôn tập</span> · ${topic}`;
                 const total = p.total || 0, done = Math.min(p.answered || 0, total);
                 return `<span class="font-semibold text-amber-800">Đang kiểm tra</span> · ${topic} · câu <b>${done}/${total}</b> · điểm <b>${fmtScore(p.score || 0)}</b>`
@@ -602,12 +622,54 @@
         // Tự làm mới để ai ngừng báo về thì rời khỏi danh sách
         setInterval(() => { if (!$('view-admin').hidden) { renderLive(); if (tab === 'users') renderUsers(); } }, 20000);
 
+        // ---------- Nội dung: ngân hàng 5 bài ----------
+        const BANK = window.BIO_BANK || { topics: [], mcq: [], tf: [], sa: [] };
+        const bankAll = [].concat(BANK.mcq || [], BANK.tf || [], BANK.sa || []);
+        const plain = (html) => {
+            const d = document.createElement('div');
+            d.innerHTML = String(html == null ? '' : html);
+            return (d.textContent || '').replace(/\s+/g, ' ').trim();
+        };
+        const bankText = (q) => plain(q.question || q.prompt);
+        function bankAnswer(q) {
+            if (q.type === 'text') return 'Đáp án mẫu: ' + plain(q.sampleAnswer);
+            if (q.options) return ['A', 'B', 'C', 'D'][q.correct] + '. ' + plain(q.options[q.correct]);
+            if (q.statements) return q.statements.map((s) => s.label + ') ' + (s.isTrue ? 'Đúng' : 'Sai')).join(' · ');
+            if (q.items) return 'Đáp án: ' + q.correctAnswer;
+            return '';
+        }
+        function renderContent() {
+            const rows = $('content-rows');
+            if (!rows) return;
+            $('content-stats').innerHTML = BANK.topics.map((t) => {
+                const list = bankAll.filter((q) => q.topic === t.code);
+                const n = (kind) => list.filter((q) => q.uid.includes(kind)).length;
+                return `<div class="line-row">
+                    <div class="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center" style="background:${t.tint};color:${t.ink}"><i class="fa-solid ${t.icon}"></i></div>
+                    <div class="min-w-0 flex-1"><div class="font-bold">${t.short}: ${t.name}</div>
+                    <div class="text-xs text-slate-500">Phần I: ${n('_mcq_')} câu · Phần II: ${n('_tf_')} câu · Phần III: ${n('_sa_')} câu</div></div>
+                    <b class="text-emerald-700 shrink-0">${list.length} câu</b>
+                </div>`;
+            }).join('');
+            const term = ($('content-search').value || '').trim().toLowerCase();
+            const found = bankAll.filter((q) => !term || (bankText(q) + ' ' + bankAnswer(q)).toLowerCase().includes(term));
+            $('content-count').textContent = 'Hiện ' + Math.min(found.length, 40) + ' / ' + found.length + ' câu khớp (tổng ' + bankAll.length + ' câu)';
+            rows.innerHTML = found.slice(0, 40).map((q) => `<div class="line-row items-start">
+                <div class="min-w-0 flex-1">
+                    <div class="text-xs font-bold text-slate-500">${esc(questionLabel(q.uid))}</div>
+                    <div class="font-semibold mt-0.5">${esc(bankText(q).slice(0, 240))}</div>
+                    <div class="text-sm text-emerald-800 mt-1"><i class="fa-solid fa-circle-check mr-1"></i>${esc(bankAnswer(q))}</div>
+                </div>
+            </div>`).join('') || '<p class="p-8 text-center text-sm text-slate-500">Không tìm thấy câu hỏi phù hợp.</p>';
+        }
+
         function renderAll() {
             renderLive();
             renderStats();
             renderUsers();
             renderRank();
             renderMissed();
+            renderContent();
             renderAllow();
             if (detailId) renderDetail();
         }
@@ -814,6 +876,7 @@
         });
 
         $('search').addEventListener('input', renderUsers);
+        $('content-search').addEventListener('input', renderContent);
         $('sort').addEventListener('change', renderUsers);
 
         document.querySelectorAll('[data-filter]').forEach((btn) => {

@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0d2b22">
-    <meta name="description" content="Ôn tập Sinh học 11: Bài 9 Hô hấp ở động vật và Bài 8 Dinh dưỡng & Tiêu hóa ở động vật với 51 câu hỏi, hình minh họa và lời giải chi tiết.">
-    <title>BioMaster Pro 11 - Ôn tập Hô hấp ở động vật (Bài 9) & Tiêu hóa ở động vật (Bài 8)</title>
+    <meta name="description" content="Ôn tập Sinh học 11: Bài 4 Quang hợp, Bài 6 Hô hấp ở thực vật, Bài 8 Tiêu hóa, Bài 9 Hô hấp ở động vật, Bài 10 Hệ tuần hoàn với 136 câu hỏi, hình minh họa và lời giải chi tiết.">
+    <title>BioMaster Pro 11 - Ôn tập Sinh học 11 (Bài 4, 6, 8, 9, 10)</title>
     <script>
     // Tự cập nhật phiên bản: mỗi lần mở trang (và khi quay lại tab) hỏi máy chủ số phiên bản mới nhất,
     // khác với bản đang chạy thì tải lại, bỏ qua bộ nhớ đệm. __BUILD__ được thay bằng mã phiên bản lúc deploy.
@@ -313,7 +313,15 @@
             background: linear-gradient(90deg, var(--tc1, #10b981), var(--tc2, #0ea5e9));
         }
         .q-card { border-left: 4px solid var(--qc, #10b981); }
+        .q-card[data-topic="b4"] { --qc: #059669; }
+        .q-card[data-topic="b6"] { --qc: #65a30d; }
         .q-card[data-topic="b8"] { --qc: #0d9488; }
+        .q-card[data-topic="b10"] { --qc: #e11d48; }
+
+        /* Chọn con số (Phần III): tự xuống hàng, không tràn khỏi thẻ trên máy nhỏ */
+        .num-picker { display: flex; flex-wrap: wrap; gap: .5rem; max-width: 100%; }
+        .num-picker > button { width: 2.5rem; height: 2.5rem; flex: none; }
+        @media (min-width: 640px) { .num-picker > button { width: 2.75rem; height: 2.75rem; } }
         .explain { background: linear-gradient(180deg, #fffbeb, #fef3c7); border: 1px solid #fcd34d; }
 
         @media (prefers-reduced-motion: no-preference) {
@@ -485,7 +493,7 @@
                         <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-bio-900 to-teal-600 bg-clip-text text-transparent">BioMaster 11</span>
                         <span class="hidden md:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">PRO v2.0</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 hidden sm:block">Bài 9 (Hô hấp ĐV) &amp; Bài 8 (Tiêu hóa ĐV)</p>
+                    <p class="text-[11px] text-slate-500 hidden sm:block">Bài 4 · 6 · 8 · 9 · 10 — Sinh học 11</p>
                 </div>
             </div>
 
@@ -512,7 +520,7 @@
             <!-- Tiến độ & Điểm số -->
             <div id="score-badge" class="hidden items-center gap-3 bg-emerald-50/90 border border-emerald-200 px-3.5 py-1.5 rounded-xl shrink-0">
                 <div class="text-xs font-semibold text-bio-900">
-                    Tiến độ: <span id="progress-count" class="font-extrabold text-bio-700">0/51</span>
+                    Tiến độ: <span id="progress-count" class="font-extrabold text-bio-700">0/136</span>
                 </div>
                 <div class="h-4 w-[1px] bg-emerald-200"></div>
                 <div class="text-xs font-semibold text-bio-900" title="Điểm quy đổi thang 10. Câu đã xem đáp án không được tính điểm.">
@@ -551,18 +559,18 @@
                             Sinh học 11 · Ôn luyện thông minh
                         </span>
                         <h1 class="text-[2rem] leading-[1.12] sm:text-[2.85rem] font-extrabold tracking-tight">
-                            Làm chủ <span class="text-gradient">Bài 9 &amp; Bài 8</span>
+                            Làm chủ <span class="text-gradient">Sinh học 11</span>
                             <br class="hidden sm:block">
                             cùng bộ đề chuẩn SGK
                         </h1>
                         <p class="text-bio-100/90 text-sm sm:text-base leading-relaxed max-w-2xl">
-                            Bao trọn <strong>Bài 9: Hô hấp ở động vật</strong> và <strong>Bài 8: Dinh dưỡng &amp; Tiêu hóa ở động vật</strong> — 18 câu ABCD, 4 câu Đúng/Sai và 4 câu trả lời ngắn cho mỗi bài, kèm hình minh họa vector sắc nét và lời giải chi tiết.
+                            Trọn bộ <strong>5 bài</strong>: Bài 4 Quang hợp, Bài 6 Hô hấp ở thực vật, Bài 8 Tiêu hóa, Bài 9 Hô hấp ở động vật và Bài 10 Hệ tuần hoàn — 136 câu gồm trắc nghiệm ABCD, Đúng/Sai và trả lời ngắn, kèm hình minh họa và lời giải chi tiết.
                         </p>
 
                         <div class="flex flex-wrap gap-2.5 pt-0.5">
-                            <span class="stat-pill"><b>51</b> câu hỏi</span>
+                            <span class="stat-pill"><b>136</b> câu hỏi</span>
                             <span class="stat-pill"><b>3</b> phần thi</span>
-                            <span class="stat-pill"><b>2</b> chuyên đề</span>
+                            <span class="stat-pill"><b>5</b> chuyên đề</span>
                         </div>
 
                         <div class="flex flex-col sm:flex-row gap-3 pt-2">
@@ -640,6 +648,15 @@
                     </div>
                 </div>
             </div>
+
+            <!-- ==================== CHỌN NHANH 5 CHUYÊN ĐỀ ==================== -->
+            <section class="space-y-3" aria-label="Chọn chuyên đề">
+                <div class="flex items-center justify-between gap-2 border-b border-bio-200 pb-2">
+                    <h2 class="text-lg font-extrabold text-slate-800"><i class="fa-solid fa-bookmark text-bio-600 mr-2"></i>Chọn chuyên đề</h2>
+                    <span class="text-xs font-bold text-slate-500">Sinh học 11 · 5 bài</span>
+                </div>
+                <div id="home-topics" class="grid sm:grid-cols-2 gap-3"></div>
+            </section>
 
             <!-- ==================== BẢNG XẾP HẠNG & ÔN CÂU SAI ==================== -->
             <div class="grid sm:grid-cols-3 gap-4">
@@ -868,7 +885,7 @@
                                 <i class="fa-solid fa-shuffle mr-1"></i>Đã xáo trộn
                             </span>
                         </div>
-                        <p id="toolbar-summary" class="text-[12px] sm:text-xs text-slate-500 truncate mt-0.5">Cả 2 bài, đủ 3 phần</p>
+                        <p id="toolbar-summary" class="text-[12px] sm:text-xs text-slate-500 truncate mt-0.5">Cả 5 bài, đủ 3 phần</p>
                     </div>
                     <div id="mini-score" class="hidden xl:hidden items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 px-2.5 py-1.5 rounded-xl text-xs font-extrabold shrink-0">
                         <span id="mini-progress">0/51</span>
@@ -909,11 +926,11 @@
                             </div>
 
                             <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
-                                <div class="chip-row flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-                                    <button onclick="setTopicFilter('all')" id="topic-all" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-bio-700 text-white shadow-sm">Tất cả 2 bài (51 câu)</button>
-                                    <button onclick="setTopicFilter('b9')" id="topic-b9" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-bio-700">🫁 Bài 9: Hô hấp ĐV (26 câu)</button>
-                                    <button onclick="setTopicFilter('b8')" id="topic-b8" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-bio-700">🫀 Bài 8: Tiêu hóa ĐV (25 câu)</button>
-                                    <button onclick="setTopicFilter('wrong')" id="topic-wrong" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-bio-700">❌ Câu sai (<span data-wrong-count>0</span>)</button>
+                                <div id="topic-chips" class="chip-row flex flex-wrap items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200"></div>
+                                    
+                                    
+                                    
+                                    
                                 </div>
                                 <div class="chip-row flex flex-wrap items-center gap-1.5">
                                     <button onclick="filterPart('all')" id="filter-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-white shadow-sm transition-all">Đầy đủ 3 phần</button>
@@ -944,7 +961,7 @@
                             <p class="text-xs text-slate-500">Mỗi câu hỏi thí sinh chỉ chọn một phương án đúng nhất.</p>
                         </div>
                     </div>
-                    <span id="count-part1" class="text-xs font-extrabold px-3 py-1 rounded-full bg-bio-100 text-bio-800">36 câu</span>
+                    <span id="count-part1" class="text-xs font-extrabold px-3 py-1 rounded-full bg-bio-100 text-bio-800">91 câu</span>
                 </div>
 
                 <div id="mcq-container" class="grid grid-cols-1 gap-5"></div>
@@ -960,7 +977,7 @@
                             <p class="text-xs text-slate-500">Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn Đúng hoặc Sai.</p>
                         </div>
                     </div>
-                    <span id="count-part2" class="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800">8 câu (32 ý)</span>
+                    <span id="count-part2" class="text-xs font-extrabold px-3 py-1 rounded-full bg-teal-100 text-teal-800">23 câu (92 ý)</span>
                 </div>
 
                 <div id="tf-container" class="space-y-6"></div>
@@ -976,7 +993,7 @@
                             <p class="text-xs text-slate-500">Đếm số lượng chất, nhân tố hoặc mệnh đề thỏa mãn câu hỏi và bấm chọn con số.</p>
                         </div>
                     </div>
-                    <span id="count-part3" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">7 câu</span>
+                    <span id="count-part3" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800">22 câu</span>
                 </div>
 
                 <div id="sa-container" class="space-y-6"></div>
@@ -990,7 +1007,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <div class="flex items-center gap-2">
                 <i class="fa-solid fa-leaf text-bio-600"></i>
-                <span class="font-bold text-slate-700">BioMaster Pro 11</span> — Ôn tập Sinh học 11 Bài 9 (Hô hấp ở động vật) &amp; Bài 8 (Tiêu hóa ở động vật).
+                <span class="font-bold text-slate-700">BioMaster Pro 11</span> — Ôn tập Sinh học 11: Bài 4 Quang hợp, Bài 6 Hô hấp thực vật, Bài 8 Tiêu hóa, Bài 9 Hô hấp động vật, Bài 10 Hệ tuần hoàn.
             </div>
             <div class="flex items-center gap-4">
                 <button onclick="shuffleAllQuestionsAndOptions()" class="text-indigo-600 font-bold hover:underline flex items-center gap-1">
@@ -1005,6 +1022,7 @@
 
     <!-- ==================== DỮ LIỆU & LOGIC JAVASCRIPT ==================== -->
     <script src="questions.js?v=__BUILD__"></script>
+    <script src="lessons-extra.js?v=__BUILD__"></script>
     <script>
 
         // =========================================================================
@@ -1088,7 +1106,7 @@
             }));
             activeSAData = originalSAData.map(q => ({
                 ...q,
-                items: q.items.map(i => ({ ...i }))
+                items: q.items ? q.items.map(i => ({ ...i })) : []
             }));
         }
 
@@ -1143,7 +1161,7 @@
             // 3. Xáo trộn thứ tự các câu Phần III
             const shuffledSAs = shuffleArray(originalSAData).map(q => ({
                 ...q,
-                items: [...q.items]
+                items: q.items ? [...q.items] : []
             }));
 
             activeMCQData = shuffledMCQs;
@@ -1189,16 +1207,46 @@
             updateScoreUI();
         }
 
-        function updateTopicButtonsUI() {
-            ['all', 'b9', 'b8', 'wrong'].forEach(t => {
-                const btn = document.getElementById(`topic-${t}`);
-                if (t === currentTopic) {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-bio-700 text-white shadow-sm";
-                } else {
-                    btn.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all text-slate-600 hover:text-bio-700";
-                }
-            });
+        // ===== Danh mục chủ đề (5 bài): nút lọc + thẻ chọn nhanh =====
+        const TOPICS = (typeof QUESTION_TOPICS !== 'undefined') ? QUESTION_TOPICS : [];
+        function topicMeta(code) { return TOPICS.find(t => t.code === code) || null; }
+        function topicBadgeStyle(code) {
+            const t = topicMeta(code);
+            return t ? `background:${t.tint};color:${t.ink};border-color:${t.line}` : 'background:#f1f5f2;color:#334155;border-color:#cbd5e1';
         }
+        function topicCount(code) {
+            return activeMCQData.filter(q => q.topic === code).length
+                + activeTFData.filter(q => q.topic === code).length
+                + activeSAData.filter(q => q.topic === code).length;
+        }
+        function renderTopicChips() {
+            const box = document.getElementById('topic-chips');
+            if (!box) return;
+            const total = activeMCQData.length + activeTFData.length + activeSAData.length;
+            const items = [{ code: 'all', label: `Tất cả 5 bài (${total} câu)` }]
+                .concat(TOPICS.map(t => ({ code: t.code, label: `${t.short}: ${t.name} (${topicCount(t.code)} câu)` })))
+                .concat([{ code: 'wrong', label: `❌ Câu sai (<span data-wrong-count>0</span>)` }]);
+            box.innerHTML = items.map(it => `<button type="button" onclick="setTopicFilter('${it.code}')" id="topic-${it.code}" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all ${it.code === currentTopic ? 'bg-bio-700 text-white shadow-sm' : 'text-slate-600 hover:text-bio-700'}">${it.label}</button>`).join('');
+        }
+        function renderHomeTopics() {
+            const box = document.getElementById('home-topics');
+            if (!box) return;
+            box.innerHTML = TOPICS.map(t => {
+                const plant = t.code === 'b4' || t.code === 'b6';
+                return `<div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="w-11 h-11 shrink-0 rounded-xl flex items-center justify-center text-lg" style="background:${t.tint};color:${t.ink}"><i class="fa-solid ${t.icon}"></i></div>
+                    <div class="min-w-0 flex-1">
+                        <div class="font-extrabold text-slate-800">${t.short}: ${t.name}</div>
+                        <div class="text-xs text-slate-500">${topicCount(t.code)} câu · ${plant ? 'Thực vật' : 'Động vật'}</div>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <button type="button" onclick="startTopic('${t.code}', 'study')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Ôn tập</button>
+                        <button type="button" onclick="startTopic('${t.code}', 'practice')" class="px-3 py-2 rounded-xl text-white font-bold text-xs" style="background:${t.color}">Làm đề</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function updateTopicButtonsUI() { renderTopicChips(); }
 
         function filterPart(part) {
             currentPartFilter = part;
@@ -1378,9 +1426,7 @@
                     `;
                 }).join('');
 
-                const topicBadgeColor = q.topic === 'b9'
-                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                    : 'bg-cyan-100 text-cyan-800 border-cyan-300';
+                const topicBadgeColor = topicBadgeStyle(q.topic);
 
                 return `
                     <div data-question-id="${q.uid}" data-topic="${q.topic}" class="glass-card q-card rounded-2xl p-5 sm:p-6 shadow-sm">
@@ -1389,7 +1435,7 @@
                                 <span class="px-3 py-1 rounded-lg bg-bio-700 text-white font-extrabold text-xs sm:text-sm">
                                     Câu ${isShuffled ? (displayIdx + 1) : q.num}
                                 </span>
-                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${topicBadgeColor}">
+                                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="${topicBadgeColor}">
                                     ${q.topicBadge} ${isShuffled ? `(Gốc: Câu ${q.num})` : ''}
                                 </span>
                             </div>
@@ -1519,9 +1565,7 @@
                     `;
                 }).join('');
 
-                const topicBadgeColor = q.topic === 'b9'
-                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                    : 'bg-cyan-100 text-cyan-800 border-cyan-300';
+                const topicBadgeColor = topicBadgeStyle(q.topic);
 
                 // Khi đã chọn đủ các ý thì hiện điểm của câu (điểm tăng dần theo số ý đúng)
                 let tfScoreChipHTML = '';
@@ -1540,11 +1584,11 @@
 
                 return `
                     <div data-question-id="${q.uid}" data-topic="${q.topic}" class="glass-card q-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-3 py-1 rounded-lg bg-teal-700 text-white font-extrabold text-xs sm:text-sm">
                                 ${q.title}
                             </span>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${topicBadgeColor}">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="${topicBadgeColor}">
                                 ${q.topicBadge}
                             </span>
                             ${tfScoreChipHTML}
@@ -1572,6 +1616,36 @@
             updateQuestionCard(container, targetUid, html);
         }
 
+        // --- 7.3a Câu trả lời ngắn tự luận: viết ý rồi đối chiếu đáp án mẫu ---
+        function renderSAText(q, isStudy) {
+            const show = isStudy || userAnswers.sa[q.uid] !== undefined;
+            return `
+                <div data-question-id="${q.uid}" data-topic="${q.topic}" class="glass-card q-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-amber-600 text-white font-extrabold text-xs sm:text-sm">${q.title}</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="${topicBadgeStyle(q.topic)}">${q.topicBadge}</span>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 border border-slate-200">Tự luận · đối chiếu đáp án</span>
+                    </div>
+                    <h4 class="font-bold text-slate-800 text-base sm:text-lg leading-relaxed">${q.question}</h4>
+                    ${show ? `
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-sm text-emerald-950">
+                            <div class="font-extrabold mb-1"><i class="fa-solid fa-circle-check mr-1"></i>Đáp án mẫu</div>
+                            <div class="leading-relaxed">${q.sampleAnswer}</div>
+                        </div>
+                        <div class="explain p-4 rounded-xl text-sm text-slate-700 flex items-start gap-3">
+                            <div class="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-lightbulb text-xs"></i></div>
+                            <div><span class="font-extrabold text-amber-900">Lưu ý: </span><span>${q.explanation}</span></div>
+                        </div>
+                    ` : `
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <textarea rows="3" placeholder="Viết câu trả lời của bạn..." class="flex-1 w-full rounded-xl border border-slate-300 p-3 text-sm"></textarea>
+                            <button type="button" onclick="revealSAText('${q.uid}')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm">Xem đáp án mẫu</button>
+                        </div>
+                        <p class="text-xs text-slate-500">Câu tự luận không tính điểm tự động.</p>
+                    `}
+                </div>`;
+        }
+
         // --- 7.3 Render Phần III (Trả lời ngắn) ---
         function renderSAs(targetUid) {
             const container = document.getElementById('sa-container');
@@ -1582,6 +1656,7 @@
 
             const html = filtered.map(q => {
                 if (targetUid && q.uid !== targetUid) return '';
+                if (q.type === 'text') return renderSAText(q, isStudy);
                 const userNum = userAnswers.sa[q.uid];
                 const isAnswered = userNum !== undefined;
                 const showAnswer = isStudy || isAnswered;
@@ -1605,7 +1680,7 @@
                 for (let num = 1; num <= q.maxChoices; num++) {
                     const isCorrectNum = num === q.correctAnswer;
                     const isSelectedNum = userNum === num;
-                    let numBtnClass = "w-11 h-11 rounded-xl font-extrabold text-base border transition-all flex items-center justify-center ";
+                    let numBtnClass = "rounded-xl font-extrabold text-base border transition-all flex items-center justify-center ";
 
                     if (isStudy) {
                         if (isCorrectNum) {
@@ -1632,17 +1707,15 @@
                     numberButtonsHTML += `<button ${clickAttr} class="${numBtnClass}">${num}</button>`;
                 }
 
-                const topicBadgeColor = q.topic === 'b9'
-                    ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-                    : 'bg-cyan-100 text-cyan-800 border-cyan-300';
+                const topicBadgeColor = topicBadgeStyle(q.topic);
 
                 return `
                     <div data-question-id="${q.uid}" data-topic="${q.topic}" class="glass-card q-card rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <span class="px-3 py-1 rounded-lg bg-amber-600 text-white font-extrabold text-xs sm:text-sm">
                                 ${q.title}
                             </span>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${topicBadgeColor}">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border" style="${topicBadgeColor}">
                                 ${q.topicBadge}
                             </span>
                         </div>
@@ -1653,15 +1726,13 @@
                             ${itemsHTML}
                         </div>
 
-                        <div class="pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
-                            <div class="flex items-center gap-3">
-                                <span class="text-sm font-extrabold text-slate-700">
+                        <div class="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
+                            <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 min-w-0">
+                                <span class="text-sm font-extrabold text-slate-700 shrink-0">
                                     <i class="fa-solid fa-pen-to-square text-amber-600 mr-1"></i>
                                     ${isStudy ? 'Đáp án đúng:' : 'Bấm chọn con số:'}
                                 </span>
-                                <div class="flex items-center gap-2">
-                                    ${numberButtonsHTML}
-                                </div>
+                                <div class="num-picker">${numberButtonsHTML}</div>
                             </div>
 
                             ${showAnswer ? `
@@ -1723,6 +1794,13 @@
             updateScoreUI();
         }
 
+        // Mở đáp án mẫu của câu tự luận (không tính điểm tự động)
+        function revealSAText(uid) {
+            if (userAnswers.sa[uid] !== undefined) return;
+            userAnswers.sa[uid] = 'text';
+            renderSAs(uid);
+        }
+
         function selectSA(uid, numVal) {
             if (userAnswers.sa[uid] !== undefined) return;
             userAnswers.sa[uid] = numVal;
@@ -1736,13 +1814,14 @@
             const filteredMCQ = activeMCQData.filter(inTopic);
             const filteredTF = activeTFData.filter(inTopic);
             const filteredSA = activeSAData.filter(inTopic);
+            const gradedSA = filteredSA.filter(q => q.type !== 'text');   // câu tự luận không tính điểm
 
-            const totalQuestions = filteredMCQ.length + filteredTF.length + filteredSA.length;
+            const totalQuestions = filteredMCQ.length + filteredTF.length + gradedSA.length;
             let answeredCount = 0;   // số câu đã xong (đã làm hoặc đã xem đáp án)
             let earnedPoints = 0;    // điểm thô đã đạt
             const maxPoints = filteredMCQ.length * SCORING.mcq
                             + filteredTF.length * SCORING.tfLadder[4]
-                            + filteredSA.length * SCORING.sa;
+                            + gradedSA.length * SCORING.sa;
 
             filteredMCQ.forEach(q => {
                 const choice = userAnswers.mcq[q.uid];
@@ -1762,7 +1841,7 @@
                 }
             });
 
-            filteredSA.forEach(q => {
+            gradedSA.forEach(q => {
                 const v = userAnswers.sa[q.uid];
                 if (v !== undefined) {
                     answeredCount++;
@@ -1812,7 +1891,8 @@
         function updateToolbarSummary() {
             const el = document.getElementById('toolbar-summary');
             if (!el) return;
-            const t = { all: 'Cả 2 bài', b9: 'Bài 9', b8: 'Bài 8', wrong: 'Câu sai' }[currentTopic] || 'Cả 2 bài';
+            const meta = topicMeta(currentTopic);
+            const t = currentTopic === 'all' ? 'Cả 5 bài' : currentTopic === 'wrong' ? 'Câu sai' : (meta ? meta.short : 'Cả 5 bài');
             const p = { all: 'đủ 3 phần', part1: 'Phần I', part2: 'Phần II', part3: 'Phần III' }[currentPartFilter] || 'đủ 3 phần';
             el.textContent = (t + ', ' + p) + (isShuffled ? ', đã xáo trộn' : '');
         }
@@ -1837,6 +1917,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             initActiveData();
             initToolbar();
+            renderTopicChips();
+            renderHomeTopics();
             switchMainView('home');
         });
     </script>

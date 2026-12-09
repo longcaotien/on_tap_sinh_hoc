@@ -1,6 +1,6 @@
 # Cài đặt đăng nhập Google và trang quản lý
 
-Firebase đã được cấu hình trong `firebase-config.js`. Chỉ còn ôn tập và luyện tập 51 câu trong `questions.js`; đề riêng 20 câu và chia sẻ màn hình đã tắt. Firebase Authentication/Firestore cho đăng nhập và quản lý có hạn mức gói miễn phí (Spark).
+Firebase đã được cấu hình trong `firebase-config.js`. Chỉ còn ôn tập và luyện tập 136 câu trong `questions.js` + `lessons-extra.js`; đề riêng 20 câu và chia sẻ màn hình đã tắt. Firebase Authentication/Firestore cho đăng nhập và quản lý có hạn mức gói miễn phí (Spark).
 
 ## 1. Tạo dự án Firebase
 1. Vào https://console.firebase.google.com và đăng nhập bằng tài khoản Google của bạn.
@@ -52,14 +52,14 @@ Bảo trì và trạng thái tổng quát dùng `settings` và `presence`; cần
 
 ## 7. Tắt đề 20 câu và chia sẻ màn hình
 
-- Đã bỏ nút bắt đầu đề 20 câu, client chấm đề, chức năng chia sẻ WebRTC, màn hình xem trực tiếp và bản xem lại câu trả lời đang chọn. Ôn tập và luyện tập 51 câu thông thường vẫn hoạt động, điểm/câu sai lưu như trước. Bảng xếp hạng và dữ liệu từ phiên bản cũ chưa bị xóa tự động, nhưng không còn bài 20 câu mới để ghi điểm.
+- Đã bỏ nút bắt đầu đề 20 câu, client chấm đề, chức năng chia sẻ WebRTC, màn hình xem trực tiếp và bản xem lại câu trả lời đang chọn. Ôn tập và luyện tập 136 câu (5 bài) thông thường vẫn hoạt động, điểm/câu sai lưu như trước. Bảng xếp hạng và dữ liệu từ phiên bản cũ chưa bị xóa tự động, nhưng không còn bài 20 câu mới để ghi điểm.
 - **Bắt buộc Publish `firestore.rules` mới** tại Firebase Console → Firestore Database → Rules: quy tắc mới từ chối mọi thao tác tới `screenShares` và từ chối ghi bản sao đáp án từng câu (`presence.ans`/`presence.cur`). Chỉ merge lên GitHub Pages không thay đổi rules đã công bố. Rules không xóa dữ liệu cũ; nếu muốn xóa SDP/tín hiệu cũ trong `screenShares`, cần chủ động xóa collection đó trong Firebase Console. Trước khi Publish, bản web cũ còn mở có thể tiếp tục hoạt động cho đến khi nó tải lại hoặc dừng chia sẻ.
 - Nếu **từng triển khai Firebase Cloud Functions**, việc xóa mã và bỏ cấu hình `functions` trong repo **không xóa Function đang chạy**. Dùng Firebase Console hoặc Firebase CLI (với đúng dự án và khu vực `asia-southeast1`) để xóa riêng: `startSecureExam`, `submitSecureAnswer`, `reportSecureSignal`, `leaveSecureExam`, `getSecureExam`. Hãy xác nhận tên/dự án trước khi xóa. Cloud Functions dùng Admin SDK nên Firestore Rules **không chặn được** Function đã triển khai; đây là bước cần làm để tắt hoàn toàn backend. Không bật gói trả phí chỉ để xóa nếu dự án không có Functions.
 - Không cần xóa dữ liệu lịch sử/điểm cũ nếu bạn muốn giữ hồ sơ. Việc tắt trang không đồng nghĩa xóa dữ liệu đã lưu trên máy người học hoặc trong Firestore.
 
 ## 8. Tự cập nhật phiên bản
 
-GitHub Actions triển khai giao diện lên Pages. Người đang làm dở phần luyện tập 51 câu sẽ thấy thanh nhắc cập nhật; sau khi họ rời bài, trang tải bản mới. Bản web cũ được mở trước khi triển khai có thể còn chạy cho tới khi tải lại. Chỉ tài nguyên tĩnh cần thiết được đưa lên Pages; không đưa rules hay thư mục Git lên hosting.
+GitHub Actions triển khai giao diện lên Pages. Người đang làm dở phần luyện tập sẽ thấy thanh nhắc cập nhật; sau khi họ rời bài, trang tải bản mới. Bản web cũ được mở trước khi triển khai có thể còn chạy cho tới khi tải lại. Chỉ tài nguyên tĩnh cần thiết được đưa lên Pages; không đưa rules hay thư mục Git lên hosting.
 
 ## Mở từ Zalo, Messenger, Facebook…
 
