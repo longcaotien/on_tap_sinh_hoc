@@ -1330,24 +1330,27 @@
         }
 
         // Bảng tra hình minh họa: mỗi câu khai báo diagram / diagramType, hàm này vẽ hình tương ứng.
+        // Lưu TÊN hàm (không lưu tham chiếu): các hàm vẽ nằm trong kho câu hỏi chỉ có sau khi mở khóa,
+        // nên phải tra lúc gọi để không ném lỗi khi trang khởi chạy.
         const DIAGRAMS = {
-            grasshopper: getGrasshopperExperimentSVG,
-            earthworm: getEarthwormRespirationSVG,
-            insectTrachea: getInsectTracheaSVG,
-            digestiveSystem: getDigestiveSystemSVG,
-            photosynthesisTemp: getPhotosynthesisTempSVG,
-            c4Leaf: getC4LeafSVG,
-            camPlant: getCamPlantSVG,
-            limeWater: getLimeWaterSVG,
-            co2Weeks: getCO2WeeksSVG,
-            bloodPressure: getBloodPressureSVG,
-            openCirculation: getOpenCirculationSVG,
-            closedCirculation: getClosedCirculationSVG,
-            fishCirculation: getFishCirculationSVG,
-            cardiacCycle: getCardiacCycleSVG
+            grasshopper: 'getGrasshopperExperimentSVG',
+            earthworm: 'getEarthwormRespirationSVG',
+            insectTrachea: 'getInsectTracheaSVG',
+            digestiveSystem: 'getDigestiveSystemSVG',
+            photosynthesisTemp: 'getPhotosynthesisTempSVG',
+            c4Leaf: 'getC4LeafSVG',
+            camPlant: 'getCamPlantSVG',
+            limeWater: 'getLimeWaterSVG',
+            co2Weeks: 'getCO2WeeksSVG',
+            bloodPressure: 'getBloodPressureSVG',
+            openCirculation: 'getOpenCirculationSVG',
+            closedCirculation: 'getClosedCirculationSVG',
+            fishCirculation: 'getFishCirculationSVG',
+            cardiacCycle: 'getCardiacCycleSVG'
         };
         function diagramFor(type) {
-            const draw = type && DIAGRAMS[type];
+            const name = type && DIAGRAMS[type];
+            const draw = name && window[name];
             return typeof draw === 'function' ? draw() : '';
         }
 

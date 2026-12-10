@@ -79,3 +79,12 @@ test('cổng không còn mở khi thiếu cấu hình và không đặt data-aut
   const gate = fs.readFileSync(path.join(ROOT, 'auth-gate.js'), 'utf8');
   assert.ok(/await openVault\(\)/.test(gate));
 });
+
+test('khởi chạy trang không tham chiếu trực tiếp hàm trong kho câu hỏi (kho chưa mở lúc đó)', () => {
+  // Trước đây DIAGRAMS = { grasshopper: getGrasshopperExperimentSVG } làm script ném ReferenceError,
+  // khiến listener khởi động không được đăng ký và các thẻ chủ đề không hiện.
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  assert.ok(!/:\s*get[A-Za-z0-9]+SVG\s*[,}\n]/.test(html), 'còn tham chiếu trực tiếp tới hàm vẽ của kho câu hỏi');
+  assert.ok(/grasshopper:\s*'getGrasshopperExperimentSVG'/.test(html), 'DIAGRAMS phải lưu tên hàm dạng chuỗi');
+  assert.ok(/window\[name\]/.test(html), 'diagramFor phải tra hàm lúc gọi');
+});
