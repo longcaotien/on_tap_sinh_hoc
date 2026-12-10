@@ -104,6 +104,13 @@ service cloud.firestore {
     match /examSessions/{uid} { allow read, write: if false; }
     match /examResults/{uid}/attempts/{attempt} { allow read, write: if false; }
 
+    // Khóa giải mã ngân hàng câu hỏi (bank.enc.json). Chỉ quản lý, hoặc người đang được phép và không bị chặn,
+    // mới đọc được. Client không bao giờ ghi; khóa được đặt thủ công trong Firebase Console.
+    match /secrets/{id} {
+      allow read: if id == 'bank' && (isAdmin() || (isAllowed() && notBlocked()));
+      allow write: if false;
+    }
+
     // Cài đặt chung của trang (bật/tắt bảo trì). aiWatch/warningLimit chỉ được giữ
     // để các tài liệu settings/site cũ vẫn hợp lệ khi quản lý cập nhật trường khác.
     // Ai cũng đọc được để thấy thông báo bảo trì

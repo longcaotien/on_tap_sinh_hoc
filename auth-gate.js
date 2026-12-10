@@ -191,8 +191,50 @@ onSnapshot(
   () => { /* chưa cập nhật firestore.rules hoặc mất mạng: coi như không bảo trì */ }
 );
 
-function unlock(user) {
+// ---------- Kho câu hỏi được mã hóa ----------
+// Khóa giải mã nằm ở secrets/bank. firestore.rules chỉ cho đọc khi tài khoản được phép và không bị chặn,
+// nên không có quyền thì không có câu hỏi, dù data-auth bị sửa trong DevTools.
+async function openVault() {
+  if (window.bioBank && window.bioBank.isOpen()) return;
+  const snap = await getDoc(doc(db, 'secrets', 'bank'));
+  const key = snap.exists() ? snap.data().key : null;
+  if (typeof key !== 'string' || !key) throw new Error('bank-key-missing');
+  await window.bioBank.load(key, 'bank.enc.json');
+}
+
+function vaultErrorText(e) {
+  if (e && e.code === 'permission-denied') return 'Chưa mở được nội dung bài học: tài khoản này chưa được cấp quyền đọc. Quản trị viên cần Publish firestore.rules mới.';
+  if (e && e.message === 'bank-key-missing') return 'Quản trị viên chưa cài khóa bài học (secrets/bank). Xem FIREBASE_SETUP.md, mục khóa bài học.';
+  if (e && e.code === 'auth/network-request-failed') return friendlyError(e);
+  return 'Không tải được nội dung bài học. Tải lại trang rồi thử lại.';
+}
+
+// Kiểm tra lại quyền định kỳ (không chỉ lúc đăng nhập): bị chặn hoặc bị thu quyền thì tải lại để bị đưa ra.
+let recheckTimer = null;
+function startRecheck(user) {
+  if (recheckTimer) return;
+  const run = async () => {
+    const u = auth.currentUser;
+    if (!u || u.uid !== user.uid) return;
+    try {
+      if (!(await isEmailAllowed(u))) { location.reload(); return; }
+      const s = await getDoc(doc(db, 'users', u.uid));
+      if (s.exists() && s.data().blocked === true) location.reload();
+    } catch (e) { /* mất mạng: thử lại ở lần sau */ }
+  };
+  recheckTimer = setInterval(run, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });
+}
+
+async function unlock(user) {
   restore = () => unlock(user);
+  if (maintenance) { showMaintenance(); return; }
+  try {
+    await openVault();
+  } catch (e) {
+    showError(vaultErrorText(e));
+    return;
+  }
   if (maintenance) { showMaintenance(); return; }
   document.body.dataset.auth = 'ok';
   const label = user.displayName || user.email || 'Tài khoản';
@@ -202,6 +244,7 @@ function unlock(user) {
   if (window.bioUserMenu) window.bioUserMenu.close();
   $('user-chip').style.display = 'block';
   setCloud(user);
+  startRecheck(user);
 }
 function lock(user) {
   restore = () => lock(user);

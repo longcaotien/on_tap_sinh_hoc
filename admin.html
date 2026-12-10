@@ -342,13 +342,12 @@
         </div>
     </div>
 
-    <script src="questions.js?v=__BUILD__"></script>
-    <script src="lessons-extra.js?v=__BUILD__"></script>
+    <script src="bank-loader.js?v=__BUILD__"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut }
             from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-        import { getFirestore, collection, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, setDoc, serverTimestamp }
+        import { getFirestore, collection, query, orderBy, onSnapshot, doc, getDoc, updateDoc, deleteDoc, setDoc, serverTimestamp }
             from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
         const cfg = window.BIO_FIREBASE;
@@ -440,6 +439,7 @@
             $('view-admin').hidden = false;
             $('admin-who').textContent = user.email;
             $('data-error').textContent = '';
+            openBank();
 
             unsubs.push(onSnapshot(
                 query(collection(db, 'users'), orderBy('lastSeen', 'desc')),
@@ -670,8 +670,24 @@
         setInterval(() => { if (!$('view-admin').hidden) { renderLive(); if (tab === 'users') renderUsers(); } }, 20000);
 
         // ---------- Nội dung: ngân hàng 5 bài ----------
-        const BANK = window.BIO_BANK || { topics: [], mcq: [], tf: [], sa: [] };
-        const bankAll = [].concat(BANK.mcq || [], BANK.tf || [], BANK.sa || []);
+        // Ngân hàng câu hỏi được mở sau khi quản lý đăng nhập (xem openBank), không nằm sẵn trong trang.
+        let BANK = { topics: [], mcq: [], tf: [], sa: [] };
+        let bankAll = [];
+        async function openBank() {
+            try {
+                const snap = await getDoc(doc(db, 'secrets', 'bank'));
+                const key = snap.exists() ? snap.data().key : null;
+                if (typeof key !== 'string' || !key) throw new Error('bank-key-missing');
+                await window.bioBank.load(key, 'bank.enc.json');
+                BANK = window.BIO_BANK;
+                bankAll = [].concat(BANK.mcq || [], BANK.tf || [], BANK.sa || []);
+                renderAll();
+            } catch (err) {
+                $('data-error').textContent = err && err.message === 'bank-key-missing'
+                    ? 'Chưa cài khóa bài học: thêm trường key vào secrets/bank trong Firestore (xem FIREBASE_SETUP.md).'
+                    : 'Chưa mở được ngân hàng câu hỏi (' + ((err && err.code) || 'lỗi không rõ') + ').';
+            }
+        }
         const plain = (html) => {
             const d = document.createElement('div');
             d.innerHTML = String(html == null ? '' : html);

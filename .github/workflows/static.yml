@@ -40,8 +40,14 @@ jobs:
       - name: Stage public site only
         run: |
           mkdir -p public-site
-          cp index.html admin.html auth-gate.js inapp-browser.js features.js firebase-config.js questions.js lessons-extra.js version.json public-site/
+          cp index.html admin.html auth-gate.js bank-loader.js inapp-browser.js features.js firebase-config.js version.json public-site/
           cp -r images public-site/images
+      # Ngân hàng câu hỏi KHÔNG được đưa lên Pages dưới dạng văn bản thường: chỉ bản mã hóa AES-GCM.
+      # Thiếu secret BANK_KEY thì build dừng (fail-closed), không deploy.
+      - name: Encrypt question bank
+        env:
+          BANK_KEY: ${{ secrets.BANK_KEY }}
+        run: node scripts/build-bank.cjs public-site/bank.enc.json
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
