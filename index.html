@@ -596,56 +596,8 @@
                         </div>
                     </div>
 
-                    <!-- Thẻ chọn chuyên đề nhanh -->
-                    <div class="lg:col-span-5 space-y-3.5">
-                        <div class="topic-card">
-                            <div class="flex items-start justify-between gap-3 mb-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-emerald-300 text-xl">
-                                        <i class="fa-solid fa-lungs"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200">Chuyên đề mới</span>
-                                        <h3 class="font-extrabold text-base sm:text-lg text-white mt-1 leading-snug">Bài 9: Hô hấp ở Động vật</h3>
-                                    </div>
-                                </div>
-                                <span class="shrink-0 text-[11px] font-bold bg-white/15 border border-white/15 px-2.5 py-1 rounded-lg">26 câu</span>
-                            </div>
-                            <p class="text-xs text-bio-100/80 mb-4 leading-relaxed">Trao đổi khí qua da – mang – ống khí – phổi, sắc tố hô hấp, hiệu quả hô hấp ở chim và bệnh về đường hô hấp.</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="startTopic('b9', 'study')" class="py-2.5 px-3 rounded-xl bg-white/90 hover:bg-white text-bio-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
-                                    <i class="fa-solid fa-book-open"></i> Ôn tập
-                                </button>
-                                <button onclick="startTopic('b9', 'practice')" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
-                                    <i class="fa-solid fa-bolt"></i> Làm đề
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="topic-card">
-                            <div class="flex items-start justify-between gap-3 mb-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-12 h-12 shrink-0 rounded-2xl bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-cyan-300 text-xl">
-                                        <i class="fa-solid fa-utensils"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/30 text-cyan-200">Chuyên đề trọng tâm</span>
-                                        <h3 class="font-extrabold text-base sm:text-lg text-white mt-1 leading-snug">Bài 8: Tiêu hóa ở Động vật</h3>
-                                    </div>
-                                </div>
-                                <span class="shrink-0 text-[11px] font-bold bg-white/15 border border-white/15 px-2.5 py-1 rounded-lg">25 câu</span>
-                            </div>
-                            <p class="text-xs text-bio-100/80 mb-4 leading-relaxed">Tiêu hóa nội bào, túi tiêu hóa, ống tiêu hóa, enzyme tiêu hóa ở người, dinh dưỡng cân bằng và phòng bệnh.</p>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="startTopic('b8', 'study')" class="py-2.5 px-3 rounded-xl bg-white/90 hover:bg-white text-bio-900 font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
-                                    <i class="fa-solid fa-book-open"></i> Ôn tập
-                                </button>
-                                <button onclick="startTopic('b8', 'practice')" class="py-2.5 px-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
-                                    <i class="fa-solid fa-bolt"></i> Làm đề
-                                </button>
-                            </div>
-                        </div>
-                    </div>
+                    <!-- Thẻ chọn chuyên đề nhanh: tự sinh từ danh mục QUESTION_TOPICS -->
+                    <div id="home-featured" class="lg:col-span-5 space-y-2.5"></div>
                 </div>
             </div>
 
@@ -1243,6 +1195,39 @@
                         <button type="button" onclick="startTopic('${t.code}', 'study')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Ôn tập</button>
                         <button type="button" onclick="startTopic('${t.code}', 'practice')" class="px-3 py-2 rounded-xl text-white font-bold text-xs" style="background:${t.color}">Làm đề</button>
                     </div>
+                </div>`;
+            }).join('');
+        }
+        // Thẻ chuyên đề nổi bật ở hero: luôn khớp danh mục bài đang có trong dữ liệu
+        const FEATURED_TOPICS = [
+            { code: 'b10', label: 'Chuyên đề mới', desc: 'Cấu tạo hệ tuần hoàn, tim – mạch máu, tuần hoàn hở – kín, huyết áp và phòng bệnh tim mạch.' },
+            { code: 'b9',  label: 'Trọng tâm',      desc: 'Trao đổi khí qua da – mang – ống khí – phổi, sắc tố hô hấp, hiệu quả hô hấp ở chim.' },
+            { code: 'b8',  label: 'Trọng tâm',      desc: 'Tiêu hóa nội bào, túi tiêu hóa, ống tiêu hóa, enzyme tiêu hóa ở người, dinh dưỡng cân bằng.' },
+            { code: 'b6',  label: 'Nền tảng',       desc: 'Hô hấp tế bào, đường phân – chuỗi truyền electron, hô hấp hiếu khí – lên men, bảo quản nông sản.' },
+            { code: 'b4',  label: 'Nền tảng',       desc: 'Pha sáng – pha tối, hệ sắc tố, thực vật C<sub>3</sub>/C<sub>4</sub>/CAM, điểm bù và điểm bão hòa ánh sáng.' }
+        ];
+        function renderHomeFeatured() {
+            const box = document.getElementById('home-featured');
+            if (!box) return;
+            box.innerHTML = FEATURED_TOPICS.map(f => {
+                const t = topicMeta(f.code);
+                if (!t) return '';
+                return `<div class="topic-card">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <div class="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center text-base" style="background:${t.color}33;border:1px solid ${t.line}55;color:${t.line}"><i class="fa-solid ${t.icon}"></i></div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded" style="background:${t.color}33;color:${t.line}">${f.label}</span>
+                                <span class="text-[10px] font-bold text-bio-100/80">${topicCount(t.code)} câu</span>
+                            </div>
+                            <h3 class="font-extrabold text-sm sm:text-[15px] text-white mt-1 leading-snug">${t.short}: ${t.name}</h3>
+                        </div>
+                        <div class="flex gap-1.5 shrink-0 ml-auto">
+                            <button type="button" onclick="startTopic('${t.code}', 'study')" title="Ôn tập" class="px-2 py-2 rounded-lg bg-white/90 hover:bg-white text-bio-900 font-bold text-[11px] flex items-center gap-1 transition-all"><i class="fa-solid fa-book-open"></i> <span class="hidden sm:inline">Ôn tập</span></button>
+                            <button type="button" onclick="startTopic('${t.code}', 'practice')" title="Làm đề" class="px-2 py-2 rounded-lg text-white font-bold text-[11px] flex items-center gap-1 transition-all" style="background:${t.color}"><i class="fa-solid fa-bolt"></i> <span class="hidden sm:inline">Làm đề</span></button>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-bio-100/75 mt-2 leading-relaxed">${f.desc}</p>
                 </div>`;
             }).join('');
         }
@@ -1932,6 +1917,7 @@
             initToolbar();
             renderTopicChips();
             renderHomeTopics();
+            renderHomeFeatured();
             switchMainView('home');
         });
     </script>
