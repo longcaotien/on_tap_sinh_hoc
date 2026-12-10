@@ -29,6 +29,32 @@ Nếu email quản lý là Gmail thật và bạn từng đăng nhập Google b�
 
 > **Quan trọng:** bản web mới dùng danh sách `allowlist` để quyết định ai được đăng nhập. Hãy **Publish `firestore.rules` mới trước khi deploy**, rồi vào `admin.html` → tab **Email được phép** cấp quyền cho từng email. Chưa Publish rules thì không đọc được danh sách và mọi người sẽ bị chặn; email quản lý trong `firebase-config.js` luôn được vào.
 
+## 4b. Khóa bài học (bắt buộc từ phiên bản bảo mật mới)
+
+Câu hỏi không còn nằm dạng văn bản trên trang. GitHub Pages chỉ đưa lên bản mã hóa `bank.enc.json`; khóa giải mã nằm trong Firestore và chỉ người được phép đọc được.
+
+1. Tạo khóa (cần Node.js 18 trở lên, chạy trong thư mục dự án): `node scripts/build-bank.cjs --gen-key`. Sao chép chuỗi in ra. Giữ bí mật.
+2. Firebase Console → **Firestore Database → Data → Start collection**: ID collection `secrets`, ID document `bank`, thêm field `key` (kiểu string) = chuỗi khóa. Client không ghi được vào đây nên bước này làm trong Console.
+3. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**: tên `BANK_KEY`, giá trị = đúng chuỗi khóa.
+4. Publish `firestore.rules` mới (quy tắc `secrets/bank` nằm trong đó).
+5. Push lên `main`. Bước **Encrypt question bank** trong Actions mã hóa câu hỏi. Thiếu `BANK_KEY` thì build dừng và không deploy, nên không bao giờ đưa câu hỏi thô lên Pages.
+
+Đổi khóa: tạo khóa mới, cập nhật **cả** field `key` trong Firestore và secret `BANK_KEY`, rồi deploy lại. Thiếu một trong hai nơi thì người học không mở được nội dung.
+
+## Mô hình bảo mật (vì sao sửa `data-auth` không còn mở được)
+
+1. **Máy chủ quyết định quyền:** đăng nhập Google, danh sách `allowlist`, trạng thái `blocked` và `secrets/bank` đều do `firestore.rules` kiểm tra. Trình duyệt không tự quyết.
+2. **Nội dung được mã hóa:** câu hỏi là `bank.enc.json` (AES-256-GCM). Không có khóa thì không giải mã được; khóa chỉ trả về cho tài khoản được phép và không bị chặn. Ai không đăng nhập hợp lệ chỉ tải được bản mã.
+3. **Trạng thái đăng nhập không nằm ở DOM:** trang chỉ dựng câu hỏi sau khi giải mã thành công trong phiên (`bio:bank-ready`). Đặt `data-auth="ok"` bằng tay chỉ khiến watchdog (`bank-loader.js`) tải lại trang về màn hình đăng nhập.
+4. **Kiểm tra lại liên tục:** mỗi 5 phút (và khi quay lại tab) trang kiểm tra lại quyền và trạng thái chặn; bị thu quyền thì bị đưa ra.
+5. **Fail-closed:** thiếu `firebase-config.js`, thiếu khóa, sai khóa hoặc bản mã bị sửa đều không mở nội dung.
+
+**Giới hạn cần biết (không có cách nào vượt qua được trên trang tĩnh):**
+- Người đã đăng nhập hợp lệ phải đọc được nội dung để học, nên họ có thể sao chép những gì đã mở. Hệ thống làm cho việc này phải có tài khoản được cấp quyền.
+- Mọi mã JavaScript chạy trong trình duyệt đều có thể bị người dùng đọc và sửa trong DevTools. Watchdog chỉ làm tăng công sức, không phải tuyệt đối. Điều chắc chắn là dữ liệu và quyền nằm ở Firestore rules.
+- **Repo đang công khai.** Lịch sử Git cũ đã chứa `questions.js` và `lessons-extra.js` dạng văn bản thường, ai cũng xem được qua GitHub. Muốn bảo vệ triệt để nội dung đã lộ: chuyển repo sang **Private** (GitHub Pages cho repo private cần gói trả phí) và/hoặc viết lại lịch sử Git để xoá hai file đó. Đây là quyết định của quản trị viên.
+- Nên bật **Firebase App Check** (reCAPTCHA) để chặn client giả mạo gọi Firestore trực tiếp. Bước này cần site key và có thể chặn người dùng nếu cấu hình sai, nên chưa bật tự động.
+
 ## 5. Lấy cấu hình và điền vào web
 1. **Project settings (biểu tượng bánh răng) → Your apps → biểu tượng `</>` (Web)**, đặt tên app, bấm Register app.
 2. Copy các giá trị `apiKey`, `authDomain`, `projectId`, `appId` trong `firebaseConfig`.

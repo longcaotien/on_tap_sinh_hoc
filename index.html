@@ -341,6 +341,7 @@
 
     <!-- ==================== CỔNG ĐĂNG NHẬP GOOGLE ==================== -->
     <script src="firebase-config.js?v=__BUILD__"></script>
+    <script src="bank-loader.js?v=__BUILD__"></script>
     <div id="auth-gate" role="dialog" aria-modal="true" aria-label="Đăng nhập">
         <div class="w-full max-w-sm bg-white rounded-2xl border border-[#d5e5da] shadow-xl p-7 text-center">
             <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-bio-500 via-emerald-600 to-teal-700 flex items-center justify-center text-white shadow-md">
@@ -456,8 +457,14 @@
     <script>
     (function () {
         var b = document.body, c = window.BIO_FIREBASE;
-        // Chưa cấu hình Firebase: bỏ qua cổng đăng nhập, trang chạy như cũ
-        if (!c || !c.apiKey || /^DIEN_/.test(c.apiKey)) { b.dataset.auth = 'ok'; return; }
+        // Fail-closed: chưa cấu hình Firebase thì KHÔNG mở nội dung (không còn đường bỏ qua cổng).
+        if (!c || !c.apiKey || /^DIEN_/.test(c.apiKey)) {
+            b.dataset.auth = 'gate';
+            ['loading', 'login', 'blocked', 'notallowed', 'maintenance'].forEach(function (p) { document.getElementById('gate-' + p).hidden = true; });
+            document.getElementById('gate-error-text').textContent = 'Trang chưa được cấu hình đăng nhập nên đang khóa. Quản trị viên cần điền firebase-config.js.';
+            document.getElementById('gate-error').hidden = false;
+            return;
+        }
         b.dataset.auth = 'pending';
         if (window.bioInApp?.active) {
             document.getElementById('gate-loading').hidden = true;
@@ -973,8 +980,6 @@
     </footer>
 
     <!-- ==================== DỮ LIỆU & LOGIC JAVASCRIPT ==================== -->
-    <script src="questions.js?v=__BUILD__"></script>
-    <script src="lessons-extra.js?v=__BUILD__"></script>
     <script>
 
         // =========================================================================
@@ -1160,7 +1165,8 @@
         }
 
         // ===== Danh mục chủ đề (5 bài): nút lọc + thẻ chọn nhanh =====
-        const TOPICS = (typeof QUESTION_TOPICS !== 'undefined') ? QUESTION_TOPICS : [];
+        // Danh mục và câu hỏi chỉ có sau khi kho được giải mã (xem bank-loader.js); gán trong bootApp().
+        let TOPICS = [];
         function topicMeta(code) { return TOPICS.find(t => t.code === code) || null; }
         function topicBadgeStyle(code) {
             const t = topicMeta(code);
@@ -1912,14 +1918,21 @@
         }
 
         // Khởi chạy ứng dụng
-        window.addEventListener('DOMContentLoaded', () => {
+        // Chỉ dựng ứng dụng khi kho câu hỏi đã được giải mã sau khi xác thực (bio:bank-ready).
+        let booted = false;
+        function bootApp() {
+            if (booted || !window.BIO_BANK) return;
+            booted = true;
+            TOPICS = (typeof QUESTION_TOPICS !== 'undefined') ? QUESTION_TOPICS : [];
             initActiveData();
             initToolbar();
             renderTopicChips();
             renderHomeTopics();
             renderHomeFeatured();
             switchMainView('home');
-        });
+        }
+        window.addEventListener('bio:bank-ready', bootApp);
+        window.addEventListener('DOMContentLoaded', bootApp);
     </script>
     <script src="features.js?v=__BUILD__"></script>
 <button id="fab-top" class="fab" onclick="scrollPageTop()" aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></button>
