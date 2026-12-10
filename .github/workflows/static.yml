@@ -41,6 +41,7 @@ jobs:
         run: |
           mkdir -p public-site
           cp index.html admin.html auth-gate.js inapp-browser.js features.js firebase-config.js questions.js lessons-extra.js version.json public-site/
+          cp -r images public-site/images
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
