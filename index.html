@@ -1157,7 +1157,10 @@
         }
 
         function setTopicFilter(topicCode) {
-            if (topicCode === 'wrong' && window.bioFx) bioFx.snapshotReview();
+            // Bấm "Câu sai" khi đang ở một bài (vd. Bài 4) chỉ ôn câu sai của bài đó; đang ở "Tất cả" thì ôn hết.
+            if (topicCode === 'wrong' && window.bioFx) {
+                bioFx.snapshotReview(currentTopic === 'wrong' ? bioFx.reviewScope() : currentTopic);
+            }
             currentTopic = topicCode;
             updateTopicButtonsUI();
             renderAllQuestions();
@@ -1177,13 +1180,20 @@
                 + activeTFData.filter(q => q.topic === code).length
                 + activeSAData.filter(q => q.topic === code).length;
         }
+        // Nút "Câu sai" theo bài đang chọn: đang ở Bài 4 thì đếm/ôn câu sai Bài 4; ở "Tất cả" thì đếm hết.
+        function wrongScope() {
+            if (!window.bioFx) return 'all';
+            return currentTopic === 'wrong' ? bioFx.reviewScope() : (/^b\d+$/.test(currentTopic) ? currentTopic : 'all');
+        }
+        function wrongScopeCount() { return window.bioFx ? bioFx.wrongCount(wrongScope()) : 0; }
+        function wrongScopeName() { const t = topicMeta(wrongScope()); return t ? ` ${t.short}` : ''; }
         function renderTopicChips() {
             const box = document.getElementById('topic-chips');
             if (!box) return;
             const total = activeMCQData.length + activeTFData.length + activeSAData.length;
             const items = [{ code: 'all', label: `Tất cả 5 bài (${total} câu)` }]
                 .concat(TOPICS.map(t => ({ code: t.code, label: `${t.short}: ${t.name} (${topicCount(t.code)} câu)` })))
-                .concat([{ code: 'wrong', label: `❌ Câu sai (<span data-wrong-count>0</span>)` }]);
+                .concat([{ code: 'wrong', label: `❌ Câu sai${wrongScopeName()} (${wrongScopeCount()})` }]);
             box.innerHTML = items.map(it => `<button type="button" onclick="setTopicFilter('${it.code}')" id="topic-${it.code}" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all ${it.code === currentTopic ? 'bg-bio-700 text-white shadow-sm' : 'text-slate-600 hover:text-bio-700'}">${it.label}</button>`).join('');
         }
         function renderHomeTopics() {
@@ -1899,7 +1909,7 @@
             const el = document.getElementById('toolbar-summary');
             if (!el) return;
             const meta = topicMeta(currentTopic);
-            const t = currentTopic === 'all' ? 'Cả 5 bài' : currentTopic === 'wrong' ? 'Câu sai' : (meta ? meta.short : 'Cả 5 bài');
+            const t = currentTopic === 'all' ? 'Cả 5 bài' : currentTopic === 'wrong' ? ('Câu sai' + wrongScopeName()) : (meta ? meta.short : 'Cả 5 bài');
             const p = { all: 'đủ 3 phần', part1: 'Phần I', part2: 'Phần II', part3: 'Phần III' }[currentPartFilter] || 'đủ 3 phần';
             el.textContent = (t + ', ' + p) + (isShuffled ? ', đã xáo trộn' : '');
         }

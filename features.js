@@ -10,6 +10,7 @@
     var state = { wrong: {}, history: [], best: null, attempts: 0, ts: 0 };
     var uid = null;
     var reviewSet = {};
+    var reviewScope = 'all';   // 'all' hoặc mã bài (b4, b8...): ôn câu sai của riêng bài đó
     var savedTopics = {};      // các bộ lọc đã ghi kết quả trong lượt làm hiện tại
     var syncTimer = null;
 
@@ -76,11 +77,19 @@
     }
 
     // ---------- Hiển thị số liệu ----------
-    function wrongCount() { return Object.keys(state.wrong).length; }
+    // Mã bài của một câu = phần đầu của uid (b4_mcq_1 -> b4).
+    function topicOfUid(id) { return String(id).split('_')[0]; }
+    function wrongIds(scope) {
+        return Object.keys(state.wrong).filter(function (id) { return !scope || scope === 'all' || topicOfUid(id) === scope; });
+    }
+    function wrongCount(scope) { return wrongIds(scope).length; }
+    // Chỉ nhận mã bài thật (b4, b6, b8, b9, b10); 'all' / 'wrong' / rỗng => tất cả các bài.
+    function scopeOf(code) { return /^b\d+$/.test(code || '') ? code : 'all'; }
 
     function refreshUI() {
         var n = wrongCount();
         document.querySelectorAll('[data-wrong-count]').forEach(function (el) { el.textContent = n; });
+        if (typeof window.renderTopicChips === 'function') window.renderTopicChips();
         document.querySelectorAll('[data-best-score]').forEach(function (el) {
             el.textContent = state.best == null ? '—' : fmtScore(state.best) + '/10';
         });
@@ -131,7 +140,7 @@
             var b = e.target.closest('[data-fx]');
             if (!b) return;
             var act = b.getAttribute('data-fx');
-            if (act === 'review') { closeModal(); startReview(); }
+            if (act === 'review') { closeModal(); startReview(b.getAttribute('data-scope') || 'all'); }
             else if (act === 'retry') { closeModal(); window.resetPractice(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
             else if (act === 'rank') { openLeaderboard(); }
             else if (act === 'close') { closeModal(); }
@@ -158,20 +167,23 @@
     }
 
     // ---------- Ôn tập câu sai ----------
-    function snapshotReview() {
+    function snapshotReview(scope) {
+        reviewScope = scopeOf(scope);
         reviewSet = {};
-        Object.keys(state.wrong).forEach(function (id) { reviewSet[id] = true; });
+        wrongIds(reviewScope).forEach(function (id) { reviewSet[id] = true; });
     }
 
-    function startReview() {
-        if (!wrongCount()) {
+    function startReview(scope) {
+        scope = scopeOf(scope);
+        if (!wrongCount(scope)) {
+            var where = scope === 'all' ? '' : ' ở ' + (TOPIC_NAMES[scope] || scope);
             openModal('Ôn tập câu sai',
-                '<p style="font-weight:700;color:#0d2b22;">Chưa có câu sai nào.</p>' +
+                '<p style="font-weight:700;color:#0d2b22;">Chưa có câu sai nào' + esc(where) + '.</p>' +
                 '<p class="fx-muted" style="margin-top:.35rem;">Những câu bạn làm sai (hoặc bấm xem đáp án) trong chế độ Kiểm tra sẽ được gom lại ở đây. Làm đúng lại thì câu đó tự rời khỏi danh sách.</p>' +
                 '<div style="margin-top:1rem;"><button type="button" class="fx-btn fx-btn-primary" data-fx="close">Đã hiểu</button></div>');
             return;
         }
-        snapshotReview();
+        snapshotReview(scope);
         window.clearAnswers();
         window.startTopic('wrong', 'practice');
     }
@@ -201,18 +213,19 @@
         saveLocal();
         refreshUI();
         pushCloud();
-        var left = wrongCount();
+        var scope = ranked ? scopeOf(p.topic) : reviewScope;   // vừa làm bài nào thì ôn câu sai của bài đó
+        var left = wrongCount(scope);
         openModal(ranked ? 'Hoàn thành lượt luyện tập' : 'Đã ôn xong câu sai',
             '<div style="text-align:center;padding:.5rem 0 1rem;">' +
                 '<div class="fx-muted">' + esc(TOPIC_NAMES[p.topic] || '') + ' · ' + p.total + ' câu</div>' +
                 '<div style="font-size:2.75rem;font-weight:800;color:#047857;line-height:1.1;margin-top:.25rem;">' + fmtScore(score) + '<span style="font-size:1.1rem;color:#5b7066;">/10</span></div>' +
                 (isBest ? '<div style="margin-top:.5rem;display:inline-block;font-size:.8rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;background:#fef3c7;color:#92400e;">Điểm cao nhất của bạn</div>' : '') +
                 '<p class="fx-muted" style="margin-top:.75rem;">' +
-                    (left ? 'Còn <b style="color:#be123c;">' + left + ' câu sai</b> cần ôn lại.' : 'Không còn câu sai nào. Rất tốt!') +
+                    (left ? 'Còn <b style="color:#be123c;">' + left + ' câu sai</b>' + (scope === 'all' ? '' : ' ở ' + esc(TOPIC_NAMES[scope] || scope)) + ' cần ôn lại.' : 'Không còn câu sai nào' + (scope === 'all' ? '' : ' ở ' + esc(TOPIC_NAMES[scope] || scope)) + '. Rất tốt!') +
                 '</p>' +
             '</div>' +
             '<div style="display:grid;gap:.5rem;">' +
-                (left ? '<button type="button" class="fx-btn fx-btn-primary" data-fx="review"><i class="fa-solid fa-rotate"></i> Ôn ' + left + ' câu sai</button>' : '') +
+                (left ? '<button type="button" class="fx-btn fx-btn-primary" data-fx="review" data-scope="' + esc(scope) + '"><i class="fa-solid fa-rotate"></i> Ôn ' + left + ' câu sai</button>' : '') +
                 (ranked ? '<button type="button" class="fx-btn fx-btn-soft" data-fx="retry"><i class="fa-solid fa-rotate-right"></i> Làm lại từ đầu</button>' : '') +
                 '<button type="button" class="fx-btn fx-btn-soft" data-fx="close">Xem lại bài vừa làm</button>' +
             '</div>');
@@ -379,6 +392,8 @@
     window.bioFx = {
         inReview: function (qid) { return !!reviewSet[qid]; },
         snapshotReview: snapshotReview,
+        wrongCount: wrongCount,
+        reviewScope: function () { return reviewScope; },
         newAttempt: function () { savedTopics = {}; },
         record: record,
         onProgress: onProgress,
