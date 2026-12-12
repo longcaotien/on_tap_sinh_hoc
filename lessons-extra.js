@@ -913,7 +913,7 @@ function bioFigure(o) {
             ${o.title}
         </div>
         <img src="${o.src}" alt="${o.alt}" width="${o.width}" height="${o.height}" loading="lazy" decoding="async"
-             class="h-auto rounded-xl bg-white border border-slate-200 select-none" style="width:100%;max-width:${Math.round(o.width * 1.6)}px">
+             class="h-auto rounded-xl bg-white border border-slate-200 select-none" style="width:100%;max-width:${Math.min(Math.round(o.width * 1.6), 720)}px">
     </div>`;
 }
 
