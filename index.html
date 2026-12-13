@@ -518,6 +518,11 @@
                     <i class="fa-solid fa-bolt"></i>
                     <span>Kiểm tra <span class="hidden lg:inline">(Bấm hiện liền)</span></span>
                 </button>
+                <button id="nav-notice" onclick="bioFx.openNotice()" aria-label="Thông báo: câu hỏi đã sửa" title="Thông báo: câu hỏi đã sửa" class="relative px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-bio-700">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="hidden md:inline">Thông báo</span>
+                    <span data-notice-dot hidden class="absolute top-1 right-1.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                </button>
                 <button id="nav-rank" data-rank-entry onclick="bioFx.openLeaderboard()" aria-label="Bảng xếp hạng" title="Bảng xếp hạng" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 text-amber-600 hover:text-amber-700">
                     <i class="fa-solid fa-trophy"></i>
                     <span class="hidden md:inline">Xếp hạng</span>

@@ -128,7 +128,9 @@
             '.fx-row.me{background:#ecfdf5;border-top-color:transparent}' +
             '.fx-rank{width:2rem;text-align:center;font-weight:800;color:#5b7066;flex-shrink:0;font-variant-numeric:tabular-nums}' +
             '.fx-avatar{width:2.25rem;height:2.25rem;border-radius:999px;object-fit:cover;flex-shrink:0;background:#d1fae5;color:#065f46;font-weight:800;display:flex;align-items:center;justify-content:center}' +
-            '.fx-muted{font-size:.8rem;color:#5b7066;line-height:1.5}';
+            '.fx-muted{font-size:.8rem;color:#5b7066;line-height:1.5}' +
+            '.fx-notice-item{padding:.65rem .75rem;border:1px solid #e6f1ea;border-radius:.75rem;background:#fbfdfc}' +
+            '.fx-notice-item + .fx-notice-item{margin-top:.5rem}';
         document.head.appendChild(style);
         document.body.appendChild(modal);
         modalTitle = modal.querySelector('#fx-modal-title');
@@ -164,6 +166,82 @@
         if (!modal || modal.hidden) return;
         modal.hidden = true;
         if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+    }
+
+
+    // ---------- Thông báo: các câu hỏi đã được sửa ----------
+    // Đổi NOTICE.id khi có thông báo mới để hiện lại cho mọi người một lần.
+    var NOTICE = {
+        id: '2026-12-13-sua-cau-hoi',
+        date: '13/12/2026',
+        title: 'Đã sửa một số câu hỏi sai',
+        intro: 'Sau khi rà soát lại toàn bộ 136 câu, các câu dưới đây đã được chỉnh. Nếu bạn từng làm các câu này, hãy xem lại đáp án mới.',
+        changed: [
+            { at: 'Bài 4 · Đúng/Sai câu 1 · ý b', what: 'Carotenoid hấp thụ ánh sáng vùng vàng cam, truyền năng lượng cho diệp lục.', from: 'Đúng', to: 'Sai', why: 'Carotenoid hấp thụ vùng xanh tím, không hấp thụ vùng vàng cam.' },
+            { at: 'Bài 4 · Đúng/Sai câu 2 · ý d', what: 'Giai đoạn cố định CO₂ liên quan chặt chẽ đến sự thoát hơi nước.', from: 'Sai', to: 'Đúng', why: 'CO₂ vào lá qua khí khổng, cũng là nơi thoát hơi nước; thực vật CAM đóng khí khổng ban ngày nên cố định CO₂ ban đêm.' },
+            { at: 'Bài 4 · Đúng/Sai câu 3 · ý a', what: 'Tế bào [B] là tế bào nhu mô thịt lá, tế bào [A] là tế bào bao bó mạch.', from: 'Đúng', to: 'Sai', why: 'Theo hình, tế bào A (có PEP carboxylase) mới là nhu mô thịt lá, B là bao bó mạch.' },
+            { at: 'Bài 8 · Đúng/Sai câu 4 · ý c', what: 'Lipid chiếm khoảng 15 – 20% tổng nhu cầu năng lượng.', from: 'Đúng', to: 'Sai', why: 'Lipid chiếm khoảng 20 – 25% (carbohydrate 55 – 65%, protein 13 – 20%).' },
+            { at: 'Bài 10 · Đúng/Sai câu 2 · ý c', what: 'Tim hoạt động suốt đời không mỏi vì có hệ dẫn truyền tự động phát nhịp.', from: 'Đúng', to: 'Sai', why: 'Tim không mỏi nhờ pha dãn chung (0,4 s) giúp cơ tim nghỉ ngơi; hệ dẫn truyền chỉ giúp tim tự phát nhịp.' }
+        ],
+        edited: [
+            { at: 'Bài 4 · Trắc nghiệm câu 15', what: 'Phương án D trùng với phương án A, đã đổi D thành “rau dền, kê, các loại rau”. Đáp án vẫn là C.' },
+            { at: 'Bài 4 · Đúng/Sai câu 4 · ý b', what: 'Nhãn [1], [2] đổi thành [X], [Y] cho khớp với hình. Đáp án vẫn là Đúng.' },
+            { at: 'Bài 8 · Đúng/Sai câu 1 · ý c', what: 'Lời giải tự mâu thuẫn với ý d, đã viết lại. Đáp án vẫn là Sai.' },
+            { at: 'Bài 8 · Trắc nghiệm câu 14', what: 'Lời giải đổi “hoàn toàn ngoại bào” thành “chủ yếu ngoại bào”. Đáp án không đổi.' },
+            { at: 'Bài 9 · Đúng/Sai câu 4 · ý a', what: 'Lời giải ghi sai về dòng khí và dòng máu ở phổi chim (xuyên ngang, không ngược chiều). Đáp án vẫn là Sai.' }
+        ]
+    };
+
+    function noticeSeen() {
+        try { return localStorage.getItem('bm_notice_seen') === NOTICE.id; } catch (e) { return false; }
+    }
+    function markNoticeSeen() {
+        try { localStorage.setItem('bm_notice_seen', NOTICE.id); } catch (e) {}
+        document.querySelectorAll('[data-notice-dot]').forEach(function (el) { el.hidden = true; });
+    }
+    function refreshNoticeDot() {
+        var seen = noticeSeen();
+        document.querySelectorAll('[data-notice-dot]').forEach(function (el) { el.hidden = seen; });
+    }
+
+    function openNotice() {
+        var chip = function (t, bg, fg) {
+            return '<span style="display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.72rem;font-weight:800;background:' + bg + ';color:' + fg + ';">' + esc(t) + '</span>';
+        };
+        var verdict = function (t) { return t === 'Đúng' ? chip('Đúng', '#d1fae5', '#065f46') : chip('Sai', '#ffe4e6', '#be123c'); };
+        var changed = NOTICE.changed.map(function (c) {
+            return '<div class="fx-notice-item">' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;">' +
+                    '<span style="font-weight:800;color:#0d2b22;font-size:.85rem;">' + esc(c.at) + '</span>' +
+                    '<span style="display:inline-flex;align-items:center;gap:.3rem;">' + verdict(c.from) + '<i class="fa-solid fa-arrow-right" style="font-size:.7rem;color:#5b7066;"></i>' + verdict(c.to) + '</span>' +
+                '</div>' +
+                '<div class="fx-muted" style="margin-top:.3rem;font-style:italic;">“' + esc(c.what) + '”</div>' +
+                '<div style="margin-top:.25rem;font-size:.82rem;color:#0d2b22;line-height:1.5;">' + esc(c.why) + '</div>' +
+            '</div>';
+        }).join('');
+        var edited = NOTICE.edited.map(function (c) {
+            return '<div class="fx-notice-item">' +
+                '<div style="font-weight:800;color:#0d2b22;font-size:.85rem;">' + esc(c.at) + '</div>' +
+                '<div style="margin-top:.25rem;font-size:.82rem;color:#0d2b22;line-height:1.5;">' + esc(c.what) + '</div>' +
+            '</div>';
+        }).join('');
+        var heading = function (icon, text, n, color) {
+            return '<div style="display:flex;align-items:center;gap:.5rem;margin:1rem 0 .4rem;font-weight:800;font-size:.9rem;color:' + color + ';">' +
+                '<i class="fa-solid ' + icon + '"></i><span>' + text + ' (' + n + ')</span></div>';
+        };
+        openModal(NOTICE.title,
+            '<p class="fx-muted" style="margin:0;">Cập nhật ngày ' + esc(NOTICE.date) + '</p>' +
+            '<p style="margin:.35rem 0 0;font-size:.9rem;color:#0d2b22;line-height:1.55;">' + esc(NOTICE.intro) + '</p>' +
+            heading('fa-triangle-exclamation', 'Đã đổi đáp án', NOTICE.changed.length, '#be123c') + changed +
+            heading('fa-pen-to-square', 'Chỉ sửa nội dung hoặc lời giải, đáp án giữ nguyên', NOTICE.edited.length, '#0b7a58') + edited +
+            '<div style="margin-top:1.1rem;"><button type="button" class="fx-btn fx-btn-primary" style="width:100%;" data-fx="close"><i class="fa-solid fa-check"></i> Đã hiểu</button></div>');
+        markNoticeSeen();
+    }
+
+    // Hiện một lần sau khi kho câu hỏi mở khóa (người dùng đã vào được trang).
+    function autoNotice() {
+        refreshNoticeDot();
+        if (!noticeSeen()) setTimeout(function () { if (!noticeSeen()) openNotice(); }, 600);
     }
 
     // ---------- Ôn tập câu sai ----------
@@ -400,9 +478,14 @@
         activity: activity,
         startReview: startReview,
         openLeaderboard: openLeaderboard,
-        openHistory: openHistory
+        openHistory: openHistory,
+        openNotice: openNotice,
+        notice: NOTICE
     };
 
+    window.addEventListener('bio:bank-ready', autoNotice);
+    refreshNoticeDot();
+    if (typeof QUESTION_TOPICS !== 'undefined') autoNotice();   // kho đã mở khóa trước khi features.js chạy
     window.addEventListener('bio:user', onUser);
     window.addEventListener('bio:site', applySite);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applySite); else applySite();
