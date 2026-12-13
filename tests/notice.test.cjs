@@ -27,7 +27,7 @@ function load(store = {}, options = {}) {
 
 test('bảng thông báo liệt kê đủ các câu đã sửa', () => {
   const { fx, made, store } = load();
-  assert.equal(fx.notice.changed.length, 5);
+  assert.equal(fx.notice.changed.length, 6);
   assert.equal(fx.notice.edited.length, 3);
   fx.openNotice();
   const html = made['#fx-modal-body'].html;
@@ -52,10 +52,26 @@ test('nút trong bảng là "Đã đọc" và không phải nút đóng thườn
 test('mỗi mục đổi đáp án có đáp án cũ khác đáp án mới và có lí do', () => {
   const { fx } = load();
   for (const c of fx.notice.changed) {
-    assert.ok(['Đúng', 'Sai'].includes(c.from) && ['Đúng', 'Sai'].includes(c.to));
+    assert.ok(c.from && c.to);
     assert.notEqual(c.from, c.to);
     assert.ok(c.why && c.what);
   }
+});
+
+test('thông báo thêm Bài 10 câu 12 đổi đáp án từ B sang C và hiện lại với người đã đọc bản cũ', () => {
+  const oldNoticeId = '2026-12-13-sua-cau-hoi-b8-c4c';
+  const page = load({ bm_notice_seen: oldNoticeId });
+  const correction = page.fx.notice.changed.find(c => c.at === 'Bài 10 · Trắc nghiệm câu 12');
+  assert.equal(correction.from, 'B');
+  assert.equal(correction.to, 'C');
+  assert.match(correction.why, /C \(3 giải thích\).*I, II và III/);
+  assert.notEqual(page.fx.notice.id, oldNoticeId);
+  page.dispatch('bio:app-ready');
+  assert.equal(page.made.modal.hidden, false);
+  const html = page.made['#fx-modal-body'].html;
+  assert.ok(html.includes('Bài 10 · Trắc nghiệm câu 12'));
+  assert.ok(html.includes('>B</span>'));
+  assert.ok(html.includes('>C</span>'));
 });
 
 test('nút chuông có trong thanh đầu trang', () => {
