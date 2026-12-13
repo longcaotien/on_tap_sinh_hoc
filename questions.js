@@ -628,8 +628,8 @@ const originalTFData = [
             {
                 label: "c",
                 text: "Trong chế độ dinh dưỡng cân bằng, tỉ lệ nhóm chất lipid chiếm khoảng 15 – 20% so với tổng nhu cầu năng lượng.",
-                isTrue: false,
-                explanation: "<b>Sai.</b> Lipid chiếm khoảng <b>20 – 25%</b> tổng nhu cầu năng lượng (carbohydrate 55 – 65%, protein 13 – 20%)."
+                isTrue: true,
+                explanation: "<b>Đúng.</b> Theo đáp án của câu hỏi, lipid chiếm khoảng <b>15 – 20%</b> tổng nhu cầu năng lượng trong chế độ dinh dưỡng cân bằng."
             },
             {
                 label: "d",

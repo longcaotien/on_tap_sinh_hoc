@@ -143,3 +143,13 @@ test('cổng chỉ báo vào trang sau khi mở khóa thành công và không b�
   await unlock(user);
   assert.deepEqual(events, ['bio:app-ready', 'bio:app-ready']);
 });
+
+test('thông báo sửa Bài 8 câu 4 ý c từ Sai thành Đúng và hiện lại với người đã đọc bản cũ', () => {
+  const page = load({ bm_notice_seen: '2026-12-13-sua-cau-hoi' });
+  const correction = page.fx.notice.changed.find(c => c.at === 'Bài 8 · Đúng/Sai câu 4 · ý c');
+  assert.equal(correction.from, 'Sai');
+  assert.equal(correction.to, 'Đúng');
+  assert.match(correction.why, /15\s*–\s*20%/);
+  page.dispatch('bio:app-ready');
+  assert.equal(page.made.modal.hidden, false);
+});
