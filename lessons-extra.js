@@ -203,7 +203,7 @@ const b4TF = [
             { label: "a", text: "Sản phẩm của pha tối là carbohydrate và O<sub>2</sub>.", isTrue: false, explanation: "<b>Sai.</b> Pha tối tạo <b>carbohydrate</b> (từ CO<sub>2</sub>). O<sub>2</sub> là sản phẩm của pha sáng." },
             { label: "b", text: "Trình tự giai đoạn trong chu trình Calvin là: khử → cố định CO<sub>2</sub> → tái tạo chất nhận.", isTrue: false, explanation: "<b>Sai.</b> Trình tự đúng: <b>cố định CO<sub>2</sub> → khử → tái tạo chất nhận</b>." },
             { label: "c", text: "Tên gọi thực vật C3 bắt nguồn từ enzyme cố định CO<sub>2</sub>.", isTrue: false, explanation: "<b>Sai.</b> Thực vật C3 được gọi theo <b>sản phẩm ổn định đầu tiên</b> của pha tối là APG (hợp chất 3 carbon)." },
-            { label: "d", text: "Giai đoạn cố định CO<sub>2</sub> liên quan chặt chẽ đến sự thoát hơi nước.", isTrue: false, explanation: "<b>Sai.</b> Cố định CO<sub>2</sub> liên quan trực tiếp đến <b>nồng độ CO<sub>2</sub></b> và enzyme, không phải thoát hơi nước." }
+            { label: "d", text: "Giai đoạn cố định CO<sub>2</sub> liên quan chặt chẽ đến sự thoát hơi nước.", isTrue: true, explanation: "<b>Đúng.</b> CO<sub>2</sub> đi vào lá qua <b>khí khổng</b>, cũng là nơi hơi nước thoát ra. Vì vậy khi khí khổng đóng để chống mất nước thì CO<sub>2</sub> không vào được; thực vật CAM phải dời giai đoạn cố định CO<sub>2</sub> sang ban đêm (lúc khí khổng mở), còn thực vật C4 thoát hơi nước ít hơn khi cố định CO<sub>2</sub>." }
         ]
     }
 ,
