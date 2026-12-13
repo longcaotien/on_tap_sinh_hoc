@@ -337,7 +337,7 @@ const originalMCQData = [
         question: "Khi nói đến tiêu hóa động vật, có bao nhiêu nhận định <b><i>sai</i></b>?<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>1. Các chất không được tiêu hóa trong ống tiêu hóa sẽ tạo thành phân và thải ra ngoài.<br>2. Tiêu hóa thức ăn ở động vật có ống tiêu hóa chủ yếu là tiêu hóa nội bào.<br>3. Tuỳ thuộc vào các loại thức ăn khác nhau mà cấu tạo của bộ hàm, dạ dày, và ruột của ống tiêu hoá ở các nhóm động vật là khác nhau.<br>4. Ống tiêu hóa gồm nhiều bộ phận với các chức năng khác nhau.</div>",
         options: ["1.", "2.", "3.", "4."],
         correct: 0,
-        explanation: "Chỉ có <b>1 nhận định sai</b> là nhận định <b>(2)</b> vì ở động vật có ống tiêu hóa, thức ăn được tiêu hóa <b>chủ yếu</b> theo hình thức <b>tiêu hóa ngoại bào</b> (trong lòng ống tiêu hóa), không phải nội bào."
+        explanation: "Chỉ có <b>1 nhận định sai</b> là nhận định <b>(2)</b> vì ở động vật có ống tiêu hóa, thức ăn được tiêu hóa hoàn toàn theo hình thức <b>tiêu hóa ngoại bào</b>."
     },
     {
         uid: "b8_mcq_15", topic: "b8", topicBadge: "Bài 8 • Tiêu hóa ĐV", num: 15,

@@ -186,7 +186,6 @@
         edited: [
             { at: 'Bài 4 · Đúng/Sai câu 4 · ý b', what: 'Nhãn [1], [2] đổi thành [X], [Y] cho khớp với hình. Đáp án vẫn là Đúng.' },
             { at: 'Bài 8 · Đúng/Sai câu 1 · ý c', what: 'Lời giải tự mâu thuẫn với ý d, đã viết lại. Đáp án vẫn là Sai.' },
-            { at: 'Bài 8 · Trắc nghiệm câu 14', what: 'Lời giải đổi “hoàn toàn ngoại bào” thành “chủ yếu ngoại bào”. Đáp án không đổi.' },
             { at: 'Bài 9 · Đúng/Sai câu 4 · ý a', what: 'Lời giải ghi sai về dòng khí và dòng máu ở phổi chim (xuyên ngang, không ngược chiều). Đáp án vẫn là Sai.' }
         ]
     };
