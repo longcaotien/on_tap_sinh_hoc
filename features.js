@@ -173,7 +173,7 @@
     // ---------- Thông báo: các câu hỏi đã được sửa ----------
     // Đổi NOTICE.id khi có thông báo mới để hiện lại cho mọi người một lần.
     var NOTICE = {
-        id: '2026-12-13-sua-cau-hoi-b8-c4c',
+        id: '2026-12-13-sua-cau-hoi-b10-c12',
         date: '13/12/2026',
         title: 'Đã sửa một số câu hỏi sai',
         intro: 'Sau khi rà soát lại toàn bộ 136 câu, các câu dưới đây đã được chỉnh. Nếu bạn từng làm các câu này, hãy xem lại đáp án mới.',
@@ -182,7 +182,8 @@
             { at: 'Bài 4 · Đúng/Sai câu 2 · ý d', what: 'Giai đoạn cố định CO₂ liên quan chặt chẽ đến sự thoát hơi nước.', from: 'Sai', to: 'Đúng', why: 'CO₂ vào lá qua khí khổng, cũng là nơi thoát hơi nước; thực vật CAM đóng khí khổng ban ngày nên cố định CO₂ ban đêm.' },
             { at: 'Bài 4 · Đúng/Sai câu 3 · ý a', what: 'Tế bào [B] là tế bào nhu mô thịt lá, tế bào [A] là tế bào bao bó mạch.', from: 'Đúng', to: 'Sai', why: 'Theo hình, tế bào A (có PEP carboxylase) mới là nhu mô thịt lá, B là bao bó mạch.' },
             { at: 'Bài 8 · Đúng/Sai câu 4 · ý c', what: 'Lipid chiếm khoảng 15 – 20% tổng nhu cầu năng lượng.', from: 'Sai', to: 'Đúng', why: 'Đã điều chỉnh lại đáp án: theo câu hỏi, tỉ lệ lipid khoảng 15 – 20% được chấp nhận là đúng.' },
-            { at: 'Bài 10 · Đúng/Sai câu 2 · ý c', what: 'Tim hoạt động suốt đời không mỏi vì có hệ dẫn truyền tự động phát nhịp.', from: 'Đúng', to: 'Sai', why: 'Tim không mỏi nhờ pha dãn chung (0,4 s) giúp cơ tim nghỉ ngơi; hệ dẫn truyền chỉ giúp tim tự phát nhịp.' }
+            { at: 'Bài 10 · Đúng/Sai câu 2 · ý c', what: 'Tim hoạt động suốt đời không mỏi vì có hệ dẫn truyền tự động phát nhịp.', from: 'Đúng', to: 'Sai', why: 'Tim không mỏi nhờ pha dãn chung (0,4 s) giúp cơ tim nghỉ ngơi; hệ dẫn truyền chỉ giúp tim tự phát nhịp.' },
+            { at: 'Bài 10 · Trắc nghiệm câu 12', what: 'Máu ở tĩnh mạch phổi có nồng độ O₂ cao hơn máu ở tĩnh mạch chủ. Có bao nhiêu giải thích đúng?', from: 'B', to: 'C', why: 'Đáp án đúng là C (3 giải thích): I, II và III đúng; IV sai vì tĩnh mạch phổi đưa máu từ phổi về tim.' }
         ],
         edited: [
             { at: 'Bài 4 · Đúng/Sai câu 4 · ý b', what: 'Nhãn [1], [2] đổi thành [X], [Y] cho khớp với hình. Đáp án vẫn là Đúng.' },
@@ -207,7 +208,11 @@
         var chip = function (t, bg, fg) {
             return '<span style="display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.72rem;font-weight:800;background:' + bg + ';color:' + fg + ';">' + esc(t) + '</span>';
         };
-        var verdict = function (t) { return t === 'Đúng' ? chip('Đúng', '#d1fae5', '#065f46') : chip('Sai', '#ffe4e6', '#be123c'); };
+        var verdict = function (t) {
+            if (t === 'Đúng') return chip('Đúng', '#d1fae5', '#065f46');
+            if (t === 'Sai') return chip('Sai', '#ffe4e6', '#be123c');
+            return chip(t, '#e0f2fe', '#075985');
+        };
         var changed = NOTICE.changed.map(function (c) {
             return '<div class="fx-notice-item">' +
                 '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;">' +
