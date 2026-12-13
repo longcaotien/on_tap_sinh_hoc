@@ -242,10 +242,10 @@
         closeModal();
     }
 
-    // Tự hiện mỗi lần vào trang (sau khi kho câu hỏi mở khóa) cho đến khi bấm "Đã đọc".
+    // Chỉ hiện khi đã thực sự vào trang, không phải lúc kho vừa mở nhưng cổng vẫn che nội dung.
     function autoNotice() {
         refreshNoticeDot();
-        if (!noticeSeen()) setTimeout(function () { if (!noticeSeen()) openNotice(); }, 600);
+        if (!noticeSeen()) openNotice();
     }
 
     // ---------- Ôn tập câu sai ----------
@@ -488,9 +488,10 @@
         notice: NOTICE
     };
 
-    window.addEventListener('bio:bank-ready', autoNotice);
+    window.addEventListener('bio:app-ready', autoNotice);
     refreshNoticeDot();
-    if (typeof QUESTION_TOPICS !== 'undefined') autoNotice();   // kho đã mở khóa trước khi features.js chạy
+    // Dự phòng nếu mã tính năng được nạp sau khi người dùng đã vào trang.
+    if (window.bioBank && window.bioBank.isOpen() && document.body.dataset.auth === 'ok') autoNotice();
     window.addEventListener('bio:user', onUser);
     window.addEventListener('bio:site', applySite);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applySite); else applySite();

@@ -236,6 +236,7 @@ async function unlock(user) {
     return;
   }
   if (maintenance) { showMaintenance(); return; }
+  const wasUnlocked = document.body.dataset.auth === 'ok';
   document.body.dataset.auth = 'ok';
   const label = user.displayName || user.email || 'Tài khoản';
   $('user-chip-name').textContent = label;
@@ -245,6 +246,8 @@ async function unlock(user) {
   $('user-chip').style.display = 'block';
   setCloud(user);
   startRecheck(user);
+  // Kho có thể đã mở trước khi hết bảo trì; chỉ báo khi cổng thực sự chuyển sang trạng thái vào trang.
+  if (!wasUnlocked) window.dispatchEvent(new Event('bio:app-ready'));
 }
 function lock(user) {
   restore = () => lock(user);

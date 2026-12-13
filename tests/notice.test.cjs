@@ -4,18 +4,25 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 
 // Nạp features.js với DOM giả để kiểm tra bảng thông báo "câu hỏi đã sửa".
-function load(store = {}) {
+function load(store = {}, options = {}) {
   const made = {};
-  const el = (id) => ({ id, hidden: true, style: {}, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, appendChild() {}, addEventListener() {}, focus() {},
+  const el = (id) => ({ id, hidden: true, dataset: {}, style: {}, listeners: {}, classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, appendChild() {},
+    addEventListener(type, cb) { this.listeners[type] = cb; }, focus() {},
     querySelector(sel) { return (made[sel] = made[sel] || el(sel)); }, querySelectorAll: () => [], set innerHTML(v) { this.html = v; }, get innerHTML() { return this.html || ''; }, set textContent(v) { this.text = v; }, get textContent() { return this.text || ''; } });
-  const win = { addEventListener() {}, scrollTo() {} };
-  const document = { readyState: 'complete', body: el('body'), head: el('head'), createElement: () => el('x'), getElementById: () => el('g'), querySelectorAll: () => [], addEventListener() {}, documentElement: el('html') };
+  const listeners = {};
+  const win = { addEventListener(type, cb) { (listeners[type] ||= []).push(cb); }, scrollTo() {} };
+  if (options.bankOpen) win.bioBank = { isOpen: () => true };
+  const body = el('body');
+  body.dataset.auth = options.auth || 'gate';
+  body.appendChild = child => { if (child.id === 'fx-modal') made.modal = child; };
+  const dot = el('dot');
+  const document = { readyState: 'complete', body, head: el('head'), createElement: () => el('x'), getElementById: () => el('g'), querySelectorAll: sel => sel === '[data-notice-dot]' ? [dot] : [], addEventListener() {}, documentElement: el('html') };
   const localStorage = { getItem: k => (k in store ? store[k] : null), setItem(k, v) { store[k] = String(v); }, removeItem(k) { delete store[k]; } };
   const ctx = { window: win, document, localStorage, console, Date, Math, JSON, Object, Array, String, Number, RegExp, setTimeout: () => 0, clearTimeout() {}, setInterval() {}, clearInterval() {}, Promise };
   win.window = win; win.document = document; win.localStorage = localStorage;
   vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(require.resolve('../features.js'), 'utf8'), ctx);
-  return { fx: win.bioFx, made, store };
+  return { fx: win.bioFx, made, store, dot, dispatch: type => (listeners[type] || []).forEach(cb => cb()) };
 }
 
 test('bảng thông báo liệt kê đủ các câu đã sửa', () => {
@@ -55,4 +62,84 @@ test('nút chuông có trong thanh đầu trang', () => {
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
   assert.match(html, /id="nav-notice"[^>]*bioFx\.openNotice\(\)/);
   assert.match(html, /data-notice-dot/);
+});
+
+test('chỉ tự mở khi vào trang, không mở khi kho vừa giải mã hoặc còn bảo trì', () => {
+  const page = load();
+  page.dispatch('bio:bank-ready');
+  assert.equal(page.made.modal, undefined);
+  assert.equal(page.dot.hidden, false);
+  page.dispatch('bio:app-ready');
+  assert.equal(page.made.modal.hidden, false);
+  assert.equal(page.store.bm_notice_seen, undefined);
+});
+
+test('đóng bằng dấu X không ghi đã đọc và thông báo hiện lại lần vào tiếp theo', () => {
+  const store = {};
+  const first = load(store);
+  first.dispatch('bio:app-ready');
+  first.made['#fx-modal-close'].listeners.click();
+  assert.equal(first.made.modal.hidden, true);
+  assert.equal(store.bm_notice_seen, undefined);
+  const next = load(store);
+  next.dispatch('bio:app-ready');
+  assert.equal(next.made.modal.hidden, false);
+});
+
+test('bấm nút Đã đọc lưu trạng thái, lần sau không tự mở nhưng vẫn xem lại được', () => {
+  const store = {};
+  const first = load(store);
+  first.dispatch('bio:app-ready');
+  const button = { getAttribute: () => 'notice-read' };
+  first.made['#fx-modal-body'].listeners.click({ target: { closest: () => button } });
+  assert.equal(store.bm_notice_seen, first.fx.notice.id);
+  assert.equal(first.made.modal.hidden, true);
+  assert.equal(first.dot.hidden, true);
+  const next = load(store);
+  next.dispatch('bio:app-ready');
+  assert.equal(next.made.modal, undefined);
+  assert.equal(next.dot.hidden, true);
+  next.fx.openNotice();
+  assert.equal(next.made.modal.hidden, false);
+});
+
+test('thông báo mới hoặc mã tính năng nạp muộn vẫn được tự mở', () => {
+  const page = load({ bm_notice_seen: 'thong-bao-cu' }, { auth: 'ok', bankOpen: true });
+  assert.equal(page.made.modal.hidden, false);
+  assert.equal(page.dot.hidden, false);
+  const waiting = load({}, { auth: 'maintenance', bankOpen: true });
+  assert.equal(waiting.made.modal, undefined);
+  waiting.dispatch('bio:app-ready');
+  assert.equal(waiting.made.modal.hidden, false);
+});
+
+test('cổng chỉ báo vào trang sau khi mở khóa thành công và không báo lại khi cập nhật hồ sơ', async () => {
+  const source = fs.readFileSync(require.resolve('../auth-gate.js'), 'utf8');
+  const unlockCode = source.slice(source.indexOf('async function unlock(user)'), source.indexOf('\nfunction lock(user)'));
+  const events = [];
+  const nodes = {};
+  const ctx = {
+    document: { body: { dataset: { auth: 'pending' } } },
+    window: { dispatchEvent: event => events.push(event.type) },
+    Event: class { constructor(type) { this.type = type; } },
+    maintenance: false, restore: null,
+    openVault: async () => {}, showMaintenance() {}, showError(e) { throw e; },
+    setCloud() {}, startRecheck() {},
+    $: id => (nodes[id] ||= { style: {} })
+  };
+  vm.createContext(ctx);
+  const unlock = vm.runInContext(unlockCode + '\nunlock;', ctx);
+  const user = { uid: '1', displayName: 'Học sinh', email: 'student@example.com' };
+  await unlock(user);
+  assert.equal(ctx.document.body.dataset.auth, 'ok');
+  assert.deepEqual(events, ['bio:app-ready']);
+  await unlock(user);
+  assert.deepEqual(events, ['bio:app-ready']);
+  ctx.document.body.dataset.auth = 'maintenance';
+  ctx.maintenance = true;
+  await unlock(user);
+  assert.deepEqual(events, ['bio:app-ready']);
+  ctx.maintenance = false;
+  await unlock(user);
+  assert.deepEqual(events, ['bio:app-ready', 'bio:app-ready']);
 });
