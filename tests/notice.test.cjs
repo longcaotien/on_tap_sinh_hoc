@@ -18,14 +18,28 @@ function load(store = {}) {
   return { fx: win.bioFx, made, store };
 }
 
-test('bảng thông báo liệt kê đủ các câu đã sửa và đánh dấu đã xem', () => {
+test('bảng thông báo liệt kê đủ các câu đã sửa', () => {
   const { fx, made, store } = load();
   assert.equal(fx.notice.changed.length, 5);
   assert.equal(fx.notice.edited.length, 3);
   fx.openNotice();
   const html = made['#fx-modal-body'].html;
   for (const c of [...fx.notice.changed, ...fx.notice.edited]) assert.ok(html.includes(c.at), c.at);
+  assert.equal(store.bm_notice_seen, undefined, 'mở bảng chưa được coi là đã đọc');
+});
+
+test('chỉ khi bấm "Đã đọc" mới ghi nhớ để không hiện lại', () => {
+  const { fx, store } = load();
+  fx.openNotice();
+  assert.equal(store.bm_notice_seen, undefined);
+  fx.confirmNotice();
   assert.equal(store.bm_notice_seen, fx.notice.id);
+});
+
+test('nút trong bảng là "Đã đọc" và không phải nút đóng thường', () => {
+  const { fx, made } = load();
+  fx.openNotice();
+  assert.match(made['#fx-modal-body'].html, /data-fx="notice-read"[^>]*>[^<]*<i[^>]*><\/i> Đã đọc/);
 });
 
 test('mỗi mục đổi đáp án có đáp án cũ khác đáp án mới và có lí do', () => {

@@ -146,6 +146,7 @@
             else if (act === 'retry') { closeModal(); window.resetPractice(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
             else if (act === 'rank') { openLeaderboard(); }
             else if (act === 'close') { closeModal(); }
+            else if (act === 'notice-read') { confirmNotice(); }
             else if (act === 'clear-wrong') { b.hidden = true; modalBody.querySelector('#fx-clear-confirm').hidden = false; }
             else if (act === 'clear-wrong-no') { modalBody.querySelector('#fx-clear-confirm').hidden = true; modalBody.querySelector('[data-fx="clear-wrong"]').hidden = false; }
             else if (act === 'clear-wrong-yes') { state.wrong = {}; saveLocal(); scheduleSync(); refreshUI(); openHistory(); }
@@ -232,11 +233,16 @@
             '<p style="margin:.35rem 0 0;font-size:.9rem;color:#0d2b22;line-height:1.55;">' + esc(NOTICE.intro) + '</p>' +
             heading('fa-triangle-exclamation', 'Đã đổi đáp án', NOTICE.changed.length, '#be123c') + changed +
             heading('fa-pen-to-square', 'Chỉ sửa nội dung hoặc lời giải, đáp án giữ nguyên', NOTICE.edited.length, '#0b7a58') + edited +
-            '<div style="margin-top:1.1rem;"><button type="button" class="fx-btn fx-btn-primary" style="width:100%;" data-fx="close"><i class="fa-solid fa-check"></i> Đã hiểu</button></div>');
-        markNoticeSeen();
+            '<div style="margin-top:1.1rem;"><button type="button" class="fx-btn fx-btn-primary" style="width:100%;" data-fx="notice-read"><i class="fa-solid fa-check"></i> Đã đọc</button></div>');
     }
 
-    // Hiện một lần sau khi kho câu hỏi mở khóa (người dùng đã vào được trang).
+    // Chỉ khi bấm "Đã đọc" mới ghi nhớ; đóng bằng dấu X, bấm nền hoặc phím Esc thì lần sau vẫn hiện lại.
+    function confirmNotice() {
+        markNoticeSeen();
+        closeModal();
+    }
+
+    // Tự hiện mỗi lần vào trang (sau khi kho câu hỏi mở khóa) cho đến khi bấm "Đã đọc".
     function autoNotice() {
         refreshNoticeDot();
         if (!noticeSeen()) setTimeout(function () { if (!noticeSeen()) openNotice(); }, 600);
@@ -478,6 +484,7 @@
         openLeaderboard: openLeaderboard,
         openHistory: openHistory,
         openNotice: openNotice,
+        confirmNotice: confirmNotice,
         notice: NOTICE
     };
 
