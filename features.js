@@ -184,7 +184,6 @@
             { at: 'Bài 10 · Đúng/Sai câu 2 · ý c', what: 'Tim hoạt động suốt đời không mỏi vì có hệ dẫn truyền tự động phát nhịp.', from: 'Đúng', to: 'Sai', why: 'Tim không mỏi nhờ pha dãn chung (0,4 s) giúp cơ tim nghỉ ngơi; hệ dẫn truyền chỉ giúp tim tự phát nhịp.' }
         ],
         edited: [
-            { at: 'Bài 4 · Trắc nghiệm câu 15', what: 'Phương án D trùng với phương án A, đã đổi D thành “rau dền, kê, các loại rau”. Đáp án vẫn là C.' },
             { at: 'Bài 4 · Đúng/Sai câu 4 · ý b', what: 'Nhãn [1], [2] đổi thành [X], [Y] cho khớp với hình. Đáp án vẫn là Đúng.' },
             { at: 'Bài 8 · Đúng/Sai câu 1 · ý c', what: 'Lời giải tự mâu thuẫn với ý d, đã viết lại. Đáp án vẫn là Sai.' },
             { at: 'Bài 8 · Trắc nghiệm câu 14', what: 'Lời giải đổi “hoàn toàn ngoại bào” thành “chủ yếu ngoại bào”. Đáp án không đổi.' },

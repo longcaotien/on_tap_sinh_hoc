@@ -21,7 +21,7 @@ function load(store = {}) {
 test('bảng thông báo liệt kê đủ các câu đã sửa và đánh dấu đã xem', () => {
   const { fx, made, store } = load();
   assert.equal(fx.notice.changed.length, 5);
-  assert.equal(fx.notice.edited.length, 5);
+  assert.equal(fx.notice.edited.length, 4);
   fx.openNotice();
   const html = made['#fx-modal-body'].html;
   for (const c of [...fx.notice.changed, ...fx.notice.edited]) assert.ok(html.includes(c.at), c.at);

@@ -146,7 +146,7 @@ const b4MCQ = [
     {
         uid: "b4_mcq_15", topic: "b4", topicBadge: "Bài 4 • Quang hợp", num: 15,
         question: "Những cây thuộc nhóm thực vật CAM là",
-        options: ["lúa, khoai, sắn, đậu.", "ngô, mía, cỏ lồng vực, cỏ gấu.", "dứa, xương rồng, thuốc bỏng.", "rau dền, kê, các loại rau."],
+        options: ["lúa, khoai, sắn, đậu.", "ngô, mía, cỏ lồng vực, cỏ gấu.", "dứa, xương rồng, thuốc bỏng.", "lúa, khoai, sắn, đậu."],
         correct: 2,
         explanation: "Thực vật CAM gồm <b>dứa, xương rồng, thuốc bỏng</b>: sống nơi khô hạn, khí khổng đóng ban ngày, mở ban đêm."
     },
