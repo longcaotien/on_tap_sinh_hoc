@@ -173,7 +173,7 @@
     // ---------- Thông báo: các câu hỏi đã được sửa ----------
     // Đổi NOTICE.id khi có thông báo mới để hiện lại cho mọi người một lần.
     var NOTICE = {
-        id: '2026-12-13-sua-cau-hoi',
+        id: '2026-12-13-sua-cau-hoi-b8-c4c',
         date: '13/12/2026',
         title: 'Đã sửa một số câu hỏi sai',
         intro: 'Sau khi rà soát lại toàn bộ 136 câu, các câu dưới đây đã được chỉnh. Nếu bạn từng làm các câu này, hãy xem lại đáp án mới.',
@@ -181,7 +181,7 @@
             { at: 'Bài 4 · Đúng/Sai câu 1 · ý b', what: 'Carotenoid hấp thụ ánh sáng vùng vàng cam, truyền năng lượng cho diệp lục.', from: 'Đúng', to: 'Sai', why: 'Carotenoid hấp thụ vùng xanh tím, không hấp thụ vùng vàng cam.' },
             { at: 'Bài 4 · Đúng/Sai câu 2 · ý d', what: 'Giai đoạn cố định CO₂ liên quan chặt chẽ đến sự thoát hơi nước.', from: 'Sai', to: 'Đúng', why: 'CO₂ vào lá qua khí khổng, cũng là nơi thoát hơi nước; thực vật CAM đóng khí khổng ban ngày nên cố định CO₂ ban đêm.' },
             { at: 'Bài 4 · Đúng/Sai câu 3 · ý a', what: 'Tế bào [B] là tế bào nhu mô thịt lá, tế bào [A] là tế bào bao bó mạch.', from: 'Đúng', to: 'Sai', why: 'Theo hình, tế bào A (có PEP carboxylase) mới là nhu mô thịt lá, B là bao bó mạch.' },
-            { at: 'Bài 8 · Đúng/Sai câu 4 · ý c', what: 'Lipid chiếm khoảng 15 – 20% tổng nhu cầu năng lượng.', from: 'Đúng', to: 'Sai', why: 'Lipid chiếm khoảng 20 – 25% (carbohydrate 55 – 65%, protein 13 – 20%).' },
+            { at: 'Bài 8 · Đúng/Sai câu 4 · ý c', what: 'Lipid chiếm khoảng 15 – 20% tổng nhu cầu năng lượng.', from: 'Sai', to: 'Đúng', why: 'Đã điều chỉnh lại đáp án: theo câu hỏi, tỉ lệ lipid khoảng 15 – 20% được chấp nhận là đúng.' },
             { at: 'Bài 10 · Đúng/Sai câu 2 · ý c', what: 'Tim hoạt động suốt đời không mỏi vì có hệ dẫn truyền tự động phát nhịp.', from: 'Đúng', to: 'Sai', why: 'Tim không mỏi nhờ pha dãn chung (0,4 s) giúp cơ tim nghỉ ngơi; hệ dẫn truyền chỉ giúp tim tự phát nhịp.' }
         ],
         edited: [

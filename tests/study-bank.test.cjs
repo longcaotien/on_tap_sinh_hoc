@@ -17,3 +17,14 @@ test('the 5-lesson bank exposes all 136 study/practice questions', () => {
   assert.equal(bank.filter(q => q.topic === 'b10').length, 31);
   assert.equal(new Set(bank.map(q => q.uid)).size, 136);
 });
+
+test('Bài 8 câu 4 ý c có đáp án Đúng và lời giải phù hợp', () => {
+  const ctx = vm.createContext({ window: {} });
+  vm.runInContext(fs.readFileSync(require.resolve('../questions.js'), 'utf8') +
+    ';globalThis.question = originalTFData.find(q => q.uid === "b8_tf_4");', ctx);
+  const statement = ctx.question.statements.find(s => s.label === 'c');
+  assert.equal(statement.isTrue, true);
+  assert.match(statement.explanation, /Đúng/);
+  assert.match(statement.explanation, /15\s*–\s*20%/);
+  assert.doesNotMatch(statement.explanation, /20\s*–\s*25%/);
+});
