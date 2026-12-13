@@ -337,7 +337,7 @@ const originalMCQData = [
         question: "Khi nói đến tiêu hóa động vật, có bao nhiêu nhận định <b><i>sai</i></b>?<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>1. Các chất không được tiêu hóa trong ống tiêu hóa sẽ tạo thành phân và thải ra ngoài.<br>2. Tiêu hóa thức ăn ở động vật có ống tiêu hóa chủ yếu là tiêu hóa nội bào.<br>3. Tuỳ thuộc vào các loại thức ăn khác nhau mà cấu tạo của bộ hàm, dạ dày, và ruột của ống tiêu hoá ở các nhóm động vật là khác nhau.<br>4. Ống tiêu hóa gồm nhiều bộ phận với các chức năng khác nhau.</div>",
         options: ["1.", "2.", "3.", "4."],
         correct: 0,
-        explanation: "Chỉ có <b>1 nhận định sai</b> là nhận định <b>(2)</b> vì ở động vật có ống tiêu hóa, thức ăn được tiêu hóa hoàn toàn theo hình thức <b>tiêu hóa ngoại bào</b>."
+        explanation: "Chỉ có <b>1 nhận định sai</b> là nhận định <b>(2)</b> vì ở động vật có ống tiêu hóa, thức ăn được tiêu hóa <b>chủ yếu</b> theo hình thức <b>tiêu hóa ngoại bào</b> (trong lòng ống tiêu hóa), không phải nội bào."
     },
     {
         uid: "b8_mcq_15", topic: "b8", topicBadge: "Bài 8 • Tiêu hóa ĐV", num: 15,
@@ -491,7 +491,7 @@ const originalTFData = [
                 label: "a",
                 text: "Dòng khí qua phổi song song và ngược chiều với dòng máu.",
                 isTrue: false,
-                explanation: "<b>Sai.</b> Dòng khí qua phổi chim <b>ngược chiều</b> với dòng máu trong mao mạch (không song song cùng chiều). Chính dòng ngược chiều giúp duy trì gradient và tăng hiệu quả trao đổi khí."
+                explanation: "<b>Sai.</b> Ở phổi chim, dòng khí đi <b>một chiều</b> qua các ống khí và dòng máu trong mao mạch chảy <b>xuyên ngang</b> (cắt chéo) với dòng khí; kiểu song song – ngược chiều là đặc điểm của mang cá xương. Hiệu quả cao của phổi chim nhờ dòng khí một chiều liên tục (hệ thống túi khí), không có khí cặn."
             },
             {
                 label: "b",
@@ -536,7 +536,7 @@ const originalTFData = [
                 label: "c",
                 text: "[3] là ruột non, chỉ diễn ra tiêu hóa hóa học, là nơi diễn ra sự tiêu hóa protein, lipid, carbohydrate và cũng là nơi hấp thụ các chất dinh dưỡng vào máu.",
                 isTrue: false,
-                explanation: "<b>Sai.</b> Ở ruột non diễn ra cả tiêu hóa cơ học (nhu động ruột) và tiêu hóa hóa học; đồng thời trên hình số [3] chỉ vào ruột già, số [4] mới chỉ vào ruột non."
+                explanation: "<b>Sai.</b> Ruột non không “chỉ” diễn ra tiêu hóa hóa học: ở đây còn có tiêu hóa <b>cơ học</b> (nhu động ruột, co thắt phân đoạn giúp trộn thức ăn với dịch tiêu hóa). Vì có chữ “chỉ” nên nhận định này sai."
             },
             {
                 label: "d",
@@ -628,8 +628,8 @@ const originalTFData = [
             {
                 label: "c",
                 text: "Trong chế độ dinh dưỡng cân bằng, tỉ lệ nhóm chất lipid chiếm khoảng 15 – 20% so với tổng nhu cầu năng lượng.",
-                isTrue: true,
-                explanation: "<b>Đúng.</b> Lipid chiếm khoảng 15 – 20% tổng nhu cầu năng lượng."
+                isTrue: false,
+                explanation: "<b>Sai.</b> Lipid chiếm khoảng <b>20 – 25%</b> tổng nhu cầu năng lượng (carbohydrate 55 – 65%, protein 13 – 20%)."
             },
             {
                 label: "d",

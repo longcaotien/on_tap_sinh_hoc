@@ -146,7 +146,7 @@ const b4MCQ = [
     {
         uid: "b4_mcq_15", topic: "b4", topicBadge: "Bài 4 • Quang hợp", num: 15,
         question: "Những cây thuộc nhóm thực vật CAM là",
-        options: ["lúa, khoai, sắn, đậu.", "ngô, mía, cỏ lồng vực, cỏ gấu.", "dứa, xương rồng, thuốc bỏng.", "lúa, khoai, sắn, đậu."],
+        options: ["lúa, khoai, sắn, đậu.", "ngô, mía, cỏ lồng vực, cỏ gấu.", "dứa, xương rồng, thuốc bỏng.", "rau dền, kê, các loại rau."],
         correct: 2,
         explanation: "Thực vật CAM gồm <b>dứa, xương rồng, thuốc bỏng</b>: sống nơi khô hạn, khí khổng đóng ban ngày, mở ban đêm."
     },
@@ -190,7 +190,7 @@ const b4TF = [
         diagramType: null,
         statements: [
             { label: "a", text: "Bản chất của quá trình quang hợp là chuyển quang năng thành nhiệt năng.", isTrue: false, explanation: "<b>Sai.</b> Quang hợp chuyển <b>quang năng thành hóa năng</b> trong ATP, NADPH và chất hữu cơ, không phải nhiệt năng." },
-            { label: "b", text: "Carotenoid hấp thụ ánh sáng ở vùng vàng cam, truyền năng lượng ánh sáng cho diệp lục.", isTrue: true, explanation: "<b>Đúng.</b> Carotenoid hấp thụ ánh sáng vùng xanh tím và vàng cam, rồi truyền năng lượng cho diệp lục." },
+            { label: "b", text: "Carotenoid hấp thụ ánh sáng ở vùng vàng cam, truyền năng lượng ánh sáng cho diệp lục.", isTrue: false, explanation: "<b>Sai.</b> Carotenoid hấp thụ ánh sáng ở vùng <b>xanh tím</b> (khoảng 400 – 550 nm), không hấp thụ vùng vàng cam; ánh sáng vàng cam bị phản xạ nên sắc tố này có màu vàng – cam. Năng lượng hấp thụ được truyền cho diệp lục." },
             { label: "c", text: "Chlorophyll hấp thụ ánh sáng ở vùng xanh tím và đỏ.", isTrue: true, explanation: "<b>Đúng.</b> Diệp lục (chlorophyll) hấp thụ mạnh ánh sáng xanh tím (khoảng 430 nm) và đỏ (khoảng 660 nm)." },
             { label: "d", text: "Năng lượng được hấp thụ và truyền từ carotenoid → chlorophyll a → chlorophyll b → chlorophyll b ở trung tâm phản ứng.", isTrue: false, explanation: "<b>Sai.</b> Năng lượng truyền theo thứ tự: carotenoid → chlorophyll b → chlorophyll a → chlorophyll a ở trung tâm phản ứng." }
         ]
@@ -211,7 +211,7 @@ const b4TF = [
         uid: "b4_tf_3", topic: "b4", topicBadge: "Bài 4 • Quang hợp", title: "Câu 3", diagramType: "c4Leaf",
         prompt: "Sơ đồ bên dưới mô tả con đường cố định CO<sub>2</sub> ở thực vật C4. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
-            { label: "a", text: "Tế bào [B] là tế bào nhu mô thịt lá, tế bào [A] là tế bào bao bó mạch.", isTrue: true, explanation: "<b>Đúng.</b> Ở thực vật C4, CO<sub>2</sub> được cố định đầu tiên ở <b>tế bào nhu mô thịt lá</b> (B), sau đó sản phẩm được chuyển sang <b>tế bào bao bó mạch</b> (A) để vào chu trình Calvin." },
+            { label: "a", text: "Tế bào [A] là tế bào nhu mô thịt lá, tế bào [B] là tế bào bao bó mạch.", isTrue: true, explanation: "<b>Đúng.</b> Theo sơ đồ, CO<sub>2</sub> được cố định đầu tiên nhờ PEP carboxylase ở <b>tế bào [A] – tế bào nhu mô thịt lá</b>; sản phẩm 4C (malic acid) được chuyển sang <b>tế bào [B] – tế bào bao bó mạch</b>, nơi giải phóng CO<sub>2</sub> cho chu trình Calvin." },
             { label: "b", text: "Chất nhận CO<sub>2</sub> đầu tiên [M] là PEP, sản phẩm cố định CO<sub>2</sub> đầu tiên [N] là OAA (4C).", isTrue: true, explanation: "<b>Đúng.</b> Enzyme PEP carboxylase cố định CO<sub>2</sub> vào PEP (3C) tạo oxaloacetic acid – OAA (4C)." },
             { label: "c", text: "Chất dùng để tái sinh chất nhận [P] là G3P.", isTrue: false, explanation: "<b>Sai.</b> Ở chu trình C4, <b>pyruvic acid</b> được dùng để tái sinh PEP (nhờ ATP), không phải G3P." },
             { label: "d", text: "Quá trình này diễn ra vào ban ngày.", isTrue: true, explanation: "<b>Đúng.</b> Ở thực vật C4, cố định CO<sub>2</sub> và chu trình Calvin đều diễn ra vào <b>ban ngày</b>." }
@@ -222,7 +222,7 @@ const b4TF = [
         prompt: "Sơ đồ bên dưới mô tả con đường cố định CO<sub>2</sub> ở thực vật CAM. Mỗi nhận định sau đây là đúng hay sai?",
         statements: [
             { label: "a", text: "Thời điểm [B] khí khổng đóng, thời điểm [A] khí khổng mở.", isTrue: true, explanation: "<b>Đúng.</b> Thực vật CAM đóng khí khổng vào <b>ban ngày</b> (B) để hạn chế thoát hơi nước và mở khí khổng vào <b>ban đêm</b> (A) để lấy CO<sub>2</sub>." },
-            { label: "b", text: "Chất nhận CO<sub>2</sub> đầu tiên [1] là PEP, sản phẩm cố định CO<sub>2</sub> đầu tiên [2] là OAA (4C).", isTrue: true, explanation: "<b>Đúng.</b> Ban đêm, PEP carboxylase cố định CO<sub>2</sub> vào PEP tạo OAA (4C), sau đó OAA chuyển thành malic acid dự trữ trong không bào." },
+            { label: "b", text: "Chất nhận CO<sub>2</sub> đầu tiên [X] là PEP, sản phẩm cố định CO<sub>2</sub> đầu tiên [Y] là OAA (4C).", isTrue: true, explanation: "<b>Đúng.</b> Ban đêm, PEP carboxylase cố định CO<sub>2</sub> vào PEP tạo OAA (4C), sau đó OAA chuyển thành malic acid dự trữ trong không bào." },
             { label: "c", text: "Chất dùng để tái sinh chất nhận [Z] là pyruvic acid (pyruvate).", isTrue: true, explanation: "<b>Đúng.</b> Malic acid bị phân giải thành pyruvic acid và CO<sub>2</sub>; pyruvic acid dùng để tái sinh PEP." },
             { label: "d", text: "Quá trình này diễn ra ở 2 loại tế bào.", isTrue: false, explanation: "<b>Sai.</b> Thực vật CAM thực hiện cả hai giai đoạn trong <b>cùng một loại tế bào</b> (tế bào nhu mô), khác với thực vật C4." }
         ]
@@ -741,7 +741,7 @@ const b10TF = [
         statements: [
             { label: "a", text: "Ở hầu hết các loài động vật, nhịp tim tỉ lệ thuận với khối lượng cơ thể.", isTrue: false, explanation: "<b>Sai.</b> Nhịp tim tỉ lệ <b>nghịch</b> với khối lượng cơ thể: thú nhỏ (chuột) tim đập nhanh hơn thú lớn (voi)." },
             { label: "b", text: "Chu kỳ hoạt động của tim gồm 3 pha: co tâm nhĩ, co tâm thất và dãn chung.", isTrue: true, explanation: "<b>Đúng.</b> Tim hoạt động theo 3 pha liên tiếp trên." },
-            { label: "c", text: "Tim hoạt động suốt đời không mỏi vì ở tim có hệ dẫn truyền tự động phát nhịp.", isTrue: true, explanation: "<b>Đúng.</b> Hệ dẫn truyền (nút xoang nhĩ...) tự phát nhịp đều đặn, không cần kích thích từ não." },
+            { label: "c", text: "Tim hoạt động suốt đời không mỏi vì ở tim có hệ dẫn truyền tự động phát nhịp.", isTrue: false, explanation: "<b>Sai.</b> Hệ dẫn truyền giúp tim <b>tự động phát nhịp</b>, nhưng không phải lí do tim không mỏi. Tim làm việc suốt đời mà không mỏi vì mỗi chu kì có <b>pha dãn chung</b> (0,4 s, bằng một nửa chu kì) để cơ tim nghỉ ngơi và hồi phục." },
             { label: "d", text: "Do một nửa chu kỳ hoạt động của tim là pha dãn chung nên tim có thể hoạt động suốt đời mà không mỏi.", isTrue: true, explanation: "<b>Đúng.</b> Thời gian dãn chung 0,4 s trong chu kỳ 0,8 s giúp cơ tim có thời gian nghỉ và hồi phục." }
         ]
     },
