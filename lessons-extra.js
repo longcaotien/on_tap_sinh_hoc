@@ -666,8 +666,8 @@ const b10MCQ = [
         uid: "b10_mcq_12", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", num: 12,
         question: "Một học sinh giải thích câu nói “Máu ở tĩnh mạch phổi có nồng độ O<sub>2</sub> cao hơn so với máu ở tĩnh mạch chủ”. Có bao nhiêu giải thích sau đây đúng?<br><div class='mt-2 space-y-1 text-sm font-normal text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200'>I. Tĩnh mạch chủ là dòng máu đi từ các cơ quan về tim nên nghèo oxygen.<br>II. Tĩnh mạch phổi là dòng máu đi từ mao mạch phổi về tim nên giàu oxygen.<br>III. Tĩnh mạch chủ là dòng máu về tim nên nghèo oxygen.<br>IV. Tĩnh mạch phổi là dòng máu đi đến phổi.</div>",
         options: ["1", "2", "3", "4"],
-        correct: 1,
-        explanation: "Có <b>2 giải thích đúng</b> là I và II. III giải thích sai lí do; IV sai vì tĩnh mạch phổi đưa máu từ phổi về tim."
+        correct: 2,
+        explanation: "Có <b>3 giải thích đúng</b> là I, II và III: tĩnh mạch chủ đưa máu nghèo oxygen từ các cơ quan về tim, còn tĩnh mạch phổi đưa máu giàu oxygen từ phổi về tim. IV sai vì tĩnh mạch phổi đưa máu từ phổi về tim, không phải đến phổi."
     },
     {
         uid: "b10_mcq_13", topic: "b10", topicBadge: "Bài 10 • Tuần hoàn", num: 13,
