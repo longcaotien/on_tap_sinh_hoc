@@ -489,9 +489,9 @@ const originalTFData = [
         statements: [
             {
                 label: "a",
-                text: "Dòng khí qua phổi song song và ngược chiều với dòng máu.",
-                isTrue: false,
-                explanation: "<b>Sai.</b> Ở phổi chim, dòng khí đi <b>một chiều</b> qua các ống khí và dòng máu trong mao mạch chảy <b>xuyên ngang</b> (cắt chéo) với dòng khí; kiểu song song – ngược chiều là đặc điểm của mang cá xương. Hiệu quả cao của phổi chim nhờ dòng khí một chiều liên tục (hệ thống túi khí), không có khí cặn."
+                text: "Dòng khí qua phổi chim đi một chiều, còn dòng máu trong mao mạch chảy xuyên ngang với dòng khí.",
+                isTrue: true,
+                explanation: "<b>Đúng.</b> Ở phổi chim, dòng khí đi <b>một chiều</b> qua các ống khí, còn máu trong mao mạch khí chảy <b>xuyên ngang</b> (cắt chéo) với dòng khí. Hệ thống túi khí duy trì dòng khí giàu O<sub>2</sub> liên tục qua phổi, hạn chế khí cặn."
             },
             {
                 label: "b",

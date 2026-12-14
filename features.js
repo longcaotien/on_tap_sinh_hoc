@@ -173,23 +173,15 @@
     // ---------- Thông báo: các câu hỏi đã được sửa ----------
     // Đổi NOTICE.id khi có thông báo mới để hiện lại cho mọi người một lần.
     var NOTICE = {
-        id: '2026-12-13-sua-cau-hoi-b10-c12',
+        id: '2026-12-13-sua-cau-hoi-b9-c4a-b10-c12',
         date: '13/12/2026',
-        title: 'Đã sửa một số câu hỏi sai',
-        intro: 'Sau khi rà soát lại toàn bộ 136 câu, các câu dưới đây đã được chỉnh. Nếu bạn từng làm các câu này, hãy xem lại đáp án mới.',
+        title: 'Cập nhật đáp án Bài 9 và Bài 10',
+        intro: 'Đã cập nhật hai câu hỏi sau khi rà soát. Nếu bạn từng làm các câu này, hãy xem lại đáp án và nội dung mới.',
         changed: [
-            { at: 'Bài 4 · Đúng/Sai câu 1 · ý b', what: 'Carotenoid hấp thụ ánh sáng vùng vàng cam, truyền năng lượng cho diệp lục.', from: 'Đúng', to: 'Sai', why: 'Carotenoid hấp thụ vùng xanh tím, không hấp thụ vùng vàng cam.' },
-            { at: 'Bài 4 · Đúng/Sai câu 2 · ý d', what: 'Giai đoạn cố định CO₂ liên quan chặt chẽ đến sự thoát hơi nước.', from: 'Sai', to: 'Đúng', why: 'CO₂ vào lá qua khí khổng, cũng là nơi thoát hơi nước; thực vật CAM đóng khí khổng ban ngày nên cố định CO₂ ban đêm.' },
-            { at: 'Bài 4 · Đúng/Sai câu 3 · ý a', what: 'Tế bào [B] là tế bào nhu mô thịt lá, tế bào [A] là tế bào bao bó mạch.', from: 'Đúng', to: 'Sai', why: 'Theo hình, tế bào A (có PEP carboxylase) mới là nhu mô thịt lá, B là bao bó mạch.' },
-            { at: 'Bài 8 · Đúng/Sai câu 4 · ý c', what: 'Lipid chiếm khoảng 15 – 20% tổng nhu cầu năng lượng.', from: 'Sai', to: 'Đúng', why: 'Đã điều chỉnh lại đáp án: theo câu hỏi, tỉ lệ lipid khoảng 15 – 20% được chấp nhận là đúng.' },
-            { at: 'Bài 10 · Đúng/Sai câu 2 · ý c', what: 'Tim hoạt động suốt đời không mỏi vì có hệ dẫn truyền tự động phát nhịp.', from: 'Đúng', to: 'Sai', why: 'Tim không mỏi nhờ pha dãn chung (0,4 s) giúp cơ tim nghỉ ngơi; hệ dẫn truyền chỉ giúp tim tự phát nhịp.' },
-            { at: 'Bài 10 · Trắc nghiệm câu 12', what: 'Máu ở tĩnh mạch phổi có nồng độ O₂ cao hơn máu ở tĩnh mạch chủ. Có bao nhiêu giải thích đúng?', from: 'B', to: 'C', why: 'Đáp án đúng là C (3 giải thích): I, II và III đúng; IV sai vì tĩnh mạch phổi đưa máu từ phổi về tim.' }
+            { at: 'Bài 10 · Trắc nghiệm câu 12', what: 'Số giải thích đúng về nồng độ O₂ trong tĩnh mạch phổi và tĩnh mạch chủ.', from: 'C', to: 'B', why: 'Đáp án mới là B (2 giải thích đúng: I và II). III không đúng vì máu về tim không phải lúc nào cũng nghèo oxygen; IV sai vì tĩnh mạch phổi đưa máu từ phổi về tim.' },
+            { at: 'Bài 9 · Đúng/Sai câu 4 · ý a', what: 'Dòng khí qua phổi chim đi một chiều, còn dòng máu trong mao mạch chảy xuyên ngang với dòng khí.', from: 'Sai', to: 'Đúng', why: 'Đã chỉnh lại nội dung ý a cho chính xác: dòng khí đi một chiều qua các ống khí, còn máu trong mao mạch khí chảy xuyên ngang (cắt chéo) với dòng khí.' }
         ],
-        edited: [
-            { at: 'Bài 4 · Đúng/Sai câu 4 · ý b', what: 'Nhãn [1], [2] đổi thành [X], [Y] cho khớp với hình. Đáp án vẫn là Đúng.' },
-            { at: 'Bài 8 · Đúng/Sai câu 1 · ý c', what: 'Lời giải tự mâu thuẫn với ý d, đã viết lại. Đáp án vẫn là Sai.' },
-            { at: 'Bài 9 · Đúng/Sai câu 4 · ý a', what: 'Lời giải ghi sai về dòng khí và dòng máu ở phổi chim (xuyên ngang, không ngược chiều). Đáp án vẫn là Sai.' }
-        ]
+        edited: []
     };
 
     function noticeSeen() {
@@ -233,11 +225,14 @@
             return '<div style="display:flex;align-items:center;gap:.5rem;margin:1rem 0 .4rem;font-weight:800;font-size:.9rem;color:' + color + ';">' +
                 '<i class="fa-solid ' + icon + '"></i><span>' + text + ' (' + n + ')</span></div>';
         };
+        var editedSection = NOTICE.edited.length
+            ? heading('fa-pen-to-square', 'Chỉ sửa nội dung hoặc lời giải, đáp án giữ nguyên', NOTICE.edited.length, '#0b7a58') + edited
+            : '';
         openModal(NOTICE.title,
             '<p class="fx-muted" style="margin:0;">Cập nhật ngày ' + esc(NOTICE.date) + '</p>' +
             '<p style="margin:.35rem 0 0;font-size:.9rem;color:#0d2b22;line-height:1.55;">' + esc(NOTICE.intro) + '</p>' +
             heading('fa-triangle-exclamation', 'Đã đổi đáp án', NOTICE.changed.length, '#be123c') + changed +
-            heading('fa-pen-to-square', 'Chỉ sửa nội dung hoặc lời giải, đáp án giữ nguyên', NOTICE.edited.length, '#0b7a58') + edited +
+            editedSection +
             '<div style="margin-top:1.1rem;"><button type="button" class="fx-btn fx-btn-primary" style="width:100%;" data-fx="notice-read"><i class="fa-solid fa-check"></i> Đã đọc</button></div>');
     }
 
